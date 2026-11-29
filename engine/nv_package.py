@@ -398,5 +398,80 @@ def write(k):
     p = os.path.join(ROOT, v["folder"], "TITULO_Y_DESCRIPCION.txt")
     open(p, "w", encoding="utf-8").write("\n".join(L)); print("escrito", p)
 
+# ---------------------------------------------------------------- Shorts 15-17 y vídeo largo 7 (animales)
+SRC.update({
+    "QV9A1GYQ4Sc": ("IGN", "GTA 6: 99 Incredible Little Details", "21/11/2026", yt("QV9A1GYQ4Sc")),
+    "BuoEBQYYVYI": ("IGN", "The Secret Controls GTA 6 Doesn't Tell You About", "24/11/2026", yt("BuoEBQYYVYI")),
+    "JKjf8-mt1X8": ("IGN", "GTA 6: Gorgeous Underwater Gameplay | Scuba Diving & Treasure Hunting", "18/11/2026", yt("JKjf8-mt1X8")),
+    "SwiOWTSQBbw": ("MELOO", "GTA 6 Woke Feminists Free Bear Then Get Eaten By It - Grand Theft Auto VI", "19/11/2026", yt("SwiOWTSQBbw")),
+})
+V["kj"] = dict(
+    folder="SHORT_15_GTA6_KOJIMA_Y_EL_MEME", long=False,
+    title="GTA 6 se burla de Hideo Kojima… y del meme «antes que GTA 6» #shorts",
+    alts=["El juego dentro de GTA 6 que se ríe de Kojima #shorts", "GTA 6 se ríe de su propio retraso #shorts"],
+    intro=("Tenebrae Lux es uno de los juegos que puedes jugar dentro de GTA 6, y en sus créditos el nombre de Johannes Zuch aparece "
+           "en casi todo: producción, idea original, protagonista, guion y música. Nos recuerda a la broma de siempre con Hideo Kojima "
+           "(en Metal Gear Solid V cada episodio empieza y termina con créditos); es nuestra lectura, no algo que haya dicho Rockstar. "
+           "Además, en una red social del juego alguien se queja de que sale «Barnyard Blue» antes que «Race and Chase 7» (Race'n'Chase "
+           "fue el nombre de GTA antes de salir en 1997), y en una tienda venden una camiseta de Righteous Slaughter con la misma broma."),
+    credits=[("P-BbiYUPD-o", "los créditos de Tenebrae Lux"), ("QV9A1GYQ4Sc", "la publicación de Barnyard Blue y la camiseta")],
+    prensa=["• Reseñas de Metal Gear Solid V que comentan los créditos al principio y al final de cada episodio — https://www.theregister.co.uk/2015/09/07/game_theory_metal_gear_solid_v_the_phantom_pain_review/",
+            "• GTA (1997) empezó llamándose Race'n'Chase — https://www.escapistmagazine.com/grand-theft-auto-originally-titled-race-n-chase/"],
+    outro="¿Cuál te ha hecho más gracia? Suscríbete para más secretos de GTA 6.", tags="#GTA6 #GTAVI #shorts",
+    keywords="GTA 6, GTA VI, GTA 6 Kojima, Tenebrae Lux, GTA 6 antes que GTA 6, before GTA 6, Race'n'Chase, Righteous Slaughter, GTA 6 easter egg, Sal y Asfalto")
+V["bs"] = dict(
+    folder="SHORT_16_GTA6_BOTONES_SECRETOS", long=False,
+    title="5 botones secretos de GTA 6 que el juego no te explica #shorts",
+    alts=["Trucos de GTA 6 que nadie te cuenta #shorts", "Controles ocultos de GTA 6 #shorts"],
+    intro=("Cinco controles que GTA 6 no explica: bajarte del coche pulsando dos veces triángulo/Y para dejar el motor en marcha (ideal "
+           "para huir tras un atraco); lo mismo en un barco, que sigue en línea recta mientras caminas por la cubierta; mantener "
+           "círculo/B al volante para agacharte y que no te vean; cuadrado/X dentro del coche para dar un portazo; y correr y pulsar "
+           "equis/A junto a un coche para saltar por encima del capó. (Mandos de PlayStation / Xbox; vistos en la guía de IGN.)"),
+    credits=[("BuoEBQYYVYI", "toda la partida de los controles")],
+    prensa=[], outro="¿Cuál no conocías? Suscríbete para más secretos de GTA 6.", tags="#GTA6 #GTAVI #shorts",
+    keywords="GTA 6, GTA VI, GTA 6 trucos, GTA 6 controles, GTA 6 botones secretos, GTA 6 consejos, GTA 6 tips, Sal y Asfalto")
+V["nf"] = dict(
+    folder="SHORT_17_GTA6_NO_FLUSHERS", long=False,
+    title="La misión secreta de GTA 6 que empieza en un váter 🚽 #shorts",
+    alts=["#NoFlushers: la conspiración de las cloacas de GTA 6 #shorts", "La misión de GTA 6 que casi nadie encuentra #shorts"],
+    intro=("Una de las misiones más escondidas de GTA 6: el movimiento No Flushers cree que en Leonida pasa algo raro con las aguas "
+           "residuales. Para dar con ellos hay que escanear un aviso en un tablón de anuncios (al autor de la guía de IGN le costó llegar "
+           "hasta la hora 80); te citan en Hank's Waffles con el doctor Merle, que pide lo más asqueroso de la carta y tira de la "
+           "cadena con un rastreador dentro. Adónde lleva, no lo contamos."),
+    credits=[("xnNu7YybiCM", "toda la partida de la misión")],
+    prensa=[], outro="¿La habías encontrado? Suscríbete para más secretos de GTA 6.", tags="#GTA6 #GTAVI #shorts",
+    keywords="GTA 6, GTA VI, GTA 6 No Flushers, GTA 6 misión secreta, GTA 6 Dr Merle, GTA 6 Hank's Waffles, GTA 6 secretos, Sal y Asfalto")
+V["an"] = dict(
+    folder="VIDEO_LARGO_7_GTA6_ANIMALES", long=True,
+    title="Los animales más raros de GTA 6 (y su historia real) 🐊",
+    alts=["De los caimanes al Skunk Ape: el safari de GTA 6 y lo que hay de real", "Un oso polar en Florida y otros animales de GTA 6"],
+    intro=("Un safari por Leonida con partidas reales: caimanes y cocodrilos (el sur de Florida es el único lugar del mundo donde "
+           "conviven), el loro de la guarida de contrabando de animales, un oso polar «liberado» por unos manifestantes en plena "
+           "autopista, los chimpancés de Dodo Rising, el Skunk Ape, el tiburón de la despedida de soltero y los animales más raros de la "
+           "guía del juego (iguana azul, pantera negra, varano del Nilo, caimán de anteojos, manatí y el gato Bullworth). Cada uno, con "
+           "su historia real o su guiño a otro juego."),
+    chapters=[("o01", "Presentación"), ("c1a", "Caimanes y cocodrilos"), ("c2a", "El loro del contrabando"), ("c3a", "El oso polar"),
+              ("c4a", "Los chimpancés de Dodo Rising"), ("c5a", "El Skunk Ape"), ("c6a", "Bajo el mar"), ("c7a", "Los más raros de la guía"), ("r0a", "Resumen")],
+    credits=[("QV9A1GYQ4Sc", "el cocodrilo, el loro y la guarida de contrabando, y los perros"),
+             ("xnNu7YybiCM", "el Skunk Ape y Dodo Rising"),
+             ("SwiOWTSQBbw", "la protesta y el oso polar (recortado, sin su marca de agua)"),
+             ("JKjf8-mt1X8", "la inmersión, las medusas y el tiburón")],
+    prensa=["• Caimanes y cocodrilos solo conviven en el sur de Florida (USGS) — https://www.usgs.gov/faqs/do-alligators-and-crocodiles-exist-together-anywhere-world",
+            "• FWC: «Crocwise and gatorwise» — https://myfwc.com/news/all-news/crocwise-and-gatorwise-0426/",
+            "• Caimanes albinos: entre 100 y 200 en el mundo, según Wild Florida — https://www.foxnews.com/lifestyle/rare-albino-alligator-hatches-florida-estimated-100-200-world",
+            "• Huevos de loro de contrabando en el aeropuerto de Miami (CBS News, 2023) — https://www.cbsnews.com/news/chirping-miami-airport-bag-smuggled-parrot-eggs-24-chicks-survive/",
+            "• Osos negros de Florida: recuento de la FWC — https://myfwc.com/research/wildlife/bear/statewide-abundance/",
+            "• Save the Chimps (Fort Pierce, Florida) — https://en.wikipedia.org/wiki/Save_the_Chimps",
+            "• El Skunk Ape y Dave Shealy (Smithsonian) — https://www.smithsonianmag.com/science-nature/trail-floridas-bigfoot-skunk-ape-180949981/",
+            "• GTA 5, «The Last One» — https://www.grandtheftwiki.com/The_Last_One",
+            "• Mordeduras de tiburón en 2024 (ISAF, Museo de Historia Natural de Florida) — https://www.floridamuseum.ufl.edu/science/unprovoked-shark-bites-plummeted-in-2024",
+            "• El arrecife de coral de Florida (NOAA) — https://floridakeys.noaa.gov/corals/coralreefs.html",
+            "• Varano del Nilo (FWC) — https://myfwc.com/wildlifehabitats/profiles/reptiles/nile-monitor/",
+            "• Caimán de anteojos en Florida (Universidad de Florida) — https://crocdoc.ifas.ufl.edu/projects/caiman",
+            "• Fichas de animales del juego (recopiladas por la comunidad) — https://gta.wiki/w/Animals_in_GTA_VI"],
+    outro="¿Cuál es el animal más raro que te has encontrado en Leonida? Cuéntalo en los comentarios y suscríbete para más GTA 6.",
+    tags="#GTA6 #GTAVI #GTA6Animales",
+    keywords="GTA 6, GTA VI, GTA 6 animales, GTA 6 caimán, GTA 6 cocodrilo, GTA 6 oso polar, GTA 6 Skunk Ape, GTA 6 tiburón, GTA 6 Dodo Rising, GTA 6 easter eggs, Sal y Asfalto")
+
 if __name__ == "__main__":
     for k in (sys.argv[1:] or list(V)): write(k)

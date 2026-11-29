@@ -228,7 +228,7 @@ def build_audio(V, outdir, narr=None, aligner=None):
                 x = load_take(j["out"])
                 st_ = os.stat(j["out"])
                 key = hashlib.sha1(json.dumps([j["out"], st_.st_size, int(st_.st_mtime), tk["exp"], tk["flat"], metric, thr,
-                                               V.get("qa_sentences", True), "qa-v2", "expr-v1"]).encode()).hexdigest()[:16]
+                                               V.get("qa_sentences", True), "qa-v3", "expr-v1"]).encode()).hexdigest()[:16]
                 qc = f"{j['out']}.qa_{key}.json"
                 if os.path.exists(qc): times, score, hyp, det, f = json.load(open(qc, encoding="utf-8"))
                 else:
@@ -273,7 +273,7 @@ def build_audio(V, outdir, narr=None, aligner=None):
                 import hashlib
                 st_ = os.stat(tk["job"]["out"])
                 key = hashlib.sha1(json.dumps([tk["job"]["out"], st_.st_size, int(st_.st_mtime), tk["exp"], tk["flat"], metric, thr,
-                                               V.get("qa_sentences", True), "qa-v2"] + ([V["tempo"]] if V.get("tempo") else [])).encode()).hexdigest()[:16]
+                                               V.get("qa_sentences", True), "qa-v3"] + ([V["tempo"]] if V.get("tempo") else [])).encode()).hexdigest()[:16]
                 qc = f"{tk['job']['out']}.qa_{key}.json"
             if qc and os.path.exists(qc):
                 times, score, hyp, det = json.load(open(qc, encoding="utf-8"))

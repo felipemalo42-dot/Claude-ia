@@ -42,9 +42,9 @@ beat("En Metal Gear Solid 5, cada episodio empezaba y terminaba con créditos.",
 beat("Y GTA 6 también se ríe de sí mismo. En una red social del juego, alguien se queja: «¿Barnyard Blue antes que Race and Chase 7? Es una locura».", id="s7",
      shots=[S(None, f"v:{Q}@955.9@0.58", top="EN LA RED SOCIAL DEL JUEGO")],
      sfx=[("w:locura", "pop", 0.4)])
-beat("Race and Chase era el nombre de GTA antes de salir, en 1997. Es el meme de «antes que GTA 6»… dentro de GTA 6.", id="s8",
+beat("Race and Chase era el nombre de GTA antes de salir, en 1997. Es el famoso «antes que GTA 6»… dentro de GTA 6.", id="s8",
      shots=[S(None, "g:sq", lines=["RACE'N'CHASE", "EL NOMBRE ORIGINAL DE GTA"], hl=[0], y=760),
-            S("Es el meme", f"v:{Q}@962.6@0.58", top="«ANTES QUE GTA 6»")],
+            S("Es el famoso", f"v:{Q}@962.6@0.58", top="«ANTES QUE GTA 6»")],
      sfx=[("w:1997", "stamp", 0.45)])
 beat("Y hasta hay una camiseta: «Me la compré antes del último Righteous Slaughter», su Call of Duty.", id="s9",
      shots=[S(None, f"v:{Q}@965.8@0.62", top="LA CAMISETA")],
