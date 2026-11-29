@@ -31,8 +31,8 @@ def C(anchor, q, who): return S(anchor, "g:quote", q=q, who=who)
 # ================================================================ APERTURA
 beat("En GTA 6 hay un oso polar suelto en una autopista de Florida. Un tiburón que aparece en cuanto hay sangre en el agua. Y hasta un Arthur Morgan en miniatura… montado en un chihuahua. Hoy te enseño los animales más raros de GTA 6… y la historia real que hay detrás de cada uno.",
      pre=0.3, id="o01", mus=("tension", 2),
-     shots=[X(M, 122.8), XA("Un tiburón", U, 431.1), XA("Y hasta un Arthur", Q, 1050.3),
-            S("Hoy te enseño", "g:cover", kicker="SAFARI EN LEONIDA", lines=["LOS ANIMALES", "MÁS RAROS"], sub="de GTA 6… y su historia real")],
+     shots=[X(M, 122.8), XA("Un tiburón", U, 431.1), XA("Y hasta un Arthur", Q, 1053.6, z0=1.55, zoom=(0.48, 0.68, 1.75, 3.8)),
+            S("Hoy te enseño", "g:cover", kicker="SAFARI EN LEONIDA", lines=["LOS ANIMALES", "MÁS RAROS"], sub="de GTA 6… y su historia real", dt=-0.65)],
      sfx=[(0.0, "riser", 0.35), ("w:oso polar", "stamp", 0.5), ("w:chihuahua", "pop", 0.45)])
 beat("Leonida es la Florida de GTA 6, y está llena de animales: en los pantanos, en el mar, en las autopistas… y hasta en las redes sociales del juego. Vamos por orden: caimanes y cocodrilos, un loro de contrabando, el oso polar, unos chimpancés, el Skunk Ape, lo que hay bajo el mar… y animales que vienen de otros juegos. Y al final, los más raros de la guía del propio juego.",
      id="o02", mus=("tension", 1),
@@ -43,22 +43,22 @@ beat("Leonida es la Florida de GTA 6, y está llena de animales: en los pantanos
 # ================================================================ 1. CAIMANES Y COCODRILOS
 beat("Empezamos por lo más típico de Florida. En GTA 6 hay caimanes y cocodrilos, y no es un capricho: el sur de Florida es el único lugar del mundo donde los dos conviven en libertad. Lo dicen la Comisión de Pesca y Vida Silvestre de Florida y el Servicio Geológico de Estados Unidos.",
      id="c1a", chapter=(1, "CAIMANES Y COCODRILOS"), mus=("nature", 2),
-     shots=[X(Q, 140.4), C("y no es un capricho", "El sur de Florida es el único lugar del mundo donde caimanes y cocodrilos conviven en libertad.", "FWC · USGS")],
+     shots=[X(Q, 140.3), S("y no es un capricho", "g:quote", q="El sur de Florida es el único lugar del mundo donde caimanes y cocodrilos conviven en libertad.", who="FWC · USGS", dt=-0.4)],
      sfx=[("w:el único lugar", "stamp", 0.4)])
 beat("El cocodrilo americano aguanta mejor el agua salada que el caimán, y el juego lo sabe: en su propia guía de animales, lo describe como el reptil más grande de Leonida, más cómodo en el agua salada que un caimán.",
      id="c1b", mus=("nature", 2),
-     shots=[X(Q, 145.1), C("y el juego lo sabe", "«El cocodrilo americano es el reptil más grande de Leonida. Más cómodo en agua salada que un caimán…»", "LA GUÍA DE ANIMALES DEL JUEGO")],
+     shots=[X(Q, 144.75), C("y el juego lo sabe", "«El cocodrilo americano es el reptil más grande de Leonida. Más cómodo en agua salada que un caimán…»", "LA GUÍA DE ANIMALES DEL JUEGO")],
      sfx=[])
 beat("Y tiene un comportamiento curioso: si dejas a alguien inconsciente junto a un cocodrilo, no le hace ni caso… mientras no se mueva. Cuando se despierta, la cosa cambia. Fíjate en el hocico, manchado de sangre.",
      id="c1c", mus=("nature", 3),
      shots=[X(Q, 132.05), XA("Cuando se despierta", Q, 148.6), XA("manchado de sangre", Q, 152.35)],
      sfx=[("w:hocico", "impact", 0.45)])
-beat("Los animales también se pelean entre ellos… aunque, si los asustas, salen corriendo.",
+beat("Los animales también se pelean entre ellos… y si los asustas, salen corriendo.",
      id="c1e", mus=("nature", 2),
-     shots=[X(Q, 126.4)], sfx=[])
+     shots=[X(Q, 126.35)], sfx=[])
 beat("El juego también tiene un caimán albino, muy poco común. En la vida real son rarísimos: según el parque Wild Florida, se calcula que hay entre cien y doscientos en todo el mundo.",
      id="c1d", mus=("nature", 1),
-     shots=[C(None, "«Caimán americano albino: una variante poco común, vista de vez en cuando en los humedales de Leonida.»", "LA GUÍA DE ANIMALES DEL JUEGO"),
+     shots=[S(None, "g:quote", q="«Caimán americano albino: una variante poco común, vista de vez en cuando en los humedales de Leonida.»", who="LA GUÍA DE ANIMALES DEL JUEGO", dt=-0.62),
             C("En la vida real", "Entre 100 y 200 caimanes albinos en todo el mundo, según las estimaciones.", "WILD FLORIDA")],
      sfx=[("w:entre cien y doscientos", "ding", 0.4)])
 
@@ -121,11 +121,11 @@ beat("Si te está gustando este safari, dale like y suscríbete a Sal y Asfalto.
 # ================================================================ 5. EL SKUNK APE
 beat("Si navegas por los humedales de Grassrivers, puede que oigas unos aullidos que ponen los pelos de punta. Si sigues el olor de un ciervo muerto, llegas a un tótem que parece sacado de la serie True Detective… y te desmayas. Lo último que ves son unas piernas peludas.",
      id="c5a", chapter=(5, "EL SKUNK APE"), mus=("mystery", 2),
-     shots=[X(O, 67.0), XA("Si sigues el olor", O, 79.2), XA("llegas a un tótem", O, 89.0), XA("y te desmayas", O, 92.6), XA("Lo último que ves", O, 94.45)],
+     shots=[X(O, 67.0), XA("Si sigues el olor", O, 79.2), XA("un tótem", O, 89.0), XA("y te desmayas", O, 92.6), XA("Lo último que ves", O, 94.45)],
      sfx=[("w:aullidos", "riser", 0.35), ("w:piernas", "impact", 0.5)])
 beat("Por Key Lento hay carteles del Skunk Ape que preguntan si lo has visto, con un número de teléfono. Llamas a Kirk… y quedas con él de noche.",
      id="c5b", mus=("mystery", 2),
-     shots=[X(O, 103.9), XA("que preguntan", O, 107.6), XA("Llamas a Kirk", O, 115.6), XA("y quedas con él", O, 130.3)],
+     shots=[X(O, 103.9, dt=-0.35), XA("que preguntan", O, 107.6), XA("Llamas a Kirk", O, 115.6), XA("y quedas con él", O, 130.3)],
      sfx=[("w:Skunk Ape", "stamp", 0.45)])
 beat("El Skunk Ape es el Bigfoot de Florida: una leyenda de los pantanos sobre un simio enorme que, dicen, apesta. En un pueblo junto a los Everglades, hay hasta un Cuartel General de Investigación del Skunk Ape. Lo lleva Dave Shealy, que asegura que lo vio por primera vez en 1974, con diez años.",
      id="c5c", mus=("mystery", 2),
@@ -167,21 +167,21 @@ beat("En la vida real, Florida es la capital mundial de las mordeduras de tibur�
 beat("Y como esto es un juego de Rockstar, también hay animales que vienen de otros juegos. En el bar del pueblo de Jason hay una recreativa de caza: Bang For Your Buck.",
      id="c8a", chapter=(7, "ANIMALES DE OTROS JUEGOS"), mus=("synthwave", 2),
      shots=[S(None, "g:cover", kicker="CAPÍTULO 7", lines=["ANIMALES DE", "OTROS JUEGOS"], sub="los guiños de Rockstar"),
-            XA("En el bar", Q, 453.5), XA("Bang For Your Buck", Q, 459.4)],
+            XA("En el bar", Q, 453.5), XA("Bang For Your Buck", Q, 458.85)],
      sfx=[("w:Bang", "stamp", 0.45)])
 beat("Coges una escopeta de plástico… y a disparar a los ciervos.",
      id="c8b", mus=("synthwave", 2),
-     shots=[X(Q, 461.9), XA("y a disparar", Q, 463.3)], sfx=[("w:disparar", "hit", 0.4)])
+     shots=[XA("Coges", Q, 460.88), XA("disparar a los", Q, 463.25)], sfx=[("w:disparar", "hit", 0.4)])
 beat("Es una parodia de Big Buck Hunter, la recreativa de caza de los bares de Estados Unidos, que salió en el año 2000. Su regla de oro: dispara a los machos… y nunca a las hembras.",
      id="c8c", mus=("synthwave", 1),
-     shots=[C(None, "Big Buck Hunter (2000): la recreativa de caza de los bares de Estados Unidos. Regla de oro: dispara a los machos, nunca a las hembras.", "LO REAL")],
+     shots=[S(None, "g:quote", q="Big Buck Hunter (2000): la recreativa de caza de los bares de Estados Unidos. Regla de oro: dispara a los machos, nunca a las hembras.", who="LO REAL", dt=-0.5)],
      sfx=[])
-beat("Y en un minigolf hay algo todavía más raro: un chihuahua… con un Arthur Morgan en miniatura encima.",
+beat("Y el mini Arthur Morgan del principio está en un minigolf.",
      id="c8d", mus=("synthwave", 2),
-     shots=[X(Q, 1048.3), XA("un chihuahua", Q, 1053.85)], sfx=[("w:chihuahua", "pop", 0.45)])
+     shots=[XA("Y el mini", Q, 1050.1, z0=1.5, zoom=(0.5, 0.66, 1.7, 3.4))], sfx=[("w:Arthur", "pop", 0.45)])
 beat("Sí, el protagonista de Red Dead Redemption 2, que en su juego recorría el salvaje Oeste a caballo. Aquí se tiene que conformar con un chihuahua.",
      id="c8e", mus=("synthwave", 1),
-     shots=[C(None, "Arthur Morgan: el protagonista de Red Dead Redemption 2 (Rockstar, 2018), que recorría el Oeste a caballo.", "OTRO JUEGO DE ROCKSTAR")],
+     shots=[S(None, "g:quote", q="Arthur Morgan: el protagonista de Red Dead Redemption 2 (Rockstar, 2018), que recorría el Oeste a caballo.", who="OTRO JUEGO DE ROCKSTAR", dt=-0.45)],
      sfx=[])
 
 # ================================================================ 8. LA GUÍA DEL JUEGO
