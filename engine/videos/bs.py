@@ -20,10 +20,11 @@ def S(anchor, src, **k): return dict(anchor=anchor, src=src, **k)
 C = "BuoEBQYYVYI"
 
 beat("GTA 6 tiene botones secretos que el juego nunca te explica. Aquí van cinco.", id="s1", pre=0.1,
-     shots=[S(None, f"v:{C}@116.0@0.50", top="BOTONES SECRETOS")], sfx=[(0.0, "riser", 0.35)])
+     shots=[S(None, f"v:{C}@116.4@0.50", top="BOTONES SECRETOS")], sfx=[(0.0, "riser", 0.35)])
 beat("Uno: al bajarte del coche, pulsa dos veces triángulo, y el motor se queda en marcha. Ideal para atracar una tienda… y salir corriendo.", id="s2",
      shots=[S(None, f"v:{C}@38.6@0.55", top="1 · MOTOR EN MARCHA", sub="2 × TRIÁNGULO / Y"),
-            S("Ideal para atracar", f"v:{C}@43.3@0.50", top="EL ATRACO"), S("y salir corriendo", f"v:{C}@45.4@0.52", top="LA HUIDA")],
+            S("y el motor se queda", f"v:{C}@45.3@0.52", top="EL MOTOR, EN MARCHA"),
+            S("Ideal para atracar", f"v:{C}@43.3@0.50", top="EL ATRACO"), S("y salir corriendo", f"v:{C}@47.6@0.52", top="LA HUIDA")],
      sfx=[("w:Uno", "ding", 0.45)])
 beat("Dos: en un barco funciona igual. Sigue navegando en línea recta… mientras tú te paseas por la cubierta.", id="s3",
      shots=[S(None, f"v:{C}@51.0@0.45", top="2 · PILOTO AUTOMÁTICO", sub="2 × TRIÁNGULO / Y")],

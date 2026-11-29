@@ -26,7 +26,7 @@ beat("Para dar con ellos, hay que escanear un aviso en un tablón de anuncios.",
      shots=[S(None, f"v:{M}@214.5@0.42", top="EL TABLÓN DE ANUNCIOS")],
      sfx=[("w:escanear", "ding", 0.4)])
 beat("El mensaje te manda a un restaurante de gofres de Vice City: Hank's Waffles.", id="s4",
-     shots=[S(None, f"c:{M}@223.9", top="LA CITA")],
+     shots=[S(None, f"v:{M}@219.0@0.42", top="EL MENSAJE"), S("Hank's Waffles", f"c:{M}@223.9", top="LA CITA")],
      sfx=[])
 beat("Allí te espera el doctor Merle, con un plan.", id="s5",
      shots=[S(None, f"v:{M}@227.7@0.45", top="HANK'S WAFFLES"), S("el doctor Merle", f"v:{M}@233.8@0.55", top="EL DOCTOR MERLE")],
@@ -34,7 +34,7 @@ beat("Allí te espera el doctor Merle, con un plan.", id="s5",
 beat("Pide lo más asqueroso de la carta…", id="s6",
      shots=[S(None, f"v:{M}@239.7@0.45", top="EL PEDIDO")],
      sfx=[])
-beat("…y, por una vez, tira de la cadena. Con un rastreador dentro.", id="s7",
+beat("…y, por una vez, tira de la cadena. Con un rastreador dentro.", id="s7", pause_mul=0.4,
      shots=[S(None, f"v:{M}@242.1@0.50", top="AL BAÑO"), S("Con un rastreador", f"v:{M}@245.1@0.50", top="EL RASTREADOR")],
      sfx=[("w:cadena", "whoosh", 0.45)])
 beat("Tu misión: seguir la pista de ese rastreador… de noche.", id="s8",

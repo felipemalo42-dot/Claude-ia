@@ -21,7 +21,7 @@ def S(anchor, src, **k): return dict(anchor=anchor, src=src, **k)
 T, Q = "P-BbiYUPD-o", "QV9A1GYQ4Sc"     # Tenebrae Lux (IGN, todos los juegos) · 99 detalles (IGN)
 
 beat("En GTA 6 hay un videojuego que no para de repetir el nombre de su creador.", id="s1", pre=0.1,
-     shots=[S(None, f"c:{T}@1897.0", top="TENEBRAE LUX")], sfx=[(0.0, "riser", 0.35)])
+     shots=[S(None, f"c:{T}@1897.3", top="TENEBRAE LUX")], sfx=[(0.0, "riser", 0.35)])
 beat("Se llama Tenebrae Lux. Y mira los créditos: «Una producción de Johannes Zuch».", id="s2",
      shots=[S(None, f"c:{T}@1903.5", top="UN JUEGO DENTRO DE GTA 6"),
             S("«Una producción", f"c:{T}@1914.8", top="«A JOHANNES ZUCH PRODUCTION»")],
@@ -40,14 +40,14 @@ beat("En Metal Gear Solid 5, cada episodio empezaba y terminaba con créditos.",
      shots=[S(None, "g:sq", lines=["METAL GEAR SOLID V", "CRÉDITOS EN CADA EPISODIO"], hl=[1], y=760)],
      sfx=[])
 beat("Y GTA 6 también se ríe de sí mismo. En una red social del juego, alguien se queja: «¿Barnyard Blue antes que Race and Chase 7? Es una locura».", id="s7",
-     shots=[S(None, f"v:{Q}@955.9@0.58", top="EN LA RED SOCIAL DEL JUEGO")],
+     shots=[S(None, "g:sq", lines=["GTA 6 SE RÍE", "DE SÍ MISMO"], hl=[0], y=760), S("En una red social", f"v:{Q}@955.9@0.58", top="EN LA RED SOCIAL DEL JUEGO")],
      sfx=[("w:locura", "pop", 0.4)])
 beat("Race and Chase era el nombre de GTA antes de salir, en 1997. Es el famoso «antes que GTA 6»… dentro de GTA 6.", id="s8",
      shots=[S(None, "g:sq", lines=["RACE'N'CHASE", "EL NOMBRE ORIGINAL DE GTA"], hl=[0], y=760),
-            S("Es el famoso", f"v:{Q}@962.6@0.58", top="«ANTES QUE GTA 6»")],
+            S("Es el famoso", "g:sq", lines=["«ANTES QUE GTA 6»", "LA BROMA, DENTRO DEL JUEGO"], hl=[0], y=760)],
      sfx=[("w:1997", "stamp", 0.45)])
 beat("Y hasta hay una camiseta: «Me la compré antes del último Righteous Slaughter», su Call of Duty.", id="s9",
-     shots=[S(None, f"v:{Q}@965.8@0.62", top="LA CAMISETA")],
+     shots=[S(None, f"v:{Q}@965.8@0.62", top="LA CAMISETA"), S("su Call of Duty", "g:sq", lines=["RIGHTEOUS SLAUGHTER", "EL «CALL OF DUTY» DE GTA"], hl=[0], y=760)],
      sfx=[("w:Righteous", "ding", 0.4)])
 beat("¿Cuál te ha hecho más gracia? Suscríbete para más secretos de GTA 6.", id="s10", hold=1.6,
      shots=[S(None, f"c:{T}@1949.5", top="¿CUÁL TE HA HECHO MÁS GRACIA?"), S("Suscríbete", "g:sub", lines=["Más secretos de GTA 6", "con partidas reales"])],
