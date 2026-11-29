@@ -54,13 +54,16 @@ SRC_CROP["B0b5JhrGUJQ"] = "crop=1938:1090:70:60"
 # vídeo largo de los viejos protagonistas: Puzzle Knows (1080p30), Nostix Gaming (4K60, con rótulos arriba: se recorta la franja de abajo, 85 %) e IGN (4K)
 SRC.update({"a8fK-RLK4qM": (30.0, False), "I1cHE-udf-Y": (60.0, False), "mlnfgO4G0n0": (60.0, False)})
 SRC_CROP["I1cHE-udf-Y"] = "crop=3164:1780:338:380"   # sin los rótulos de dos líneas de arriba (82 %)
+# Shorts 15-17 y vídeo largo de los animales: IGN (4K, 30 fps) y MELOO (1440p a 60 fps de un juego a 30)
+SRC.update({"QV9A1GYQ4Sc": (30.0, False), "BuoEBQYYVYI": (30.0, False), "JKjf8-mt1X8": (30.0, False), "SwiOWTSQBbw": (60.0, False)})
+DEC["SwiOWTSQBbw"] = DECIMATE2
 def rate(vid):
     """Segundos del original por segundo del tramo: 1,001 si el original va a 29,97/59,94 fps; 1 si va a 30/60 fps exactos."""
     return 1.0 if abs(SRC[vid][0] - round(SRC[vid][0])) < 1e-3 else 1.001
 # tramos (segundos del original) que usa el montaje; se amplían 1 s por cada lado para poder ajustar los planos
 _VD = os.path.join(os.path.dirname(os.path.abspath(__file__)), "videos")
 WINDOWS = {}
-for _f in ("gx_windows.json", "pv_windows.json", "jz_windows.json", "cv_windows.json", "shx_windows.json", "sh2_windows.json", "fn_windows.json", "pl_windows.json", "vc_windows.json"):   # un archivo por vídeo; se suman las ventanas de cada fuente
+for _f in ("gx_windows.json", "pv_windows.json", "jz_windows.json", "cv_windows.json", "shx_windows.json", "sh2_windows.json", "fn_windows.json", "pl_windows.json", "vc_windows.json", "kj_windows.json", "sh3_windows.json", "an_windows.json"):   # un archivo por vídeo; se suman las ventanas de cada fuente
     if os.path.exists(os.path.join(_VD, _f)):
         for _k, _v in json.load(open(os.path.join(_VD, _f), encoding="utf-8")).items(): WINDOWS.setdefault(_k, []).extend(_v)
 
@@ -105,7 +108,7 @@ def windows_for(vid): return [(float(w[0]), float(w[1])) for w in WINDOWS.get(vi
 
 # ---------------------------------------------------------------- recortes verticales 9:16 para el Short (desde la copia 4K)
 VWIN = {}
-for _f in ("gs_windows.json", "ps_windows.json", "js_windows.json", "zp_windows.json"):
+for _f in ("gs_windows.json", "ps_windows.json", "js_windows.json", "zp_windows.json", "kjv_windows.json", "sh3v_windows.json"):
     if os.path.exists(os.path.join(_VD, _f)):
         for _k, _v in json.load(open(os.path.join(_VD, _f), encoding="utf-8")).items(): VWIN.setdefault(_k, []).extend(_v)
 def vname(vid, a, b, cx): return f"{OUT}/{vid}_{a:07.2f}_{b:07.2f}_v{cx:.2f}.mp4"

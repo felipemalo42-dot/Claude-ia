@@ -221,8 +221,9 @@ def table(ctx):
     for s_ in shots:
         m_ = ctx.V.get("mask", {}).get(parse_x(s_["src"])[0]) if s_["src"].startswith("x:") else None
         if not m_ or s_.get("zoom") or s_.get("nosub") or s_.get("topmask"): continue
-        z0_, z1_, fy_ = m_; odd = s_.get("k", 0) % 2
-        s_["z"] = (z1_, z0_) if odd else (z0_, z1_); s_["f"] = (0.62 if odd else 0.38, fy_)
+        z0_, z1_, fy_ = m_[:3]; odd = s_.get("k", 0) % 2
+        s_["z"] = (z1_, z0_) if odd else (z0_, z1_)
+        s_["f"] = (m_[3], fy_) if len(m_) > 3 else (0.62 if odd else 0.38, fy_)   # 4.º valor: encuadre horizontal fijo
     _T.update(shots=shots, starts=[s["t0"] for s in shots], beats=beats, chapters=chapters, bstarts=[x["bd"]["start"] for x in beats])
     return _T
 

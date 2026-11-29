@@ -52,6 +52,9 @@ def footage(c, sh, tau, d, ctx, slot="main"):
         z0, z1 = sh.get("z", (1.0, 1.05)); z = lerp(z0, z1, clamp(tau / max(d, 0.1))); dw, dh = W * z, H * z
         fy = sh.get("fy", 0.5)   # 0 = se ve la parte de arriba (deja fuera subtítulos incrustados en el original)
         c.drawImageRect(img, skia.Rect.MakeXYWH((W - dw) / 2, (H - dh) * fy, dw, dh), SO_HQ if z > 1.2 else SO)
+        # rótulos propios del recorte vertical (debajo de la cabecera): qué se ve y, si hace falta, el botón
+        if sh.get("top"): G.chip(c, 40, 250, sh["top"], ease_out(prog(tau, 0.1, 0.4)), 30, th(ctx)["acc"])
+        if sh.get("sub"): G.chip(c, 40, 316, sh["sub"], ease_out(prog(tau, 0.25, 0.55)), 26, "#FFFFFF")
     else:
         bg = skia.Paint(); bg.setImageFilter(skia.ImageFilters.Blur(40, 40))
         bw = H * 16 / 9; c.drawImageRect(img, skia.Rect.MakeXYWH((W - bw) / 2, 0, bw, H), SO, bg); rect(c, 0, 0, W, H, "#05060A", 0.5)
