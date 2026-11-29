@@ -17,7 +17,7 @@ def S(anchor, src, **k): return dict(anchor=anchor, src=src, **k)
 M = "xnNu7YybiCM"
 
 beat("Hay quien tardó ochenta horas en encontrar esta misión secreta de GTA 6.", id="s1", pre=0.1,
-     shots=[S(None, f"v:{M}@192.6@0.55", top="UNA MISIÓN SECRETA")], sfx=[(0.0, "riser", 0.35)])
+     shots=[S(None, f"v:{M}@193.0@0.55", top="UNA MISIÓN SECRETA")], sfx=[(0.0, "riser", 0.35)])
 beat("Todo empieza con un rumor: un grupo, los No Flushers, cree que en Leonida pasa algo muy raro… con las cloacas.", id="s2",
      shots=[S(None, "g:sq", lines=["#NOFLUSHERS", "NO TIRES DE LA CADENA"], hl=[0], y=760),
             S("con las cloacas", f"v:{M}@199.2@0.50", top="LEONIDA")],
@@ -25,7 +25,7 @@ beat("Todo empieza con un rumor: un grupo, los No Flushers, cree que en Leonida 
 beat("Para dar con ellos, hay que escanear un aviso en un tablón de anuncios.", id="s3",
      shots=[S(None, f"v:{M}@214.5@0.42", top="EL TABLÓN DE ANUNCIOS")],
      sfx=[("w:escanear", "ding", 0.4)])
-beat("El mensaje te cita en Hank's Waffles, en Vice City.", id="s4",
+beat("El mensaje te manda a un restaurante de gofres de Vice City: Hank's Waffles.", id="s4",
      shots=[S(None, f"c:{M}@223.9", top="LA CITA")],
      sfx=[])
 beat("Allí te espera el doctor Merle, con un plan.", id="s5",
