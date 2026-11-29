@@ -50,10 +50,13 @@ def th(ctx): return THEMES[ctx.V.get("theme", "planeta")]
 # fuentes (copias públicas en Internet Archive; créditos en pantalla y en la descripción)
 AUTHOR = {"IG2hfrBVjh4": "Kotaku", "Q5XgKNEnbP4": "The Escapist", "V99Ng_VTBUs": "LOCAL GAMING", "nqmpDCbz3lA": "Sirloin",
           "cEDUO1zjB5c": "toaster", "-UuHA1h-Cf8": "GameV", "3UiRmXUIE9k": "IGN", "xnNu7YybiCM": "IGN", "jZka1Ay1-gI": "IGN",
-          "4HCd052lpnA": "IGN", "gN5qaT7u-uM": "IGN", "R9r9ew12GcA": "IGN", "vpHospital1": "Video Pump", "gvlY1gVmSKM": "Yamatum O", "NwQKirh2dxE": "LazarBeam"}
+          "4HCd052lpnA": "IGN", "gN5qaT7u-uM": "IGN", "R9r9ew12GcA": "IGN", "vpHospital1": "Video Pump", "gvlY1gVmSKM": "Yamatum O", "NwQKirh2dxE": "LazarBeam",
+          "QV9A1GYQ4Sc": "IGN", "JKjf8-mt1X8": "IGN", "SwiOWTSQBbw": "MELOO"}
 EDITED = set(AUTHOR)          # todas son vídeos montados: un plano no puede cruzar un corte (detección de escena + cortes a mano)
 MANUAL_CUTS = {"3UiRmXUIE9k": [33.0, 36.0],      # icono de IGN sobre la imagen
-               "xnNu7YybiCM": []}
+               "xnNu7YybiCM": [83.4, 92.47, 94.33, 98.2],
+               # cortes del montaje de IGN que la detección (umbral 0,32) no ve: comprobados fotograma a fotograma
+               "QV9A1GYQ4Sc": [107.5, 140.17, 152.17, 1057.6], "JKjf8-mt1X8": [25.23, 81.3, 292.33, 300.47, 346.57]}
 # tramos que nunca se usan como gameplay (en segundos del original): carteles negros con texto de la guía de The Escapist
 # Rótulos del montaje original en la franja de arriba (filas 20-91 de 1080) que no se pueden evitar sin cambiar los planos:
 # en los planos que los pisan se amplía la imagen un 9-12 % anclada abajo, de modo que la franja queda fuera del encuadre.
@@ -559,14 +562,15 @@ def g_list(c, t, d, sh, ctx):
     title_top(c, sh["title"], ease_out(prog(t, 0, 0.3)), ctx, sh.get("subt"))
     items = sh["items"]; st = sh.get("st") or [0.3 + 0.8 * k for k in range(len(items))]
     gap = min(135, 640 / max(1, len(items))); y0 = 360 if len(items) > 3 else 420
+    k = min(1.0, (gap - 10) / 100)          # con 7 u 8 puntos las tarjetas se encogen para no pisarse
     for j, it in enumerate(items):
         txt, col = (it, TH["acc"]) if isinstance(it, str) else it
         p = ease_out_back(prog(t, st[j], st[j] + 0.35))
         if p <= 0: continue
         y = y0 + j * gap; c.save(); c.translate(W / 2 - 700, y); c.scale(p, p); c.translate(-(W / 2 - 700), -y)
-        rect(c, W / 2 - 760, y - 50, 1520, 100, INK, 0.9, r=14); circle(c, W / 2 - 690, y, 30, col, 1)
-        draw_text(c, str(j + 1), W / 2 - 690, y + 13, "anton", 38, INK, 1, align="center")
-        draw_text(c, txt, W / 2 - 630, y + 18, "anton", 54, WHITE, 1, tracking=1); c.restore()
+        rect(c, W / 2 - 760, y - 50 * k, 1520, 100 * k, INK, 0.9, r=14); circle(c, W / 2 - 690, y, 30 * k, col, 1)
+        draw_text(c, str(j + 1), W / 2 - 690, y + 13 * k, "anton", 38 * k, INK, 1, align="center")
+        draw_text(c, txt, W / 2 - 630, y + 18 * k, "anton", 54 * k, WHITE, 1, tracking=1); c.restore()
 
 def g_creators(c, t, d, sh, ctx):
     panel(c, t, ctx); TH = th(ctx)

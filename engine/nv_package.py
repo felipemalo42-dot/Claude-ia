@@ -447,12 +447,13 @@ V["an"] = dict(
     alts=["De los caimanes al Skunk Ape: el safari de GTA 6 y lo que hay de real", "Un oso polar en Florida y otros animales de GTA 6"],
     intro=("Un safari por Leonida con partidas reales: caimanes y cocodrilos (el sur de Florida es el único lugar del mundo donde "
            "conviven), el loro de la guarida de contrabando de animales, un oso polar «liberado» por unos manifestantes en plena "
-           "autopista, los chimpancés de Dodo Rising, el Skunk Ape, el tiburón de la despedida de soltero y los animales más raros de la "
-           "guía del juego (iguana azul, pantera negra, varano del Nilo, caimán de anteojos, manatí y el gato Bullworth). Cada uno, con "
-           "su historia real o su guiño a otro juego."),
+           "autopista, los chimpancés de Dodo Rising, el Skunk Ape, el tiburón de la despedida de soltero, los animales que vienen de "
+           "otros juegos (la recreativa de caza Bang For Your Buck y un Arthur Morgan en miniatura montado en un chihuahua) y los más "
+           "raros de la guía del juego (iguana azul, pantera negra, varano del Nilo, caimán de anteojos, manatí y el gato Bullworth). "
+           "Cada uno, con su historia real o su guiño a otro juego."),
     chapters=[("o01", "Presentación"), ("c1a", "Caimanes y cocodrilos"), ("c2a", "El loro del contrabando"), ("c3a", "El oso polar"),
-              ("c4a", "Los chimpancés de Dodo Rising"), ("c5a", "El Skunk Ape"), ("c6a", "Bajo el mar"), ("c7a", "Los más raros de la guía"), ("r0a", "Resumen")],
-    credits=[("QV9A1GYQ4Sc", "el cocodrilo, el loro y la guarida de contrabando, y los perros"),
+              ("c4a", "Los chimpancés de Dodo Rising"), ("c5a", "El Skunk Ape"), ("c6a", "Bajo el mar"), ("c8a", "Animales de otros juegos"), ("c7a", "Los más raros de la guía"), ("r0a", "Resumen")],
+    credits=[("QV9A1GYQ4Sc", "el cocodrilo, el loro y la guarida de contrabando, los perros, Bang For Your Buck y el mini Arthur Morgan"),
              ("xnNu7YybiCM", "el Skunk Ape y Dodo Rising"),
              ("SwiOWTSQBbw", "la protesta y el oso polar (recortado, sin su marca de agua)"),
              ("JKjf8-mt1X8", "la inmersión, las medusas y el tiburón")],
@@ -464,6 +465,7 @@ V["an"] = dict(
             "• Save the Chimps (Fort Pierce, Florida) — https://en.wikipedia.org/wiki/Save_the_Chimps",
             "• El Skunk Ape y Dave Shealy (Smithsonian) — https://www.smithsonianmag.com/science-nature/trail-floridas-bigfoot-skunk-ape-180949981/",
             "• GTA 5, «The Last One» — https://www.grandtheftwiki.com/The_Last_One",
+            "• Big Buck Hunter cumple 25 años (Betson) — https://www.betson.com/legacy-of-big-buck-hunter-celebrating-25-years/",
             "• Mordeduras de tiburón en 2024 (ISAF, Museo de Historia Natural de Florida) — https://www.floridamuseum.ufl.edu/science/unprovoked-shark-bites-plummeted-in-2024",
             "• El arrecife de coral de Florida (NOAA) — https://floridakeys.noaa.gov/corals/coralreefs.html",
             "• Varano del Nilo (FWC) — https://myfwc.com/wildlifehabitats/profiles/reptiles/nile-monitor/",
@@ -471,7 +473,7 @@ V["an"] = dict(
             "• Fichas de animales del juego (recopiladas por la comunidad) — https://gta.wiki/w/Animals_in_GTA_VI"],
     outro="¿Cuál es el animal más raro que te has encontrado en Leonida? Cuéntalo en los comentarios y suscríbete para más GTA 6.",
     tags="#GTA6 #GTAVI #GTA6Animales",
-    keywords="GTA 6, GTA VI, GTA 6 animales, GTA 6 caimán, GTA 6 cocodrilo, GTA 6 oso polar, GTA 6 Skunk Ape, GTA 6 tiburón, GTA 6 Dodo Rising, GTA 6 easter eggs, Sal y Asfalto")
+    keywords="GTA 6, GTA VI, GTA 6 animales, GTA 6 caimán, GTA 6 cocodrilo, GTA 6 oso polar, GTA 6 Skunk Ape, GTA 6 tiburón, GTA 6 Dodo Rising, GTA 6 Arthur Morgan, GTA 6 easter eggs, Sal y Asfalto")
 
 if __name__ == "__main__":
     for k in (sys.argv[1:] or list(V)): write(k)
