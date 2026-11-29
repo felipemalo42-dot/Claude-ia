@@ -413,7 +413,7 @@ V["kj"] = dict(
            "en casi todo: producción, idea original, protagonista, guion y música. Nos recuerda a la broma de siempre con Hideo Kojima "
            "(en Metal Gear Solid V cada episodio empieza y termina con créditos); es nuestra lectura, no algo que haya dicho Rockstar. "
            "Además, en una red social del juego alguien se queja de que sale «Barnyard Blue» antes que «Race and Chase 7» (Race'n'Chase "
-           "fue el nombre de GTA antes de salir en 1997), y en una tienda venden una camiseta de Righteous Slaughter con la misma broma."),
+           "fue el nombre de GTA antes de salir en 1997), y hasta hay una camiseta con la misma broma sobre Righteous Slaughter, el «Call of Duty» del juego."),
     credits=[("P-BbiYUPD-o", "los créditos de Tenebrae Lux"), ("QV9A1GYQ4Sc", "la publicación de Barnyard Blue y la camiseta")],
     prensa=["• Reseñas de Metal Gear Solid V que comentan los créditos al principio y al final de cada episodio — https://www.theregister.co.uk/2015/09/07/game_theory_metal_gear_solid_v_the_phantom_pain_review/",
             "• GTA (1997) empezó llamándose Race'n'Chase — https://www.escapistmagazine.com/grand-theft-auto-originally-titled-race-n-chase/"],
