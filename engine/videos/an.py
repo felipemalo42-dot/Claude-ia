@@ -31,8 +31,8 @@ def C(anchor, q, who): return S(anchor, "g:quote", q=q, who=who)
 # ================================================================ APERTURA
 beat("En GTA 6 hay un oso polar suelto en una autopista de Florida. Un tiburón que aparece en cuanto hay sangre en el agua. Y hasta un Arthur Morgan en miniatura… montado en un chihuahua. Hoy te enseño los animales más raros de GTA 6… y la historia real que hay detrás de cada uno.",
      pre=0.3, id="o01", mus=("tension", 2),
-     shots=[X(M, 122.8), XA("Un tiburón", U, 431.1), XA("Y hasta un Arthur", Q, 1053.6, z0=1.55, zoom=(0.48, 0.68, 1.75, 3.8)),
-            S("Hoy te enseño", "g:cover", kicker="SAFARI EN LEONIDA", lines=["LOS ANIMALES", "MÁS RAROS"], sub="de GTA 6… y su historia real", dt=-0.65)],
+     shots=[X(M, 122.8), XA("Un tiburón", U, 431.1), XA("Y hasta un Arthur", Q, 1053.32, z0=1.55, zoom=(0.48, 0.68, 1.75, 4.0)),
+            S("Hoy te enseño", "g:cover", kicker="SAFARI EN LEONIDA", lines=["LOS ANIMALES", "MÁS RAROS"], sub="de GTA 6… y su historia real", dt=-1.72)],   # entra al acabar «chihuahua» (después solo hay silencio)
      sfx=[(0.0, "riser", 0.35), ("w:oso polar", "stamp", 0.5), ("w:chihuahua", "pop", 0.45)])
 beat("Leonida es la Florida de GTA 6, y está llena de animales: en los pantanos, en el mar, en las autopistas… y hasta en las redes sociales del juego. Vamos por orden: caimanes y cocodrilos, un loro de contrabando, el oso polar, unos chimpancés, el Skunk Ape, lo que hay bajo el mar… y animales que vienen de otros juegos. Y al final, los más raros de la guía del propio juego.",
      id="o02", mus=("tension", 1),
@@ -178,10 +178,10 @@ beat("Es una parodia de Big Buck Hunter, la recreativa de caza de los bares de E
      sfx=[])
 beat("Y el mini Arthur Morgan del principio está en un minigolf.",
      id="c8d", mus=("synthwave", 2),
-     shots=[XA("Y el mini", Q, 1050.1, z0=1.5, zoom=(0.5, 0.66, 1.7, 3.4))], sfx=[("w:Arthur", "pop", 0.45)])
+     shots=[XA("Arthur Morgan del", Q, 1050.1, z0=1.5, zoom=(0.5, 0.66, 1.7, 3.1))], sfx=[("w:Arthur", "pop", 0.45)])
 beat("Sí, el protagonista de Red Dead Redemption 2, que en su juego recorría el salvaje Oeste a caballo. Aquí se tiene que conformar con un chihuahua.",
      id="c8e", mus=("synthwave", 1),
-     shots=[S(None, "g:quote", q="Arthur Morgan: el protagonista de Red Dead Redemption 2 (Rockstar, 2018), que recorría el Oeste a caballo.", who="OTRO JUEGO DE ROCKSTAR", dt=-0.45)],
+     shots=[S(None, "g:quote", q="Arthur Morgan: el protagonista de Red Dead Redemption 2 (Rockstar, 2018), que recorría el Oeste a caballo.", who="OTRO JUEGO DE ROCKSTAR", dt=-1.26)],   # entra al acabar «minigolf»
      sfx=[])
 
 # ================================================================ 8. LA GUÍA DEL JUEGO
