@@ -6,7 +6,7 @@ acción: deja fuera los rótulos naranjas que IGN pone arriba a la izquierda. Ca
 - lo mismo en un barco → sigue en línea recta mientras caminas por la cubierta;
 - mantener círculo / B al volante → el personaje se agacha para que no lo vean (por ejemplo, la policía);
 - cuadrado / X sentado en el coche → golpeas con la puerta a quien esté cerca;
-- correr y pulsar equis / A junto al capó → saltas deslizándote por encima.
+- correr y pulsar cruz / A junto al capó → saltas deslizándote por encima.
 """
 import os
 import numpy as np
@@ -34,8 +34,8 @@ beat("Tres: si te busca la policía, mantén círculo al volante, y te agachas p
 beat("Cuatro: dentro del coche, pulsa cuadrado… y le das un portazo al que esté cerca.", id="s5",
      shots=[S(None, f"v:{C}@127.7@0.62", top="4 · EL PORTAZO", sub="CUADRADO / X")],
      sfx=[("w:Cuatro", "ding", 0.45), ("w:portazo", "hit", 0.4)])
-beat("Y cinco: corre hacia un coche, pulsa equis… y saltas por encima del capó, como en las películas.", id="s6",
-     shots=[S(None, f"v:{C}@222.9@0.47", top="5 · POR ENCIMA DEL CAPÓ", sub="CORRE + EQUIS / A")],
+beat("Y cinco: corre hacia un coche, pulsa la cruz… y saltas por encima del capó, como en las películas.", id="s6",
+     shots=[S(None, f"v:{C}@222.9@0.47", top="5 · POR ENCIMA DEL CAPÓ", sub="CORRE + CRUZ / A")],
      sfx=[("w:cinco", "ding", 0.45), ("w:capó", "whoosh", 0.4)])
 beat("¿Cuál no conocías? Suscríbete para más secretos de GTA 6.", id="s7", hold=1.6,
      shots=[S(None, "g:sub", lines=["Más secretos de GTA 6", "con partidas reales"])],

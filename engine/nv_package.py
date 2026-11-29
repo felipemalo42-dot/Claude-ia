@@ -426,7 +426,7 @@ V["bs"] = dict(
     intro=("Cinco controles que GTA 6 no explica: bajarte del coche pulsando dos veces triángulo/Y para dejar el motor en marcha (ideal "
            "para huir tras un atraco); lo mismo en un barco, que sigue en línea recta mientras caminas por la cubierta; mantener "
            "círculo/B al volante para agacharte y que no te vean; cuadrado/X dentro del coche para dar un portazo; y correr y pulsar "
-           "equis/A junto a un coche para saltar por encima del capó. (Mandos de PlayStation / Xbox; vistos en la guía de IGN.)"),
+           "cruz/A junto a un coche para saltar por encima del capó. (Mandos de PlayStation / Xbox; vistos en la guía de IGN.)"),
     credits=[("BuoEBQYYVYI", "toda la partida de los controles")],
     prensa=[], outro="¿Cuál no conocías? Suscríbete para más secretos de GTA 6.", tags="#GTA6 #GTAVI #shorts",
     keywords="GTA 6, GTA VI, GTA 6 trucos, GTA 6 controles, GTA 6 botones secretos, GTA 6 consejos, GTA 6 tips, Sal y Asfalto")
