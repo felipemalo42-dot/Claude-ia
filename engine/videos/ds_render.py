@@ -208,7 +208,9 @@ def g_sq(c, t, d, sh, ctx):
     for j, ln in enumerate(lines):
         q = ease_out_back(prog(t, 0.1 + 0.15 * j, 0.45 + 0.15 * j))
         c.save(); c.translate(W / 2, y0 + j * 135); c.scale(0.7 + 0.3 * q, 0.7 + 0.3 * q)
-        draw_text(c, ln, 0, 45, "anton", 120, TH["acc"] if j in sh.get("hl", [len(lines) - 1]) else WHITE, clamp(q * 1.4), align="center", tracking=2); c.restore()
+        sz = 120; tw_ = text_w(ln, font("anton", sz), 2)
+        if tw_ > W - 100: sz = int(sz * (W - 100) / tw_)   # la línea cabe siempre en el ancho de la pantalla
+        draw_text(c, ln, 0, 45, "anton", sz, TH["acc"] if j in sh.get("hl", [len(lines) - 1]) else WHITE, clamp(q * 1.4), align="center", tracking=2); c.restore()
     if sh.get("sub"): draw_text(c, sh["sub"], W / 2, y0 + len(lines) * 135 + 70, "intersb", 46, GRAY, ease_out(prog(t, 0.7, 1.1)), align="center")
 
 def g_scta(c, t, d, sh, ctx):
