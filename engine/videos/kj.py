@@ -26,23 +26,17 @@ beat("Se llama Tenebrae Lux. Y mira los créditos: «Una producción de Johannes
      shots=[S(None, f"c:{T}@1903.5", top="UN JUEGO DENTRO DE GTA 6"),
             S("«Una producción", f"c:{T}@1914.8", top="«A JOHANNES ZUCH PRODUCTION»")],
      sfx=[("w:Johannes", "stamp", 0.45)])
-beat("«Basada en una idea original de Johannes Zuch». «Protagonizada por Johannes Zuch… como el Hombre».", id="s3",
+beat("«Basada en una idea original de Johannes Zuch». «Protagonizada por Johannes Zuch». «Escrita por Johannes Zuch».", id="s3",
      shots=[S(None, f"c:{T}@1925.4", top="IDEA ORIGINAL: JOHANNES ZUCH"),
-            S("«Protagonizada", f"c:{T}@1930.0", top="PROTAGONISTA: JOHANNES ZUCH")],
-     sfx=[("w:«Protagonizada", "ding", 0.4)])
-beat("«Escrita por Johannes Zuch». Y la música… también es suya.", id="s4",
-     shots=[S(None, f"c:{T}@1942.0", top="GUION: JOHANNES ZUCH"), S("Y la música", f"c:{T}@1946.6", top="MÚSICA: JOHANNES ZUCH")],
-     sfx=[("w:también", "ding", 0.4)])
+            S("«Protagonizada", f"c:{T}@1930.0", top="PROTAGONISTA: JOHANNES ZUCH"), S("«Escrita", f"c:{T}@1942.0", top="GUION: JOHANNES ZUCH")],
+     sfx=[("w:«Protagonizada", "ding", 0.4), ("w:«Escrita", "ding", 0.4)])
 beat("¿Te suena? Es la broma de siempre con Hideo Kojima, el creador de Metal Gear: su nombre, por todas partes.", id="s5",
      shots=[S(None, "g:sq", lines=["HIDEO KOJIMA", "SU NOMBRE, POR TODAS PARTES"], hl=[0], y=760)],
      sfx=[("w:Kojima", "impact", 0.45)])
-beat("En Metal Gear Solid 5, cada episodio empezaba y terminaba con créditos.", id="s6",
-     shots=[S(None, "g:sq", lines=["METAL GEAR SOLID V", "CRÉDITOS EN CADA EPISODIO"], hl=[1], y=760)],
-     sfx=[])
-beat("Y GTA 6 también se ríe de sí mismo. En una red social del juego, alguien se queja: «¿Barnyard Blue antes que Race and Chase 7? Es una locura».", id="s7",
+beat("Y GTA 6 también se ríe de sí mismo. En una red social del juego, alguien se queja de que sale Barnyard Blue antes que la séptima entrega de su saga favorita.", id="s7",
      shots=[S(None, "g:sq", lines=["GTA 6 SE RÍE", "DE SÍ MISMO"], hl=[0], y=760), S("En una red social", f"v:{Q}@955.9@0.58", top="EN LA RED SOCIAL DEL JUEGO")],
-     sfx=[("w:locura", "pop", 0.4)])
-beat("Race and Chase era el nombre de GTA antes de salir, en 1997. Es el famoso «antes que GTA 6»… dentro de GTA 6.", id="s8",
+     sfx=[("w:favorita", "pop", 0.4)])
+beat("Fíjate en el nombre de esa saga: es el que tenía GTA antes de salir, en 1997. Es el famoso «antes que GTA 6»… dentro de GTA 6.", id="s8",
      shots=[S(None, "g:sq", lines=["RACE'N'CHASE", "EL NOMBRE ORIGINAL DE GTA"], hl=[0], y=760),
             S("Es el famoso", "g:sq", lines=["«ANTES QUE GTA 6»", "LA BROMA, DENTRO DEL JUEGO"], hl=[0], y=760)],
      sfx=[("w:1997", "stamp", 0.45)])
