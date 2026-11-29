@@ -166,7 +166,7 @@ beat("En la vida real, Florida es la capital mundial de las mordeduras de tibur�
 # ================================================================ 7. LA GUÍA DEL JUEGO
 beat("Y ahora, los más raros de todos. El juego tiene una guía de animales para cazar y estudiar, que hasta te recomienda qué arma usar con cada uno para no estropear la pieza. Y en ella hay ejemplares de lo más extraño.",
      id="c7a", chapter=(7, "LOS MÁS RAROS DE LA GUÍA"), mus=("tropical", 2),
-     shots=[X(U, 228.0)], sfx=[])
+     shots=[C(None, "Una guía de animales para cazar y estudiar, con el arma recomendada para no estropear la pieza.", "LA GUÍA DE ANIMALES DEL JUEGO")], sfx=[])
 beat("Una iguana azul eléctrico, a la que le faltan los pigmentos rojos y amarillos. Una pantera negra… aunque en Florida nunca se ha documentado una pantera negra de verdad.",
      id="c7b", mus=("tropical", 2),
      shots=[C(None, "«Iguana azul axántica: le falta el pigmento rojo y amarillo, y por eso es de un azul eléctrico.»", "LA GUÍA DE ANIMALES DEL JUEGO"),
