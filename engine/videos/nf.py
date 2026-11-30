@@ -1,9 +1,14 @@
-"""SHORT_17 — «La misión secreta de GTA 6 que empieza en un váter (#NoFlushers)» (9:16). Solo GTA 6. Sin destripar el final.
+"""SHORT_17 — «La misión secreta de GTA 6 que empieza en un váter (#NoFlushers)» (9:16). Solo GTA 6. Con el final.
 
-Partida real: IGN, «7 Optional Missions in GTA 6 You Won't Want to Miss» (19/11/2026, 4K). Lo que se cuenta es lo que
-explica IGN y lo que se ve: el movimiento No Flushers (una conspiración sobre las aguas residuales de Leonida), el aviso en
-un tablón de anuncios que hay que escanear (al autor de IGN le costó llegar hasta la hora 80), la cita en Hank's Waffles con
-el doctor Merle, lo que pide para comer y el rastreador que tira por el váter. Se evitan los rótulos de capítulo de IGN.
+Partida real: IGN, «7 Optional Missions in GTA 6 You Won't Want to Miss» (19/11/2026, 4K). Lo que se ve: el aviso que hay que
+escanear en un tablón de anuncios (al autor de IGN le costó llegar hasta la hora 80), el mensaje que cita en Frank's Waffles
+(en pantalla: «I'll be at the Frank's Waffles in Vice City»), el doctor Merle, lo que pide para comer, el rastreador que tira
+por el váter y el van que sigue la pista de noche. Se evitan los rótulos de capítulo de IGN.
+El final (la partida de IGN no lo enseña y no hay grabación archivada; va en tarjetas): la misión se llama The Final Flush; el
+rastreador lleva a una depuradora de aguas residuales cerca de Hamlet; una escalera secreta lleva a una cámara; Merle se mete y te
+pide que lo «tires por el váter»; luego entras tú, te despiertas en casa y ganas resistencia máxima para siempre (GamesRadar,
+Windows Central, Game8, Hold To Reset). En un búnker de las islas Frampton (código 3612) hay tres cuerpos: Merle, el
+protagonista con el que jugaste y un hombre calvo (Hold To Reset, GTA Scoop). Lo de los clones es una teoría de los jugadores.
 """
 import os
 import numpy as np
@@ -25,12 +30,10 @@ beat("Todo empieza con un rumor: un grupo, los No Flushers, cree que en Leonida 
 beat("Para dar con ellos, hay que escanear un aviso en un tablón de anuncios.", id="s3",
      shots=[S(None, f"v:{M}@214.5@0.42", top="EL TABLÓN DE ANUNCIOS")],
      sfx=[("w:escanear", "ding", 0.4)])
-beat("El mensaje te manda a un restaurante de gofres de Vice City: Hank's Waffles.", id="s4",
-     shots=[S(None, f"v:{M}@219.0@0.42", top="EL MENSAJE"), S("Hank's Waffles", f"c:{M}@223.9", top="LA CITA")],
-     sfx=[])
-beat("Allí te espera el doctor Merle, con un plan.", id="s5",
-     shots=[S(None, f"v:{M}@227.7@0.45", top="HANK'S WAFFLES"), S("el doctor Merle", f"v:{M}@233.8@0.55", top="EL DOCTOR MERLE")],
-     sfx=[("w:plan", "ding", 0.4)])
+beat("El mensaje te cita en Frank's Waffles, en Vice City, con el doctor Merle.", id="s4",
+     shots=[S(None, f"v:{M}@219.0@0.42", top="EL MENSAJE"), S("Frank's Waffles", f"v:{M}@225.7@0.40", top="FRANK'S WAFFLES"),
+            S("con el doctor Merle", f"v:{M}@233.8@0.55", top="EL DOCTOR MERLE")],
+     sfx=[("w:Merle", "ding", 0.4)])
 beat("Pide lo más asqueroso de la carta…", id="s6",
      shots=[S(None, f"v:{M}@239.7@0.45", top="EL PEDIDO")],
      sfx=[])
@@ -41,10 +44,24 @@ beat("…y, por una vez, tira de la cadena. Con un rastreador dentro.", id="s7",
 beat("Tu misión: seguir la pista de ese rastreador… de noche.", id="s8",
      shots=[S(None, f"v:{M}@248.0@0.50", top="LA PERSECUCIÓN")],
      sfx=[])
-beat("¿Adónde lleva? Eso no te lo voy a destripar. Solo te digo que la cosa se vuelve una auténtica locura.", id="s9",
-     shots=[S(None, f"v:{M}@205.4@0.55", top="¿ADÓNDE LLEVA?")],
-     sfx=[("w:locura", "impact", 0.4)])
-beat("Suscríbete para más secretos de GTA 6.", id="s10", hold=1.6,
+beat("¿Adónde lleva? A una depuradora de aguas residuales, cerca de Hamlet.", id="s9",
+     shots=[S(None, "g:sq", lines=["¿ADÓNDE LLEVA?", "A UNA DEPURADORA"], sub="cerca de Hamlet", y=740)],
+     sfx=[("w:depuradora", "impact", 0.4)])
+beat("Dentro, tras una escalera secreta, hay una cámara enorme… y Merle se mete en ella.", id="s10",
+     shots=[S(None, "g:sq", lines=["UNA ESCALERA", "SECRETA"], y=760), S("hay una cámara", "g:sq", lines=["UNA CÁMARA", "ENORME"], y=760),
+            S("y Merle se mete", "g:sq", lines=["MERLE", "SE METE DENTRO"], y=760)],
+     sfx=[("w:secreta", "ding", 0.4)])
+beat("Y te pide que tires de la cadena… con él dentro.", id="s11",
+     shots=[S(None, "g:sq", lines=["TIRA DE LA CADENA…", "CON ÉL DENTRO"], y=760)],
+     sfx=[("w:cadena", "whoosh", 0.45)])
+beat("Luego entras tú… y te despiertas en casa, con más resistencia para siempre.", id="s12",
+     shots=[S(None, "g:sq", lines=["LUEGO", "ENTRAS TÚ"], y=760), S("y te despiertas", "g:sq", lines=["TE DESPIERTAS EN CASA", "+ RESISTENCIA"], sub="para siempre", y=740)],
+     sfx=[("w:resistencia", "ding", 0.4)])
+beat("Y lo más raro: en un búnker de las islas Frampton hay tres cuerpos. El de Merle… y el tuyo. ¿Clones?", id="s13",
+     shots=[S(None, "g:sq", lines=["UN BÚNKER", "TRES CUERPOS"], sub="islas Frampton", y=740), S("El de Merle", "g:sq", lines=["EL DE MERLE…", "Y EL TUYO"], y=760),
+            S("¿Clones?", "g:sq", lines=["¿CLONES?"], sub="la teoría de los jugadores", y=800)],
+     sfx=[("w:cuerpos", "impact", 0.45), ("w:tuyo", "stamp", 0.45)])
+beat("Suscríbete para más secretos de GTA 6.", id="s14", hold=1.6,
      shots=[S(None, "g:sub", lines=["Más secretos de GTA 6", "con partidas reales"])],
      sfx=[(0.0, "pop", 0.45)])
 

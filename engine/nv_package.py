@@ -432,15 +432,22 @@ V["bs"] = dict(
     keywords="GTA 6, GTA VI, GTA 6 trucos, GTA 6 controles, GTA 6 botones secretos, GTA 6 consejos, GTA 6 tips, Sal y Asfalto")
 V["nf"] = dict(
     folder="SHORT_17_GTA6_NO_FLUSHERS", long=False,
-    title="La misión secreta de GTA 6 que empieza en un váter 🚽 #shorts",
-    alts=["#NoFlushers: la conspiración de las cloacas de GTA 6 #shorts", "La misión de GTA 6 que casi nadie encuentra #shorts"],
-    intro=("Una de las misiones más escondidas de GTA 6: el movimiento No Flushers cree que en Leonida pasa algo raro con las aguas "
-           "residuales. Para dar con ellos hay que escanear un aviso en un tablón de anuncios (al autor de la guía de IGN le costó llegar "
-           "hasta la hora 80); te citan en Hank's Waffles con el doctor Merle, que pide lo más asqueroso de la carta y tira de la "
-           "cadena con un rastreador dentro. Adónde lleva, no lo contamos."),
-    credits=[("xnNu7YybiCM", "toda la partida de la misión")],
-    prensa=[], outro="¿La habías encontrado? Suscríbete para más secretos de GTA 6.", tags="#GTA6 #GTAVI #shorts",
-    keywords="GTA 6, GTA VI, GTA 6 No Flushers, GTA 6 misión secreta, GTA 6 Dr Merle, GTA 6 Hank's Waffles, GTA 6 secretos, Sal y Asfalto")
+    title="La misión secreta de GTA 6 que empieza en un váter… y su final 🚽 #shorts",
+    alts=["#NoFlushers: la conspiración de las cloacas de GTA 6 (con final) #shorts", "La misión de GTA 6 que casi nadie encuentra #shorts"],
+    intro=("⚠️ Con el final de la misión. Una de las misiones más escondidas de GTA 6 (The Final Flush): el movimiento No Flushers cree "
+           "que en Leonida pasa algo raro con las aguas residuales. Para dar con ellos hay que escanear un aviso en un tablón de anuncios "
+           "(al autor de la guía de IGN le costó llegar hasta la hora 80); te citan en Frank's Waffles con el doctor Merle, que pide lo "
+           "más asqueroso de la carta y tira de la cadena con un rastreador dentro. El rastreador lleva a una depuradora cerca de Hamlet, "
+           "donde una escalera secreta baja a una cámara: Merle se mete y te pide que lo tires por el váter; luego entras tú, te "
+           "despiertas en casa y ganas resistencia máxima para siempre. Y en un búnker de las islas Frampton aparecen tres cuerpos, "
+           "el de Merle y el del protagonista con el que jugaste. ¿Clones? Es la teoría de los jugadores."),
+    credits=[("xnNu7YybiCM", "el aviso, el mensaje, Frank's Waffles, el doctor Merle y la persecución (el final va en tarjetas: no hay partida de IGN que lo enseñe)")],
+    prensa=["• The Final Flush, paso a paso (GamesRadar+) — https://www.gamesradar.com/games/grand-theft-auto/gta-6-final-flush-increase-maximum-stamina/",
+            "• The Final Flush (Windows Central) — https://www.windowscentral.com/gaming/how-to-start-and-complete-the-final-flush-hidden-side-mission-in-gta-6-and-get-a-permanent-stamina-increase",
+            "• Qué le pasa al doctor Merle (Game8) — https://game8.co/games/GTA-6/archives/640209",
+            "• El búnker de las islas Frampton (Hold To Reset) — https://holdtoreset.com/gta-6-the-final-flush-guide/"],
+    outro="¿Te esperabas este final? Suscríbete para más secretos de GTA 6.", tags="#GTA6 #GTAVI #shorts",
+    keywords="GTA 6, GTA VI, GTA 6 No Flushers, GTA 6 The Final Flush, GTA 6 misión secreta, GTA 6 Dr Merle, GTA 6 Frank's Waffles, GTA 6 clones, GTA 6 secretos, Sal y Asfalto")
 V["an"] = dict(
     folder="VIDEO_LARGO_7_GTA6_ANIMALES", long=True,
     title="Los animales más raros de GTA 6 (y su historia real) 🐊",
