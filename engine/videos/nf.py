@@ -38,7 +38,7 @@ beat("Pide lo más asqueroso de la carta…", id="s6",
      shots=[S(None, f"v:{M}@239.7@0.45", top="EL PEDIDO")],
      sfx=[])
 beat("…y, por una vez, tira de la cadena. Con un rastreador dentro.", id="s7", pause_mul=0.4,
-     shots=[S(None, f"v:{M}@242.1@0.50", top="AL BAÑO"), S("tira de la cadena", f"v:{M}@245.1@0.50", top="TIRA DE LA CADENA"),
+     shots=[S(None, f"v:{M}@242.1@0.50", top="AL BAÑO", dt=-0.12), S("tira de la cadena", f"v:{M}@245.1@0.50", top="TIRA DE LA CADENA"),
             S("Con un rastreador", "g:sq", lines=["UN RASTREADOR", "POR EL VÁTER"], hl=[0], y=760)],
      sfx=[("w:cadena", "whoosh", 0.45)])
 beat("Tu misión: seguir la pista de ese rastreador… de noche.", id="s8",
