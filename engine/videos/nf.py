@@ -32,7 +32,7 @@ beat("Para dar con ellos, hay que escanear un aviso en un tablón de anuncios.",
      sfx=[("w:escanear", "ding", 0.4)])
 beat("El mensaje te cita en Frank's Waffles, en Vice City, con el doctor Merle.", id="s4",
      shots=[S(None, f"v:{M}@219.0@0.42", top="EL MENSAJE"), S("Frank's Waffles", f"v:{M}@225.7@0.44", top="FRANK'S WAFFLES", dt=0.25),
-            S("con el doctor Merle", f"v:{M}@233.8@0.55", top="EL DOCTOR MERLE")],
+            S("con el doctor Merle", f"v:{M}@232.3@0.70", top="EL DOCTOR MERLE")],
      sfx=[("w:Merle", "ding", 0.4)])
 beat("Pide lo más asqueroso de la carta…", id="s6",
      shots=[S(None, f"v:{M}@239.7@0.45", top="EL PEDIDO")],
