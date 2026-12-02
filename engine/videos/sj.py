@@ -15,7 +15,7 @@ EX = dict(exag=0.6, cfg=0.4)
 def beat(vo="", **k): B.append(dict(vo=vo, scene=(R.scene if not B else None), **{**EX, **k}))
 def S(anchor, src, **k): return dict(anchor=anchor, src=src, **k)
 Z, N, G, J = "Zh6VrJuW_i8", "Noj01-ScLv8", "OgHePn5Kfls", "Iy1N9vfQlOM"
-LOW = dict(z=(1.2, 1.24), fy=0.35)
+LOW = dict(z=(1.22, 1.26), fy=0.0)      # recorte vertical que deja fuera los subtítulos quemados del original
 
 beat("¿Qué pasa si en el prólogo de GTA 6 escapas de la policía… en moto de agua?", id="s1", pre=0.1, tono="sorpresa",
      shots=[S(None, f"c:{J}@5.6", top="EL PRÓLOGO DE GTA 6"), S("en moto de agua", f"c:{J}@10.2", top="EN MOTO DE AGUA")],
@@ -27,7 +27,7 @@ beat("Pero si consigues escapar, el juego vuelve a la entrevista de Lucía en la
 beat("«¿Ibas en una qué?». «En una moto de agua». «Es Vice City: todo el mundo tiene una».", id="s4", tono="sorpresa",
      shots=[S(None, f"c:{J}@25.4", top="DIÁLOGO ESPECIAL"), S("«Es Vice City", f"c:{J}@30.2")], sfx=[("w:todo el mundo", "ding", 0.4)])
 beat("Y si huyes en coche, al volver sigues al volante… hasta que explota la tinta del dinero.", id="s5",
-     shots=[S(None, f"c:{G}@33.8", top="EN COCHE"), S("hasta que explota", f"c:{G}@36.0", top="LA TINTA")], sfx=[("w:explota", "impact", 0.45)])
+     shots=[S(None, f"c:{G}@30.3", top="EN COCHE"), S("al volver", f"c:{G}@32.3"), S("hasta que explota", f"c:{G}@34.4", top="LA TINTA")], sfx=[("w:explota", "impact", 0.45)])
 beat("Rockstar pensó en cada huida. Y tú, ¿escapaste? El experimento completo, en el canal. Suscríbete.", id="s6", hold=1.6, tono="animada",
      shots=[S(None, f"v:{Z}@758.0@0.50", **LOW), S("Suscríbete", "g:sub", lines=["El prólogo, a prueba", "completo en el canal"])], sfx=[(0.0, "pop", 0.45)])
 
