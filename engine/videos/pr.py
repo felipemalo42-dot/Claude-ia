@@ -31,15 +31,15 @@ ZIN = dict(z=(1.0, 1.2))
 # ================================================================ APERTURA
 beat("Esta es la primera huida de GTA 6. Lucía acaba de atracar una tienda… y la policía va detrás.", pre=0.2, id="o01",
      mus=("electro", 2), tono="sorpresa", hold=1.0,
-     shots=[X(Z, 744.0)], sfx=[(0.0, "riser", 0.3)],
+     shots=[X(Z, 742.0)], sfx=[(0.0, "riser", 0.3)],
      sb=dict(accion="Lucía corre por los muelles con la bolsa del dinero", sonido="Sirenas y pasos del juego", camara="Seguimiento por detrás",
              objetivo="Gancho: acción real desde el primer fotograma"))
 beat("Casi todo el mundo la juega igual: corre unos segundos… y la atrapan. Pero hay jugadores que consiguieron escapar. Y el juego cambia.",
      id="o02", mus=("electro", 2),
-     shots=[X(N, 344.0), XA("Pero hay jugadores", G, 10.2), XA("Y el juego cambia", G, 22.4)], sfx=[("w:cambia", "impact", 0.4)])
+     shots=[X(N, 344.0), XA("Pero hay jugadores", Z, 757.0), XA("Y el juego cambia", G, 22.4)], sfx=[("w:cambia", "impact", 0.4)])
 beat("Hoy jugamos el prólogo de todas las formas posibles: atrapada, escapando a pie, en coche… y en moto de agua. Para descubrir qué cambia… y por qué, hagas lo que hagas, acaba igual.",
      id="o03", mus=("electro", 1), tono="animada",
-     shots=[X(J, 6.0), S("Para descubrir", "g:cover", kicker="EXPERIMENTO", lines=["¿SE PUEDE ESCAPAR", "EN EL PRÓLOGO?"], sub="GTA 6 · el primer golpe de Lucía")],
+     shots=[X(J, 6.4), S("Para descubrir", "g:cover", kicker="EXPERIMENTO", lines=["¿SE PUEDE ESCAPAR", "EN EL PRÓLOGO?"], sub="GTA 6 · el primer golpe de Lucía")],
      sfx=[("w:Para descubrir", "stamp", 0.45)],
      sb=dict(objetivo="Promesa: varias partidas, una pregunta y una respuesta inesperada al final"))
 
@@ -142,7 +142,7 @@ beat("«¿Así que corriste?». «Sí, corrí». «¿Qué se te pasó por la cab
      id="c4c", mus=("mystery", 1), tono="sorpresa",
      shots=[X(Z, 797.6), XA("«Fue instinto", Z, 811.0), XA("Es una escena", Z, 816.0)], sfx=[])
 beat("En otra variante, la consejera lee el informe: «Aquí dice que te escapaste». Y de vuelta a la acción.", id="c4d", mus=("electro", 1),
-     shots=[X(G, 18.0), XA("Y de vuelta", Z, 834.0)], sfx=[])
+     shots=[X(G, 13.2), XA("«Aquí dice", G, 16.3), XA("Y de vuelta", Z, 834.0)], sfx=[])
 beat("Pero la bolsa del dinero tiene una sorpresa.", id="c4e", mus=("electro", 2), tono="intriga", hold=2.0,
      shots=[X(Z, 846.0)], sfx=[],
      sb=dict(sonido="Lucía: «Shit, it's beeping», con el pitido de la bolsa"))
@@ -157,12 +157,12 @@ beat("Si te está gustando el experimento, dale like y suscríbete a Sal y Asfal
 # ================================================================ 5. PARTIDAS 3 Y 4: COCHE Y MOTO DE AGUA
 beat("¿Y si te escapas en coche? El juego lo recuerda: al volver a la acción, sigues al volante. Pero la tinta explota igual… y el coche queda inservible.",
      id="c5a", chapter=(5, "PARTIDAS 3 Y 4 · COCHE Y MOTO DE AGUA"), mus=("electro", 2),
-     shots=[X(G, 31.6), XA("sigues al volante", G, 33.8), XA("Pero la tinta", G, 36.0)], sfx=[("w:explota", "impact", 0.4)])
+     shots=[X(G, 30.3), XA("al volver a la acción", G, 32.3), XA("Pero la tinta", G, 34.4)], sfx=[("w:explota", "impact", 0.4)])
 beat("Y luego está la opción más Vice City de todas: huir en moto de agua.", id="c5b", mus=("tropical", 2), tono="animada",
-     shots=[X(J, 1.2), XA("huir en moto", J, 9.6)], sfx=[("w:moto de agua", "whoosh", 0.4)])
+     shots=[X(J, 0.5), XA("huir en moto", J, 3.6)], sfx=[("w:moto de agua", "whoosh", 0.4)])
 beat("Rockstar lo vio venir. Si lo haces, la consejera no da crédito: «¿Ibas en una qué?». «En una moto de agua». Y Lucía se justifica: «Es Vice City: todo el mundo tiene una».",
      id="c5c", mus=("tropical", 1), tono="sorpresa",
-     shots=[X(J, 17.0), XA("«¿Ibas en una qué?»", J, 25.4), XA("Y Lucía se justifica", J, 30.0)], sfx=[("w:todo el mundo", "ding", 0.4)],
+     shots=[X(J, 15.8), XA("«¿Ibas en una qué?»", J, 25.4), XA("Y Lucía se justifica", J, 30.0)], sfx=[("w:todo el mundo", "ding", 0.4)],
      sb=dict(objetivo="Recompensa a mitad: el detalle más divertido del experimento"))
 beat("Resultado del experimento. Si te atrapan, pasas directamente a la siguiente escena. Si escapas a pie, hay entrevista extra. Si huyes en coche, vuelves al volante. Y en moto de agua, diálogo especial. Cuatro huidas distintas… y un mismo final: la tinta.",
      id="c5d", mus=("electro", 1), tono="animada",
@@ -213,7 +213,7 @@ beat("Y Lucía lo defiende: «Esto ha sido una llamada de atención para los dos
 # ================================================================ 8. LA RESPUESTA
 beat("Entonces, ¿se puede escapar en el prólogo de GTA 6? Sí… durante un rato. Puedes despistar a la policía, huir en coche o en moto de agua, y el juego te lo reconoce con escenas distintas.",
      id="c8a", chapter=(8, "LA RESPUESTA"), mus=("tension", 1), tono="animada",
-     shots=[X(G, 24.6), XA("huir en coche", N, 320.0), XA("y el juego te lo reconoce", J, 13.0)], sfx=[])
+     shots=[X(G, 24.6), XA("huir en coche", N, 320.0), XA("y el juego te lo reconoce", J, 12.6)], sfx=[])
 beat("Pero la bolsa de tinta está ahí por algo: la historia necesita que Lucía acabe en la cárcel. Porque todo GTA 6 empieza ahí.",
      id="c8b", mus=("tension", 2),
      shots=[X(Z, 916.0), XA("Porque todo GTA 6", Z, 340.0)], sfx=[])

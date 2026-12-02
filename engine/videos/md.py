@@ -40,7 +40,7 @@ beat("Pero si congelas la imagen y te acercas… parece un dedo humano.", id="o0
      sb=dict(plano="Detalle del objeto", camara="Zoom de revelación", sonido="Golpe sordo en «dedo»", objetivo="Revelación del gancho"))
 beat("Internet se ha enamorado de Mandy, la vecina de Jason. Así que hoy vamos a su casa a comprobar si hace bien. Cinco pistas. Y al final, el veredicto lo das tú.",
      id="o04", mus=("tension", 2), tono="animada",
-     shots=[X(P, 100.6), S("Cinco pistas", "g:cover", kicker="EXPEDIENTE ABIERTO", lines=["EL CASO", "MANDY"], sub="cinco pistas · un veredicto")],
+     shots=[X(P, 321.8, z=(1.05, 1.15)), S("Cinco pistas", "g:cover", kicker="EXPEDIENTE ABIERTO", lines=["EL CASO", "MANDY"], sub="cinco pistas · un veredicto")],
      sfx=[("w:Cinco pistas", "stamp", 0.45)],
      sb=dict(objetivo="Promesa clara a los 15 s: qué vamos a descubrir y por qué quedarse"))
 
@@ -120,7 +120,7 @@ beat("Y entonces lo confiesa: «Solo quiero saber por qué tengo que estar rompi
      id="c2d", mus=("mystery", 2), tono="intriga",
      shots=[X(P, 266.6)], sfx=[])
 beat("Rompiendo. A propósito. Así que no era culpa de Brian.", id="c2e", pre=0.6, mus=("tension", 1), tono="intriga", hold=0.6,
-     shots=[X(P, 272.4, **ZIN)], sfx=[("w:propósito", "stamp", 0.4)],
+     shots=[X(I, 144.0, **ZIN)], sfx=[("w:propósito", "stamp", 0.4)],
      sb=dict(sonido="Silencio breve antes y después", objetivo="Primera conexión: el fregadero no se atascó solo"))
 beat("Y justo en ese momento, sale lo que viste al principio. En otra partida se ve aún mejor: Mandy se lo arranca de la mano, dice «uy, se me olvidó»… y cambia de tema: «ya te mandé el alquiler».",
      id="c2f", mus=("tension", 2),
@@ -128,7 +128,7 @@ beat("Y justo en ese momento, sale lo que viste al principio. En otra partida se
      sb=dict(gameplay="La misma escena en la partida de IGN", objetivo="Confirmar el hallazgo desde otro ángulo"))
 beat("Si amplías la imagen, se distingue una uña… y algo que parece hueso. Guárdate esta palabra: dedo. Volverá a aparecer.",
      id="c2g", mus=("tension", 2), tono="intriga",
-     shots=[X(I, 88.3, **ZIN), XA("Guárdate", I, 173.4, **ZIN)], sfx=[("w:dedo", "impact", 0.4)],
+     shots=[X(I, 85.8, z=(1.35, 1.6), f=(0.5, 0.45), replay=True), S("Guárdate", "g:cargo", kicker="PISTA 1", txt="UN DEDO", lado="acusacion")], sfx=[("w:dedo", "impact", 0.4)],
      sb=dict(camara="Acercamiento", objetivo="Pregunta abierta que se resuelve en la pista 5"))
 beat("Y aquí está la primera contradicción. Jason le preguntó si había algo atascado, y ella dijo que no. Sale algo del desagüe… y dice que «se le olvidó». ¿Cómo se te olvida algo que no existía?",
      id="c2h", mus=("tension", 2), tono="intriga",
@@ -140,27 +140,27 @@ beat("Y aquí está la primera contradicción. Jason le preguntó si había algo
 # ================================================================ 3. PISTA 2: EL PATIO
 beat("Con el fregadero arreglado, cualquiera se iría a casa. Y casi todos lo hacen: según IGN, es un secreto muy fácil de pasar por alto. Pero si das la vuelta a la casa de Mandy…",
      id="c3a", chapter=(3, "PISTA 2 · EL PATIO"), mus=("mystery", 1), tono="intriga",
-     shots=[X(P, 287.6), XA("Y casi todos", I, 92.2), XA("Pero si das la vuelta", I, 95.6)], sfx=[])
+     shots=[X(P, 287.6), XA("Y casi todos", I, 92.2), XA("Pero si das la vuelta", I, 96.2)], sfx=[])
 beat("…encuentras garrafas y bidones de ácido, sierras… y, según la guía de IGN, cosas que servirían para deshacerse de un cuerpo.",
      id="c3b", mus=("tension", 1),
-     shots=[X(I, 99.7, **ZIN), XA("sierras", I, 103.3), XA("y, según", I, 105.4)], sfx=[("w:cuerpo", "impact", 0.35)],
+     shots=[X(I, 101.6, **ZIN), XA("sierras", I, 103.6), C("y, según", "Sierras sospechosamente adecuadas para desmembrar un cuerpo.", "IGN · LAS PISTAS DE MANDY")], sfx=[("w:cuerpo", "impact", 0.35)],
      sb=dict(plano="Modo enfoque del juego, como unos prismáticos", objetivo="Las pruebas empiezan a pesar"))
 beat("Y justo al lado, tierra removida. Algo que parece una tumba… recién cavada.", id="c3c", pre=0.8, mus=("tension", 2), tono="intriga", hold=0.8,
-     shots=[X(I, 107.4)], sfx=[],
+     shots=[X(I, 106.2)], sfx=[],
      sb=dict(sonido="Silencio antes de la frase", objetivo="Momento de más tensión de la primera mitad"))
 
 beat("Antes de abrir el maletero: si te gusta investigar Vice City con nosotros, dale like y suscríbete a Sal y Asfalto. Así sabemos que quieres más casos como este.",
      id="cta", cta=True, mus=("mystery", 1), tono="animada",
-     shots=[X(P, 350.0), S("dale like", "g:subscribe")], sfx=[("w:dale like", "ding", 0.45), ("w:suscríbete", "pop", 0.45)])
+     shots=[X(P, 22.0), S("dale like", "g:subscribe")], sfx=[("w:dale like", "ding", 0.45), ("w:suscríbete", "pop", 0.45)])
 
 # ================================================================ 4. PISTA 3: EL MALETERO
 beat("El coche de Mandy está aparcado delante de casa. Y su maletero se puede abrir.",
      id="c4a", chapter=(4, "PISTA 3 · EL MALETERO"), mus=("mystery", 2),
-     shots=[X(I, 111.8)], sfx=[])
+     shots=[X(I, 112.2)], sfx=[])
 beat("Dentro: una cuerda, cinta, más ácido… y un cuchillo de carnicero.", id="c4b", pre=0.5, mus=("tension", 2), tono="intriga",
      shots=[X(I, 116.0), XA("Dentro", I, 119.2, **ZIN)], sfx=[("w:carnicero", "impact", 0.4)])
 beat("Que, siendo justos, también podría ser el maletero de alguien que hace muchas barbacoas.", id="c4c", mus=("mystery", 1), tono="calma",
-     shots=[X(I, 122.6)], sfx=[],
+     shots=[X(I, 122.6), XA("muchas barbacoas", P, 351.0)], sfx=[],
      sb=dict(objetivo="Respiro de humor antes de la parte más incómoda"))
 
 # ================================================================ 5. PISTA 4: LA OBSESIÓN
@@ -188,28 +188,28 @@ beat("Mandy lo echa de casa: «Déjame en paz, Jason. Lo has estropeado todo». 
 
 # ================================================================ 6. PISTA 5: LOS MENSAJES
 beat("Días después, a Jason le llega un mensaje de Mandy. Y es largo.", id="c6a", chapter=(6, "PISTA 5 · LOS MENSAJES"), mus=("mystery", 2),
-     shots=[X(I, 152.6)], sfx=[("w:mensaje", "pop", 0.35)])
+     shots=[X(P, 384.0), XA("Y es largo", I, 152.8)], sfx=[("w:mensaje", "pop", 0.35)])
 beat("«Sé lo que eres, Jason. Te crees un buen tipo porque haces lo mínimo… pero en realidad eres un raro inseguro y malvado».",
      id="c6b", mus=("mystery", 2),
-     shots=[X(I, 155.4, z=(1.1, 1.3), f=(0.5, 0.45))], sfx=[])
+     shots=[X(I, 154.6, z=(1.1, 1.3), f=(0.5, 0.45))], sfx=[])
 beat("Y entonces: «Si no fueras tan guapo, te cortaría todos los dedos… para que te volvieras loco y ninguna chica te quisiera nunca más».",
      id="c6c", pre=0.8, mus=("tension", 2), tono="intriga",
-     shots=[X(I, 160.6, z=(1.2, 1.45), f=(0.5, 0.55))], sfx=[("w:dedos", "impact", 0.45)],
+     shots=[X(I, 160.9, z=(1.2, 1.45), f=(0.5, 0.55))], sfx=[("w:dedos", "impact", 0.45)],
      sb=dict(plano="El texto del móvil, ampliado", camara="Acercamiento a la frase de los dedos", objetivo="La conexión con el desagüe"))
 beat("Los dedos. Otra vez.", id="c6d", pre=0.6, mus=("tension", 2), tono="sorpresa", hold=0.6,
-     shots=[X(I, 89.4, **ZIN)], sfx=[("w:Otra vez", "stamp", 0.45)])
+     shots=[X(I, 86.8, z=(1.5, 1.75), f=(0.5, 0.45), replay=True)], sfx=[("w:Otra vez", "stamp", 0.45)])
 beat("Y remata: «Pero yo no te haría eso, porque soy una BUENA PERSONA… no como tú».", id="c6e", mus=("mystery", 1), tono="calma",
-     shots=[X(I, 165.2, z=(1.15, 1.3), f=(0.5, 0.7))], sfx=[])
+     shots=[C(None, "Pero yo no te haría eso, porque soy una BUENA PERSONA… no como tú.", "EL MENSAJE DE MANDY")], sfx=[])
 
 # ================================================================ 7. LA DEFENSA
 beat("Ahora, seamos justos con Mandy. Para mucha gente es la gran sorpresa de GTA 6: IGN la llama la estrella inesperada del juego. Y la pregunta que más se repite es si se puede salir con ella.",
      id="c7a", chapter=(7, "LA DEFENSA"), mus=("tropical", 1), tono="calma",
-     shots=[X(I, 188.6), XA("IGN la llama", I, 194.4), XA("Y la pregunta", P, 150.6)], sfx=[])
+     shots=[X(I, 169.6), XA("IGN la llama", I, 193.6), C("Y la pregunta", "¿Se puede salir con Mandy?", "LA GRAN PREGUNTA, SEGÚN IGN")], sfx=[])
 beat("La respuesta es no. Según la guía de IGN, puedes pasarte por su casa a ver qué hace… y poco más.", id="c7b", mus=("tropical", 1),
-     shots=[X(I, 182.6), XA("puedes pasarte", P, 370.0)], sfx=[])
+     shots=[X(I, 181.6), XA("puedes pasarte", I, 189.0)], sfx=[])
 beat("Y aquí viene la ironía. Mandy cotillea a la gente en las redes… y en la vida real, a su actriz, Lexie Shoaibi, le pasa lo contrario: hay gente que se hace pasar por ella en las redes sociales.",
      id="c7b2", mus=("tropical", 1), tono="sorpresa",
-     shots=[X(P, 244.6), XA("y en la vida real", P, 252.6)], sfx=[],
+     shots=[X(I, 127.0), XA("y en la vida real", I, 133.4)], sfx=[],
      sb=dict(objetivo="Dato real que conecta la pista del acoso con el mundo de fuera del juego"))
 beat("Ella se lo contó así a IGN: «¿Gente haciéndose pasar por mí? Por favor, parad… aunque también es emocionante. Es agridulce».",
      id="c7b3", mus=("tropical", 1), tono="calma",
@@ -225,7 +225,7 @@ beat("Y la defensa tiene argumentos. El ácido y las sierras: hay gente que hace
      sb=dict(plano="Marcador: cada pista frente a su explicación inocente", objetivo="Equilibrio y humor antes del veredicto"))
 beat("Y lo más importante: el juego nunca dice que Mandy haya matado a nadie. No hay confesión, ni cadáver, ni policía. Solo pistas… y el humor negro de Rockstar.",
      id="c7c", mus=("tropical", 1), tono="calma",
-     shots=[X(P, 375.0), XA("No hay confesión", I, 15.0), XA("Solo pistas", P, 122.0)], sfx=[],
+     shots=[X(P, 370.0), XA("No hay confesión", I, 15.0), XA("Solo pistas", P, 378.6)], sfx=[],
      sb=dict(objetivo="Equilibrio: es una teoría, no un hecho"))
 
 # ================================================================ 8. EL VEREDICTO

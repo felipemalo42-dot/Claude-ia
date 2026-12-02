@@ -371,7 +371,7 @@ def validate(ctx, verbose=True):
         if d > avail: bad.append((s, f"dura {d:.2f} s y solo hay {avail:.2f} s continuos", d - avail))
         vid, T0 = parse_x(s["src"]); seg = (T0, T0 + (s["t1"] - s["t0"]) * MZ.rate(vid))
         for o in used.get(vid, []):   # el mismo material no se repite en dos planos
-            if seg[0] < o[1] - 0.05 and o[0] < seg[1] - 0.05 and not s.get("cont"):
+            if seg[0] < o[1] - 0.05 and o[0] < seg[1] - 0.05 and not s.get("cont") and not s.get("replay"):   # replay: vuelta deliberada a un momento ya visto (la apertura)
                 bad.append((s, f"repite material de {vid} ({o[0]:.1f}-{o[1]:.1f})", 0))
         used.setdefault(vid, []).append(seg)
     if verbose:
