@@ -17,7 +17,7 @@ P, I = "gyGEkYIcpYY", "nMZowx_HKzM"
 LOW = dict(z=(1.12, 1.16), fy=0.0)
 
 beat("Vas a arreglarle el fregadero a tu vecina en GTA 6… y del desagüe sale esto.", id="s1", pre=0.1, tono="intriga", hold=0.8,
-     shots=[S(None, f"v:{P}@266.0@0.42", top="LA VECINA: MANDY", **LOW), S("y del desagüe", f"v:{P}@275.9@0.40", **LOW)],
+     shots=[S(None, f"v:{P}@266.4@0.42", top="LA VECINA: MANDY", **LOW), S("y del desagüe", f"v:{P}@275.0@0.40", **LOW)],
      sfx=[(0.0, "riser", 0.35)],
      sb=dict(objetivo="Gancho: algo sale del desagüe en los primeros 3 segundos"))
 beat("Ella te lo arranca de la mano: «Uy, se me olvidó».", id="s2", tono="sorpresa",
@@ -32,7 +32,7 @@ beat("Días después, te escribe: «Si no fueras tan guapo, te cortaría todos l
      shots=[S(None, f"v:{I}@153.0@0.50", top="SU MENSAJE"), S("«Si no fueras", f"v:{I}@160.6@0.50", z=(1.15, 1.35))],
      sfx=[("w:dedos", "stamp", 0.45)])
 beat("Los dedos. Otra vez.", id="s6", pre=0.4, tono="sorpresa", hold=0.5,
-     shots=[S(None, f"v:{I}@88.4@0.50", z=(1.05, 1.25))], sfx=[])
+     shots=[S(None, f"v:{I}@88.4@0.50", z=(1.05, 1.2)), S("Otra vez", f"v:{I}@164.8@0.50", z=(1.35, 1.5), fy=0.72)], sfx=[])
 beat("¿Mandy es inocente o culpable? El caso completo, en el canal. Suscríbete para más secretos de GTA 6.", id="s7", hold=1.6, tono="animada",
      shots=[S(None, f"v:{P}@300.0@0.55", top="¿INOCENTE O CULPABLE?", **LOW), S("Suscríbete", "g:sub", lines=["El caso Mandy", "completo en el canal"])],
      sfx=[(0.0, "pop", 0.45)])

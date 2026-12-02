@@ -18,10 +18,10 @@ EX = dict(exag=0.6, cfg=0.4)
 def beat(vo="", **k): B.append(dict(vo=vo, scene=(R.scene if not B else None), **{**EX, **k}))
 def S(anchor, src, **k): return dict(anchor=anchor, src=src, **k)
 T = "c702ZjW9ESw"
-LOW = dict(z=(1.14, 1.18), fy=0.0)      # recorte vertical sin los subtítulos en inglés ni el logo de abajo
+LOW = dict(z=(1.24, 1.28), fy=0.0)      # recorte vertical sin los subtítulos en inglés ni el logo de abajo
 
 beat("Lucía acaba de robar este coche… y el coche acaba de secuestrarla.", id="s1", pre=0.1, tono="sorpresa",
-     shots=[S(None, f"v:{T}@206.0@0.58", top="LUCÍA, AL VOLANTE", **LOW), S("y el coche", f"v:{T}@121.0@0.45", top="SIN CONDUCTOR", **LOW)],
+     shots=[S(None, f"v:{T}@206.4@0.58", top="LUCÍA, AL VOLANTE", **LOW), S("y el coche", f"v:{T}@121.0@0.45", top="SIN CONDUCTOR", **LOW)],
      sfx=[(0.0, "riser", 0.35), ("w:secuestrarla", "impact", 0.45)],
      sb=dict(accion="Lucía dentro, el coche gira solo por el aparcamiento", plano="Primer plano en el asiento y plano general del coche",
              sonido="Motor eléctrico y el golpe en «secuestrarla»", objetivo="Gancho: algo no cuadra en los 3 primeros segundos"))
@@ -30,14 +30,14 @@ beat("En cuanto detecta el robo, cierra las puertas, se conduce solo… y la pas
             S("hasta que llegue", f"v:{T}@196.0@0.50", **LOW)],
      sfx=[("w:cierra", "pop", 0.35)],
      sb=dict(accion="El coche baja rampas y da vueltas sin control", camara="Seguimiento por detrás", transicion="Corte en movimiento"))
-beat("Y mientras tanto, le habla. «Ante tu inminente arresto, practica la atención plena. Inspira en seis… y espira en seis».", id="s3",
+beat("Y mientras tanto, le habla. «Ante tu inminente arresto, te sugiero meditar. Toma aire contando hasta seis… y suéltalo contando hasta seis».", id="s3",
      pre=1.6, tono="calma",
      shots=[S(None, f"v:{T}@24.6@0.50", top="EL ASISTENTE DEL COCHE", **LOW), S("«Ante tu", f"v:{T}@90.0@0.60", **LOW)],
      sfx=[],
      sb=dict(sonido="Antes de la frase se oye al coche en inglés, solo (1,6 s); después, la narradora lo traduce en calma",
              objetivo="Primer chiste: el coche te calma para que te detengan"))
 beat("¿Música? «Lo siento, no tienes permiso. Considera comprarte un coche propio».", id="s4", tono="sorpresa",
-     shots=[S(None, f"v:{T}@50.0@0.50", **LOW), S("«Lo siento", f"v:{T}@64.0@0.50", **LOW)], sfx=[("w:propio", "ding", 0.4)])
+     shots=[S(None, f"v:{T}@50.0@0.50", **LOW), S("«Lo siento", f"v:{T}@74.0@0.58", **LOW)], sfx=[("w:propio", "ding", 0.4)])
 beat("Le ofrece llamar a su abogado… por una pequeña tarifa. Y le lee la reseña de un preso feliz: «La cárcel de Hamlet me cambió la vida. Cinco estrellas».",
      id="s5", shots=[S(None, f"v:{T}@100.0@0.55", **LOW), S("Y le lee", f"v:{T}@126.0@0.45", top="RESEÑAS DE LA CÁRCEL", **LOW)],
      sfx=[("w:Cinco estrellas", "ding", 0.4)],

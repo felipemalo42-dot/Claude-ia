@@ -8,7 +8,7 @@ prólogo acaba igual. Título y miniatura sin spoilers.
 Partidas reales:
 - GTA Series, «GTA 6 - Prologue [Full Walkthrough - PS5 4K]» (sin comentarista): la rama en la que Lucía escapa un rato
   («So you're saying you ran?»), el paquete de tinta y la captura; sonido del juego. Se recorta el logo y los subtítulos.
-- TG, «GTA 6 - Gameplay of the First 40 Minutes on PS5 | 4K» (sin comentarista): la rama en la que la atrapan enseguida.
+- Testing Games, «GTA 6 - Gameplay of the First 40 Minutes on PS5 | 4K» (sin comentarista): la rama en la que la atrapan enseguida.
 - IGN, «The GTA 6 prologue changes based on your decisions» y «Rockstar made a special cutscene for gamers who tried to escape
   by jet ski in GTA 6» (vídeos verticales): solo la franja de partida, sin sus rótulos ni subtítulos.
 Datos de las ramas: IGN (escapar en coche → sigues al volante y el coche queda inservible; moto de agua → diálogo alternativo).
@@ -48,37 +48,77 @@ beat("Pero antes de la huida, el juego te lleva atrás. Vice City, dos años ant
      tono="calma", hold=0.6,
      shots=[X(Z, 19.6)], sfx=[],
      sb=dict(plano="El rótulo del propio juego: «Vice City, two years ago»", transicion="Salto en el tiempo"))
-beat("Así se conocen Jason y Lucía: una noche, con la policía delante… y ella se inventa sobre la marcha que son novios.",
+beat("Así se conocen Jason y Lucía. Él intenta llevarse un coche… y aparece ella, furiosa: «¿Qué haces con el coche de mi madre?».",
      id="c1b", mus=("mystery", 1),
-     shots=[X(Z, 56.0), XA("y ella se inventa", Z, 76.0)], sfx=[])
-beat("«Sí, es mi novio. Es un coche nuevo, y estábamos discutiendo quién conducía».", id="c1c", mus=("mystery", 1), tono="sorpresa", hold=1.2,
-     shots=[X(Z, 84.0)], sfx=[])
-beat("Funciona. Se van juntos… y conduce ella, claro.", id="c1d", mus=("tropical", 1), tono="sorpresa",
-     shots=[X(Z, 118.0), XA("y conduce ella", Z, 126.0)], sfx=[])
-beat("Pasan los meses. Él vive de robar coches; ella quiere entrar en el negocio: «Llévame, sé usar una pistola». Y Jason, tajante: «Esta vida no es para ti».",
+     shots=[X(Z, 28.4), XA("y aparece ella", Z, 33.6)], sfx=[])
+beat("Pero llega la policía.", id="c1b2", mus=("mystery", 1), tono="intriga", hold=0.6,
+     shots=[X(Z, 43.6)], sfx=[("w:policía", "whoosh", 0.3)])
+beat("Y Lucía le confiesa a Jason en voz baja: «En realidad no es mi coche. Lo robé… para mi madre». Y añade: «Sígueme la corriente».",
+     id="c1b3", mus=("mystery", 1), tono="sorpresa",
+     shots=[X(Z, 60.4), XA("Y añade", Z, 69.6)], sfx=[],
+     sb=dict(plano="Los dos con las manos en alto, ante el coche patrulla", objetivo="Humor: el primer giro de su historia"))
+beat("Al policía le cuenta otra historia: «Sí, es mi novio. Es un coche nuevo, y estábamos discutiendo quién conducía. Él quería, pero conduce peor que mi abuela… y eso que tiene cataratas».",
+     id="c1c", mus=("mystery", 1), tono="sorpresa", hold=0.6,
+     shots=[X(Z, 78.0), XA("Él quería", Z, 91.0)], sfx=[("w:cataratas", "pop", 0.35)])
+beat("El policía la llama loca. Mala idea.", id="c1c2", mus=("mystery", 2), tono="sorpresa", hold=1.2,
+     shots=[X(Z, 99.0), XA("Mala idea", Z, 111.4)], sfx=[("w:Mala idea", "impact", 0.4)],
+     sb=dict(sonido="En la pausa se oye la pelea", objetivo="Sorpresa: Lucía no es de las que se callan"))
+beat("Y se escapan juntos… conduciendo ella, claro.", id="c1d", mus=("tropical", 1), tono="sorpresa",
+     shots=[X(Z, 115.6), XA("conduciendo ella", Z, 121.2)], sfx=[])
+beat("Escondidos en el coche, Jason le pregunta: «¿De verdad lo robaste para tu madre?». «Quiere ser agente inmobiliaria. Para triunfar en eso, hay que dar el pego». Y él, como buen profesional: «Pues cámbiale las matrículas antes de dárselo».",
+     id="c1d2", mus=("tropical", 1),
+     shots=[X(Z, 141.0), XA("«Quiere ser", Z, 147.4), XA("Y él", Z, 154.0)], sfx=[])
+beat("Él se ofrece a irse para que ella pueda irse a la cama. «¿A la cama? ¿Me tomas el pelo?». Y por fin, se presentan: «Soy Jason».",
+     id="c1d3", mus=("tropical", 1), tono="animada",
+     shots=[X(Z, 162.0), XA("«¿A la cama", Z, 166.4), XA("Y por fin", Z, 170.4)], sfx=[])
+beat("Tiempo después, ya viven juntos. «Todavía no me creo que me liara con un ladrón de coches», bromea ella. Pero sabe que Jason anda en algo peor: vuelve a casa «con un fajo de billetes». Ella quiere entrar: «Llévame, sé usar una pistola». Y Jason, tajante: «Esta vida no es para ti. No es para nadie».",
      id="c1e", mus=("tropical", 1),
-     shots=[X(Z, 188.0), XA("ella quiere", Z, 214.0), XA("Y Jason", Z, 224.6)], sfx=[])
+     shots=[X(Z, 196.6), XA("Pero sabe", Z, 207.0), XA("Ella quiere", Z, 219.4), XA("Y Jason", Z, 225.8)], sfx=[])
+beat("Le promete una buena cena, ir de compras… y pensar «un plan que no sea una estupidez». Pero ella no quiere esperar: «Pues lo haré por mi cuenta». «No, no lo harás».",
+     id="c1e2", mus=("mystery", 1), tono="intriga",
+     shots=[X(Z, 229.6), XA("Pero ella", Z, 238.6)], sfx=[],
+     sb=dict(objetivo="Plantar la decisión que la lleva a la cárcel"))
 beat("Y entonces, una llamada.", id="c1f", pre=0.8, mus=("mystery", 1), tono="intriga", hold=3.4,
      shots=[X(Z, 249.0)], sfx=[],
      sb=dict(sonido="Se oye la grabación: «This is a free call from Lucia Caminos, an inmate at the Hamlet Correctional Facility»",
              objetivo="Primer giro: Lucía en la cárcel"))
 beat("«Llamada gratuita de Lucía Caminos, reclusa del Centro Penitenciario de Hamlet».", id="c1g", mus=("mystery", 1), tono="calma",
      shots=[X(Z, 262.0)], sfx=[("w:Hamlet", "stamp", 0.4)])
+beat("Lo hizo por su cuenta.", id="c1h", pre=0.3, mus=("mystery", 1), tono="intriga", hold=0.8,
+     shots=[X(Z, 274.0)], sfx=[("w:cuenta", "stamp", 0.35)])
 
 # ================================================================ 2. LA ENTREVISTA
-beat("Ahora sí, el prólogo. Lucía lleva tiempo encerrada, y hay una consejera nueva, Stephanie Gates, con una oferta: libertad vigilada, con pulsera electrónica, para dejar camas libres.",
-     id="c2a", chapter=(2, "LA ENTREVISTA"), mus=("mystery", 1),
-     shots=[X(Z, 399.0), XA("Lucía lleva tiempo", Z, 432.0), XA("Stephanie Gates", Z, 588.0), XA("libertad vigilada", Z, 614.0)], sfx=[])
+beat("Ahora sí, el prólogo. Lucía lleva unos nueve meses encerrada. Se pasa el día mirando por la ventana. «Puedes mirar ahí fuera todo el día, chica», le dice otra presa. «No va a cambiar nada».",
+     id="c2a0", chapter=(2, "LA ENTREVISTA"), mus=("mystery", 1), tono="calma",
+     shots=[X(Z, 399.0), XA("Se pasa el día", Z, 403.6), XA("«Puedes mirar", Z, 406.4)], sfx=[])
+beat("Y corre un rumor: al consejero de antes lo han despedido. Ahora le toca una nueva, una tal Gates.",
+     id="c2a1", mus=("mystery", 1),
+     shots=[X(Z, 474.6), XA("Ahora le toca", Z, 480.0)], sfx=[])
+beat("Otra presa hace averiguaciones: «Stephanie Gates. Diez años en el puesto. Muy estricta». Y le da un consejo: «Cuéntale lo que necesita saber… y no te hagas la graciosa».",
+     id="c2a2", mus=("mystery", 1),
+     shots=[X(Z, 533.0), XA("Y le da un consejo", Z, 562.0)], sfx=[])
+beat("Ya en el despacho, Gates le pregunta si sabe por qué está ahí. «Mala suerte, supongo». No: es por una oferta. Libertad vigilada, con pulsera electrónica… para dejar camas libres.",
+     id="c2a3", mus=("mystery", 1), tono="sorpresa",
+     shots=[X(Z, 588.0), XA("«Mala suerte", Z, 599.4), XA("No: es por", Z, 614.0)], sfx=[])
 beat("Solo tiene que contar cómo acabó ahí. «Tuve un mal día», dice. «Mi vida se estaba desmoronando… y vi una señal».",
      id="c2b", mus=("mystery", 2), tono="calma",
      shots=[X(Z, 628.0), XA("«Tuve un mal día»", Z, 638.0), XA("y vi una señal", Z, 650.0)], sfx=[])
-beat("La señal es una tienda. Y lo que viene después, lo juegas tú.", id="c2c", mus=("electro", 1), tono="intriga",
-     shots=[X(Z, 666.0), XA("Y lo que viene", Z, 672.0)], sfx=[])
-beat("«¡Esto es un atraco!».", id="c2d", mus=("electro", 2), tono="sorpresa", hold=2.2,
+beat("Nueve meses antes, en una cafetería. Lucía solo pide agua con hielo… y la camarera le pide que pague la cuenta.",
+     id="c2c", mus=("mystery", 1), tono="calma",
+     shots=[X(Z, 343.0), XA("Lucía solo pide", Z, 359.6), XA("y la camarera", Z, 379.0)], sfx=[],
+     sb=dict(plano="El rótulo del juego: «Nine months ago»", transicion="Salto atrás en el tiempo", objetivo="Entender la «señal»"))
+beat("Y al otro lado de la calle, la señal. Literalmente: un cartel que promete «dinero ya».", id="c2c2", mus=("electro", 1), tono="sorpresa", hold=0.6,
+     shots=[X(Z, 370.6, **ZIN)], sfx=[("w:dinero ya", "stamp", 0.4)],
+     sb=dict(plano="La tienda de cambio de cheques vista desde la cafetería", camara="Acercamiento al cartel", objetivo="Pequeña revelación"))
+beat("Lo que viene después, lo juegas tú.", id="c2c3", mus=("electro", 1), tono="intriga",
+     shots=[X(Z, 668.0)], sfx=[])
+beat("«¡Esto es un atraco!».", id="c2d", mus=("electro", 2), tono="sorpresa", hold=1.4, amb=0.35,
      shots=[X(Z, 676.0)], sfx=[("w:atraco", "impact", 0.45)],
-     sb=dict(sonido="Tras la frase, el atraco suena solo: gritos y «Hands up!»", objetivo="Entrar en la acción"))
-beat("Caja, bolsa del dinero… y sirenas.", id="c2e", mus=("electro", 2), hold=0.8,
-     shots=[X(Z, 700.0), XA("y sirenas", Z, 724.0)], sfx=[])
+     sb=dict(sonido="Tras la frase, el atraco suena de fondo", objetivo="Entrar en la acción"))
+beat("El juego te enseña a atracar sobre la marcha: amenazar al cajero, apuntar… «No quiero hacer daño a nadie», grita Lucía. «Solo necesito dinero, rápido». Bolsa del dinero… y sirenas.",
+     id="c2e", mus=("electro", 2), hold=0.8, amb=0.6,
+     shots=[X(Z, 694.6), XA("«No quiero", Z, 698.0), XA("Bolsa del dinero", Z, 710.0), XA("y sirenas", Z, 724.0)], sfx=[("w:sirenas", "whoosh", 0.35)],
+     sb=dict(plano="Las propias indicaciones del juego en pantalla", objetivo="El jugador se convierte en Lucía"))
 
 # ================================================================ 3. PARTIDA 1: ATRAPADA
 beat("Primera partida: la de casi todos. Lucía sale corriendo… pero la policía está demasiado cerca.",
@@ -95,11 +135,12 @@ beat("Y el juego salta directamente al final del prólogo. Sin escenas extra. Gu
 beat("Segunda partida. Esta vez, Lucía consigue despistarlos.", id="c4a", chapter=(4, "PARTIDA 2 · ESCAPAR A PIE"), mus=("electro", 2),
      shots=[X(Z, 752.0), XA("consigue despistarlos", Z, 764.0)], sfx=[])
 beat("Y aquí pasa algo que mucha gente no ha visto: el juego vuelve a la entrevista. Y la consejera pregunta…", id="c4b", mus=("mystery", 1),
-     tono="intriga", hold=2.4,
-     shots=[X(Z, 770.0), XA("el juego vuelve", Z, 776.0)], sfx=[],
+     tono="intriga", hold=4.0,
+     shots=[X(Z, 770.0), XA("el juego vuelve", Z, 789.0)], sfx=[],
      sb=dict(sonido="Se oye a Stephanie: «So you're saying you ran?»", objetivo="Primer descubrimiento: una escena que solo existe si escapas"))
-beat("«¿Así que corriste?». «Sí, corrí». Es una escena que solo ves si escapas.", id="c4c", mus=("mystery", 1), tono="sorpresa",
-     shots=[X(Z, 784.0)], sfx=[("w:solo ves", "ding", 0.4)])
+beat("«¿Así que corriste?». «Sí, corrí». «¿Qué se te pasó por la cabeza?». «Fue instinto. Malos instintos». Es una escena que solo ves si escapas.",
+     id="c4c", mus=("mystery", 1), tono="sorpresa",
+     shots=[X(Z, 797.6), XA("«Fue instinto", Z, 811.0), XA("Es una escena", Z, 816.0)], sfx=[])
 beat("En otra variante, la consejera lee el informe: «Aquí dice que te escapaste». Y de vuelta a la acción.", id="c4d", mus=("electro", 1),
      shots=[X(G, 18.0), XA("Y de vuelta", Z, 834.0)], sfx=[])
 beat("Pero la bolsa del dinero tiene una sorpresa.", id="c4e", mus=("electro", 2), tono="intriga", hold=2.0,
@@ -123,6 +164,13 @@ beat("Rockstar lo vio venir. Si lo haces, la consejera no da crédito: «¿Ibas 
      id="c5c", mus=("tropical", 1), tono="sorpresa",
      shots=[X(J, 17.0), XA("«¿Ibas en una qué?»", J, 25.4), XA("Y Lucía se justifica", J, 30.0)], sfx=[("w:todo el mundo", "ding", 0.4)],
      sb=dict(objetivo="Recompensa a mitad: el detalle más divertido del experimento"))
+beat("Resultado del experimento. Si te atrapan, pasas directamente a la siguiente escena. Si escapas a pie, hay entrevista extra. Si huyes en coche, vuelves al volante. Y en moto de agua, diálogo especial. Cuatro huidas distintas… y un mismo final: la tinta.",
+     id="c5d", mus=("electro", 1), tono="animada",
+     shots=[S(None, "g:list", title="EL EXPERIMENTO", subt="Cuatro huidas",
+              items=["Atrapada → escena siguiente", "A pie → «¿Así que corriste?»", "En coche → otra vez al volante", "Moto de agua → «Es Vice City»"],
+              cues=["Si te atrapan", "Si escapas", "Si huyes", "Y en moto"]),
+            XA("Cuatro huidas", N, 340.0)], sfx=[("w:la tinta", "stamp", 0.4)],
+     sb=dict(plano="Tabla de resultados", objetivo="Recompensa: la respuesta del experimento antes del giro final"))
 
 # ================================================================ 6. LO QUE DEJÓ ATRÁS (spoiler)
 beat("Aviso: a partir de aquí te contamos el final del prólogo. Si todavía no lo has jugado, este es el momento de pausar.",
@@ -132,6 +180,8 @@ beat("Hagas lo que hagas, Lucía acaba en el suelo, rodeada de policías.", id="
      shots=[X(Z, 906.0), XA("rodeada", Z, 936.0)], sfx=[])
 beat("Y cuando recupera el conocimiento, solo repite una cosa: que se dejó algo en la cafetería.", id="c6c", mus=("mystery", 2), tono="intriga", hold=1.0,
      shots=[X(Z, 944.0), XA("solo repite", Z, 952.0)], sfx=[])
+beat("«Señora, ¿qué hay en la cafetería?».", id="c6c2", mus=("mystery", 2), tono="intriga", hold=0.8,
+     shots=[X(Z, 963.6)], sfx=[])
 beat("La policía va a buscarlo.", id="c6d", pre=0.8, mus=("mystery", 2), tono="intriga", hold=0.6,
      shots=[X(N, 399.0)], sfx=[])
 beat("Era su bebé.", id="c6e", pre=0.8, mus=("tension", 2), tono="sorpresa", hold=2.4,
@@ -144,16 +194,21 @@ beat("Ahí cambia el sentido de toda la huida que acabas de jugar. No solo huía
      shots=[X(N, 414.0), XA("No solo huías", Z, 896.0)], sfx=[])
 
 # ================================================================ 7. THOMAS
+beat("En la entrevista, Lucía lo da todo por perdido: «No tengo ninguna esperanza, ¿verdad?». Y Gates le contesta con una sinceridad brutal: «Cariño, no sabes cuántas camas necesitamos liberar».",
+     id="c6h", mus=("mystery", 1), tono="calma",
+     shots=[X(Z, 986.0), XA("Y Gates", Z, 992.6)], sfx=[],
+     sb=dict(objetivo="Humor negro: la salida de Lucía depende de las camas libres"))
 beat("De vuelta en la entrevista, Lucía solo quiere saber una cosa: «¿Eso significa que recupero a Thomas?».", id="c7a", chapter=(7, "THOMAS"),
      mus=("mystery", 1), tono="calma",
      shots=[X(N, 432.0), XA("«¿Eso significa", Z, 998.0)], sfx=[])
-beat("«La custodia de tu hijo es otro asunto», le responde.", id="c7b", mus=("mystery", 1), hold=0.6,
-     shots=[X(Z, 1006.0)], sfx=[])
+beat("«La custodia de tu hijo es otro asunto», le responde. «No creo que consigas visitas enseguida. Pero una casa, un trabajo… son pasos en la buena dirección».",
+     id="c7b", mus=("mystery", 1), hold=0.6,
+     shots=[X(Z, 1004.6), XA("«No creo", Z, 1010.6)], sfx=[])
 beat("Y en su formulario aparece un nombre: la dirección del padre. Jason Duval. «Tiene antecedentes», le advierte la consejera.", id="c7c",
      mus=("mystery", 2), tono="intriga",
      shots=[X(Z, 1018.0), XA("Jason Duval", Z, 1026.0)], sfx=[("w:Jason Duval", "ding", 0.4)])
-beat("Y Lucía lo defiende: «Ha cambiado. Se acabaron las estupideces».", id="c7d", mus=("mystery", 1), tono="calma", hold=1.2,
-     shots=[X(Z, 1040.0), XA("«Ha cambiado", Z, 1048.0)], sfx=[])
+beat("Y Lucía lo defiende: «Esto ha sido una llamada de atención para los dos. Ha cambiado. Se acabaron las estupideces».", id="c7d", mus=("mystery", 1), tono="calma", hold=1.2,
+     shots=[X(Z, 1038.0), XA("Ha cambiado", Z, 1046.0)], sfx=[])
 
 # ================================================================ 8. LA RESPUESTA
 beat("Entonces, ¿se puede escapar en el prólogo de GTA 6? Sí… durante un rato. Puedes despistar a la policía, huir en coche o en moto de agua, y el juego te lo reconoce con escenas distintas.",
@@ -200,8 +255,8 @@ VIDEO = dict(id="pr", folder=FOLDER, file="VIDEO_FINAL", res_dir="trabajo", them
              voice="host", beats=B, overlay=R.overlay, grade=None, music_gain=0.26, duck=0.22, duck_release=0.9, sfx_gain=0.5,
              expr_pick=dict(seeds=2, confs=[(0.6, 0.4), (0.7, 0.45)],
                             tonos={"calma": [(0.45, 0.5), (0.5, 0.45)], "intriga": [(0.5, 0.45), (0.55, 0.42)], "sorpresa": [(0.7, 0.4), (0.8, 0.38)]}),
-             game_audio={Z: -2.0, N: -2.0}, game_duck_db=-15.0,
-             src_names={Z: "GTA Series · prólogo (escapa)", N: "TG · primeros 40 minutos (atrapada)", G: "IGN · versiones del prólogo", J: "IGN · moto de agua"},
+             mask={Z: (1.12, 1.15, 0.0)}, mask_keep=True, game_audio={Z: -2.0, N: -2.0}, game_duck_db=-15.0,
+             src_names={Z: "GTA Series · prólogo (escapa)", N: "Testing Games · primeros 40 minutos (atrapada)", G: "IGN · versiones del prólogo", J: "IGN · moto de agua"},
              retencion={"Primeros 15 s": "Huida real con sirenas; «hay jugadores que consiguieron escapar… y el juego cambia»; promesa del experimento.",
                         "Minuto 1": "Salto a «dos años antes»: cómo se conocen Jason y Lucía, con humor y el sonido de la escena.",
                         "Mitad": "Las partidas 1 y 2 (atrapada / escena extra / paquete de tinta), la llamada a la acción y la moto de agua como recompensa.",

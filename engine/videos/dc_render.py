@@ -197,7 +197,7 @@ def table(ctx):
                 for frag in sh["cues"]:
                     ct, _ = G._word_time(bd["sents"], frag, aft)
                     if ct is None: raise ValueError(f"cue «{frag}» no encontrada en el beat {bi} ({b.get('id')})")
-                    st.append(round(ct - t0, 3)); aft = ct + 0.01
+                    st.append(round(ct - t0, 3)); aft = (after - 0.02) if sh.get("cue_free") else ct + 0.01   # cue_free: cada cue se busca desde el principio del plano
                 ns["st"] = st
             shots.append(ns); last = after
     shots.sort(key=lambda s: s["t0"])
@@ -227,6 +227,10 @@ def table(ctx):
         m_ = ctx.V.get("mask", {}).get(parse_x(s_["src"])[0]) if s_["src"].startswith("x:") else None
         if not m_ or s_.get("zoom") or s_.get("nosub") or s_.get("topmask"): continue
         z0_, z1_, fy_ = m_[:3]; odd = s_.get("k", 0) % 2
+        zc = tuple(s_.get("z", (1.0, 1.05)))
+        if ctx.V.get("mask_keep") and zc != (1.0, 1.05):
+            # el plano tiene su propio movimiento (p. ej. acercamiento de revelación): se conserva, partiendo del zoom mínimo del recorte
+            s_["z"] = (max(zc[0], z0_), max(zc[1], z0_ + (zc[1] - zc[0]))); s_["f"] = (s_.get("f", (0.5, 0.5))[0], fy_); continue
         s_["z"] = (z1_, z0_) if odd else (z0_, z1_)
         s_["f"] = (m_[3], fy_) if len(m_) > 3 else (0.62 if odd else 0.38, fy_)   # 4.º valor: encuadre horizontal fijo
     _T.update(shots=shots, starts=[s["t0"] for s in shots], beats=beats, chapters=chapters, bstarts=[x["bd"]["start"] for x in beats])
@@ -596,7 +600,8 @@ def g_especie(c, t, d, sh, ctx):
     """Ficha de campo (formato de documental): nombre común, nombre «científico» (de broma, indicado en pantalla) y rasgos."""
     panel(c, t, ctx); TH = th(ctx)
     p = ease_out(prog(t, 0.05, 0.4))
-    for k in range(6): leaf(c, 120 + k * 50, 120 + 30 * math.sin(k + t), 26, TH["glow1"], 0.25 * p, rot=k * 40 + t * 6)
+    if sh.get("leaves", True):
+        for k in range(6): leaf(c, 120 + k * 50, 120 + 30 * math.sin(k + t), 26, TH["glow1"], 0.25 * p, rot=k * 40 + t * 6)
     x0, y0, w0, h0 = 260, 200, W - 520, 700
     rect(c, x0 + 14, y0 + 18, w0, h0, "#000000", 0.45 * p, r=24, blur=18)
     rect(c, x0, y0, w0, h0, "#EFE6CF", 0.97 * p, r=24); rect(c, x0, y0, w0, 110, TH["glow1"], 0.95 * p, r=24); rect(c, x0, y0 + 80, w0, 30, TH["glow1"], 0.95 * p)

@@ -1,6 +1,6 @@
 """SHORT_20 — «¿Y si huyes en moto de agua en el prólogo de GTA 6?» (9:16). Solo GTA 6. Experimento: pregunta y resultado.
 
-Partidas reales: TG («First 40 Minutes», atrapada; sonido del juego), GTA Series (prólogo, escapa: «So you're saying you ran?»;
+Partidas reales: Testing Games («First 40 Minutes», atrapada; sonido del juego), GTA Series (prólogo, escapa: «So you're saying you ran?»;
 sonido del juego) e IGN (franja de partida limpia de sus vídeos verticales: moto de agua, coche y la escena alternativa).
 Datos: IGN (si escapas en moto de agua hay diálogo alternativo; en coche sigues al volante hasta que explota la tinta).
 Sin spoilers del final del prólogo.
@@ -48,7 +48,7 @@ VIDEO = dict(id=VID, folder=FOLDER, file="SHORT_FINAL", res_dir="trabajo", theme
              expr_pick=dict(seeds=2, confs=[(0.6, 0.4), (0.7, 0.45)],
                             tonos={"calma": [(0.45, 0.5), (0.5, 0.45)], "intriga": [(0.5, 0.45), (0.55, 0.42)], "sorpresa": [(0.7, 0.4), (0.8, 0.38)]}),
              game_audio={Z: -3.0, N: -3.0}, game_duck_db=-17.0,
-             src_names={Z: "GTA Series · prólogo", N: "TG · primeros 40 minutos", G: "IGN · versiones del prólogo", J: "IGN · moto de agua"},
+             src_names={Z: "GTA Series · prólogo", N: "Testing Games · primeros 40 minutos", G: "IGN · versiones del prólogo", J: "IGN · moto de agua"},
              retencion={"Primeros 3 s": "Pregunta directa con la moto de agua en pantalla.", "Mitad": "La escena que solo existe si escapas.",
                         "Final": "El diálogo de la moto de agua y la variante del coche; lleva al experimento completo.",
                         "Experiencia": "Un experimento con respuesta, no una explicación."},

@@ -482,5 +482,91 @@ V["an"] = dict(
     tags="#GTA6 #GTAVI #GTA6Animales",
     keywords="GTA 6, GTA VI, GTA 6 animales, GTA 6 caimán, GTA 6 cocodrilo, GTA 6 oso polar, GTA 6 Skunk Ape, GTA 6 tiburón, GTA 6 Dodo Rising, GTA 6 Arthur Morgan, GTA 6 easter eggs, Sal y Asfalto")
 
+# ---------------------------------------------------------------- Shorts 18-20 y vídeos largos 8 (Mandy) y 9 (prólogo): nueva dirección
+SRC.update({
+    "c702ZjW9ESw": ("Sirloin", "Don't steal a Tesla in GTA 6, you will regret it...", "24/11/2026", yt("c702ZjW9ESw")),
+    "gyGEkYIcpYY": ("GTA Series Videos", "GTA 6 Mission #7 - Pipework (Chapter 1) [Full Walkthrough - PS5 4K]", "19/11/2026", yt("gyGEkYIcpYY")),
+    "nMZowx_HKzM": ("IGN", "GTA 6: Is Mandy Harboring a Dark Secret? | All the Creepy Clues", "20/11/2026", yt("nMZowx_HKzM")),
+    "Zh6VrJuW_i8": ("GTA Series Videos", "GTA 6 - Prologue [Full Walkthrough - PS5 4K]", "18/11/2026", yt("Zh6VrJuW_i8")),
+    "Noj01-ScLv8": ("Testing Games", "GTA 6 - Gameplay of the First 40 Minutes on PS5 | 4K", "19/11/2026", yt("Noj01-ScLv8")),
+    "OgHePn5Kfls": ("IGN", "The GTA 6 prologue changes based on your decisions", "20/11/2026", yt("OgHePn5Kfls")),
+    "Iy1N9vfQlOM": ("IGN", "Rockstar made a special cutscene for gamers who tried to escape by jet ski in GTA 6", "20/11/2026", yt("Iy1N9vfQlOM")),
+})
+PRENSA_MANDY = [
+    "• IGN: «Can you date Mandy in GTA 6? Asking for a friend.» (20/11/2026; no se puede salir con ella) — " + yt("CwveFq2HA50"),
+    "• IGN: «Why you might want to take a closer look at Mandy in GTA 6» (19/11/2026) — " + yt("docvEw4uzNM"),
+    "• IGN: «Lexie Shoaibi is excited to be in #gta6 but wants people to stop impersonating her online» (24/11/2026; la actriz de Mandy llama «agridulce» a su fama) — " + yt("ukzu-vF63Es"),
+]
+V["ac"] = dict(
+    folder="SHORT_18_GTA6_EL_COCHE_QUE_SECUESTRA", long=False, onscreen=False,
+    title="Robó un coche en GTA 6… y el coche la secuestró 🚗 #shorts",
+    alts=["El sistema antirrobo más cruel de GTA 6 #shorts", "Nunca robes este coche en GTA 6 #shorts"],
+    intro=("Lucía roba un coche eléctrico en un aparcamiento de GTA 6 y salta el sistema antirrobo: cierra puertas y ventanillas, se "
+           "conduce solo y la pasea hasta que llegue la policía. Mientras tanto, el asistente le recomienda meditar, le niega la música "
+           "(«considera comprarte un coche propio»), le ofrece llamar a su abogado por una pequeña tarifa, le lee la reseña de un preso "
+           "feliz de la cárcel de Hamlet y le recuerda que le esperan 5.479 días de cárcel «para considerar una compra de nuestra nueva "
+           "gama». Cuando por fin consigue salir… le deja su propia reseña. Las frases del coche, traducidas del inglés; se oye la partida original."),
+    credits=[("c702ZjW9ESw", "toda la partida, con su sonido (recortada en vertical, sin los subtítulos)")],
+    prensa=[], outro="¿Tú le habrías dado más de una estrella? Suscríbete para más locuras de GTA 6.", tags="#GTA6 #GTAVI #shorts",
+    keywords="GTA 6, GTA VI, GTA 6 coche antirrobo, GTA 6 coche eléctrico, GTA 6 robar coche, GTA 6 humor, GTA 6 Lucía, GTA 6 locuras, Sal y Asfalto")
+V["sm"] = dict(
+    folder="SHORT_19_GTA6_LA_VECINA_DEL_FREGADERO", long=False, onscreen=False,
+    title="Le arreglas el fregadero a tu vecina en GTA 6… y sale esto 😳 #shorts",
+    alts=["La vecina más turbia de GTA 6 #shorts", "¿Qué esconde Mandy en GTA 6? #shorts"],
+    intro=("En la misión «Pipework» de GTA 6, Jason le arregla el fregadero a Mandy… y del desagüe sale algo que ella le arranca de la "
+           "mano: «Uy, se me olvidó». Si te acercas, parece un dedo. Detrás de su casa hay ácido, sierras y algo que parece una tumba "
+           "recién cavada, y días después llega su mensaje: «Si no fueras tan guapo, te cortaría todos los dedos». ¿Asesina o humor negro "
+           "de Rockstar? El juego no lo confirma: es una teoría. El caso completo, con todas las pistas, en el canal."),
+    credits=[("gyGEkYIcpYY", "la misión «Pipework», con su sonido"), ("nMZowx_HKzM", "el primer plano del objeto, el patio y el mensaje")],
+    prensa=[], outro="¿Inocente o culpable? Suscríbete para más secretos de GTA 6.", tags="#GTA6 #GTAVI #shorts",
+    keywords="GTA 6, GTA VI, Mandy GTA 6, GTA 6 Mandy secreto, GTA 6 Pipework, GTA 6 dedo, GTA 6 teoría, GTA 6 secretos, Sal y Asfalto")
+V["sj"] = dict(
+    folder="SHORT_20_GTA6_HUIR_EN_MOTO_DE_AGUA", long=False, onscreen=False,
+    title="¿Y si huyes en moto de agua en el prólogo de GTA 6? 🌊 #shorts",
+    alts=["Rockstar pensó en todo: la huida en moto de agua de GTA 6 #shorts", "El diálogo secreto del prólogo de GTA 6 #shorts"],
+    intro=("Casi todo el mundo juega el prólogo de GTA 6 igual: corre unos segundos y la atrapan. Pero si consigues escapar, el juego "
+           "vuelve a la entrevista de Lucía en la cárcel con una escena nueva. Y si huyes en moto de agua, hay un diálogo especial: "
+           "«¿Ibas en una qué?»… «Es Vice City: todo el mundo tiene una». En coche, al volver sigues al volante… hasta que explota la "
+           "tinta del dinero. Sin spoilers del final del prólogo. El experimento completo, en el canal."),
+    credits=[("Zh6VrJuW_i8", "la huida y la escena extra de la entrevista, con su sonido"), ("Noj01-ScLv8", "la partida en la que la atrapan, con su sonido"),
+             ("OgHePn5Kfls", "la versión en coche (solo la franja de la partida, sin sus rótulos)"), ("Iy1N9vfQlOM", "la moto de agua y su diálogo especial (solo la franja de la partida)")],
+    prensa=[], outro="¿Y tú cómo escapaste? Suscríbete para más experimentos en GTA 6.", tags="#GTA6 #GTAVI #shorts",
+    keywords="GTA 6, GTA VI, GTA 6 prólogo, GTA 6 moto de agua, GTA 6 escapar prólogo, GTA 6 escena secreta, GTA 6 Lucía, Sal y Asfalto")
+V["md"] = dict(
+    folder="VIDEO_LARGO_8_GTA6_EL_CASO_MANDY", long=True, onscreen=False,
+    title="Investigamos a Mandy: ¿la vecina más peligrosa de GTA 6? 🔎",
+    alts=["El caso Mandy: 5 pistas de que la vecina de GTA 6 esconde algo", "¿Mandy es una asesina? Investigamos a la vecina de GTA 6"],
+    intro=("Abrimos el expediente de Mandy, la vecina de GTA 6 de la que se ha enamorado internet. Todo empieza en la misión «Pipework»: "
+           "Jason va a cobrarle el alquiler, ella no paga hasta que le arregle el fregadero… y del desagüe sale algo que parece un dedo. "
+           "Seguimos las pistas con escenas reales y su sonido: lo que dice Mandy (y en qué se contradice), el ácido, las sierras y la "
+           "tumba del patio, el maletero de su coche, su obsesión con Jason y Lucía, y el mensaje en el que amenaza con cortarle los dedos. "
+           "También hablamos con la defensa: el juego nunca dice que Mandy haya hecho nada. Es una teoría, y el veredicto lo das tú.\n\n"
+           "Contiene detalles de una misión del capítulo 1 (sin spoilers de la historia principal)."),
+    chapters=[("o01", "El hallazgo"), ("c1a0", "La visita"), ("c2a", "Pista 1 · El fregadero"), ("c3a", "Pista 2 · El patio"),
+              ("c4a", "Pista 3 · El maletero"), ("c5a", "Pista 4 · La obsesión"), ("c6a", "Pista 5 · Los mensajes"), ("c7a", "La defensa"), ("r0a", "El veredicto")],
+    credits=[("gyGEkYIcpYY", "toda la misión «Pipework», con su sonido (recortada, sin el logo del canal ni los subtítulos)"),
+             ("nMZowx_HKzM", "el primer plano del objeto, el patio, el maletero y los mensajes (solo imagen)")],
+    prensa=PRENSA_MANDY, outro="¿Inocente o culpable? Déjanos tu veredicto en los comentarios y suscríbete para más casos de GTA 6.",
+    tags="#GTA6 #GTAVI #Mandy",
+    keywords="GTA 6, GTA VI, Mandy GTA 6, GTA 6 Mandy, GTA 6 Pipework, GTA 6 secretos, GTA 6 teoría, GTA 6 Jason, GTA 6 Lucía, Lexie Shoaibi, Sal y Asfalto")
+V["pr"] = dict(
+    folder="VIDEO_LARGO_9_GTA6_EL_PROLOGO", long=True, onscreen=False,
+    title="¿Se puede escapar en el prólogo de GTA 6? Lo probamos todo 🚨",
+    alts=["Probamos todas las huidas del prólogo de GTA 6 (a pie, en coche y en moto de agua)", "El prólogo de GTA 6 cambia según cómo escapes"],
+    intro=("¿Qué pasa si en el prólogo de GTA 6 no te dejas atrapar? Lo probamos con partidas reales y su sonido: atrapada en "
+           "segundos, escapando a pie (con una escena extra en la entrevista), en coche y en moto de agua, con su diálogo especial. "
+           "Antes, la historia de cómo se conocen Jason y Lucía y cómo acaba ella en la cárcel de Hamlet.\n\n"
+           "⚠️ A partir del capítulo «Lo que dejó atrás» contamos el final del prólogo. Antes, hay un aviso en pantalla."),
+    chapters=[("o01", "El experimento"), ("c1a", "Dos años antes"), ("c2a0", "La entrevista"), ("c3a", "Partida 1 · Atrapada"),
+              ("c4a", "Partida 2 · Escapar a pie"), ("c5a", "Partidas 3 y 4 · Coche y moto de agua"), ("c6a", "⚠️ Spoilers: lo que dejó atrás"),
+              ("c7a", "Thomas"), ("c8a", "La respuesta")],
+    credits=[("Zh6VrJuW_i8", "todo el prólogo en la rama en la que escapa, con su sonido (recortado, sin el logo del canal ni los subtítulos)"),
+             ("Noj01-ScLv8", "la partida en la que la atrapan y la escena del bebé, con su sonido (recortada, sin el logo)"),
+             ("OgHePn5Kfls", "la escena alternativa y la huida en coche (solo la franja de la partida)"),
+             ("Iy1N9vfQlOM", "la huida en moto de agua y su diálogo especial (solo la franja de la partida)")],
+    prensa=[], outro="¿Te atraparon o escapaste? Cuéntalo en los comentarios y suscríbete para más historias de GTA 6.",
+    tags="#GTA6 #GTAVI #Lucia",
+    keywords="GTA 6, GTA VI, GTA 6 prólogo, GTA 6 escapar, GTA 6 moto de agua, GTA 6 Lucía, GTA 6 Jason, GTA 6 Stephanie Gates, GTA 6 Thomas, GTA 6 final del prólogo, Sal y Asfalto")
+
 if __name__ == "__main__":
     for k in (sys.argv[1:] or list(V)): write(k)

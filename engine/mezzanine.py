@@ -144,20 +144,23 @@ def build_v(vid, a, b, cx):
     os.replace(tmp, out); print(f"  {os.path.basename(out)} · {time.time() - t0:.0f} s", flush=True); return out
 
 def locate_v(vid, T, cx=None):
+    """Entre los recortes que contienen T con ese encuadre, el que deja más metraje por delante."""
+    best = None
     for w in VWIN.get(vid, []):
         a, b, c_ = float(w[0]), float(w[1]), float(w[2])
         if a <= T < b and (cx is None or abs(c_ - cx) < 1e-3):
             p = vname(vid, a, b, c_)
-            if os.path.exists(p): return p, (T - a) / rate(vid), (b - T) / rate(vid) - 0.12
-    return None
+            if os.path.exists(p) and (best is None or b > best[0]): best = (b, p, (T - a) / rate(vid), (b - T) / rate(vid) - 0.12)
+    return best[1:] if best else None
 
 def locate(vid, T):
     """Segundo T del original → (archivo del tramo, segundo dentro del tramo) o None si no hay tramo."""
+    best = None   # si varios tramos contienen T, el que deja más metraje por delante
     for a, b in windows_for(vid):
         if a <= T < b:
             p = name(vid, a, b)
-            if os.path.exists(p): return p, (T - a) / rate(vid)
-    return None
+            if os.path.exists(p) and (best is None or b > best[0]): best = (b, p, (T - a) / rate(vid))
+    return best[1:] if best else None
 
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
