@@ -36,16 +36,16 @@ beat("Esto acaba de salir del desagüe de Mandy.", pre=0.2, id="o01", mus=("tens
 beat("Ella se lo quita de la mano antes de que Jason pueda verlo bien.", id="o02", mus=("tension", 1), tono="intriga",
      shots=[X(P, 279.7)], sfx=[])
 beat("Pero si congelas la imagen y te acercas… parece un dedo humano.", id="o03", mus=("tension", 2), tono="sorpresa", hold=0.5,
-     shots=[X(I, 84.8, z=(1.05, 1.3))], sfx=[("w:dedo", "impact", 0.5)],
+     shots=[X(I, 84.8, z=(1.05, 1.3)), XA("parece un dedo", I, 173.7, z=(1.1, 1.3))], sfx=[("w:dedo", "impact", 0.5)],
      sb=dict(plano="Detalle del objeto", camara="Zoom de revelación", sonido="Golpe sordo en «dedo»", objetivo="Revelación del gancho"))
 beat("Internet se ha enamorado de Mandy, la vecina de Jason. Así que hoy vamos a su casa a comprobar si hace bien. Cinco pistas. Y al final, el veredicto lo das tú.",
      id="o04", mus=("tension", 2), tono="animada",
-     shots=[X(P, 321.8, z=(1.05, 1.15)), S("Cinco pistas", "g:cover", kicker="EXPEDIENTE ABIERTO", lines=["EL CASO", "MANDY"], sub="cinco pistas · un veredicto")],
+     shots=[X(P, 26.0), S("Cinco pistas", "g:cover", kicker="EXPEDIENTE ABIERTO", lines=["EL CASO", "MANDY"], sub="cinco pistas · un veredicto")],
      sfx=[("w:Cinco pistas", "stamp", 0.45)],
      sb=dict(objetivo="Promesa clara a los 15 s: qué vamos a descubrir y por qué quedarse"))
 
 # ================================================================ 1. LA VISITA
-beat("Primero, la ficha de la sospechosa. Se llama Mandy, vive en una casa que le alquila Brian, y aparece en la séptima misión del primer capítulo: «Pipework». O sea… «fontanería».",
+beat("Primero, la ficha de la sospechosa. Se llama Mandy, vive de alquiler en una casa de Brian, y aparece en la séptima misión del primer capítulo: «Pipework». O sea… «fontanería».",
      id="c1a0", chapter=(1, "LA VISITA"), mus=("mystery", 1), tono="calma",
      shots=[S(None, "g:especie", head="FICHA DE LA SOSPECHOSA", name="MANDY", latin="la vecina", leaves=False,
               rows=[("Casero", "Brian"), ("Aparece en", "Misión 7 · «Pipework»"), ("Capítulo", "1 · Just Like Paradise"), ("Debe", "el alquiler… otra vez")],
@@ -97,7 +97,7 @@ beat("«Hacía como cien años que no te veía por aquí», le dice. Según IGN,
      shots=[X(P, 177.0), XA("Jason va a lo suyo", P, 185.4), XA("el desatascador", P, 193.5), XA("la llave inglesa", P, 205.5), XA("y el fregadero", P, 214.0)],
      sfx=[("w:desatascador", "pop", 0.3)],
      sb=dict(plano="Del salón al baño y a la cocina", transicion="Cortes en acción, al ritmo de la enumeración", objetivo="Humor y avance rápido"))
-beat("Antes de meter la mano, Jason pregunta: «¿Seguro que no hay nada atascándolo?». Y Mandy duda un segundo: «Mmm… no. ¿Como qué?».",
+beat("Antes de meter la mano, Jason pregunta: «¿Seguro que no hay nada atascándolo?». Y Mandy duda un segundo: «Pues… no. ¿Como qué?».",
      id="c1j", mus=("tension", 1), tono="intriga", hold=0.6,
      shots=[X(P, 219.6), XA("Y Mandy duda", P, 225.2, **ZIN)], sfx=[],
      sb=dict(plano="Jason tumbado bajo el fregadero; Mandy de pie", sonido="La duda de Mandy se oye en el juego", objetivo="Plantar la contradicción"))
@@ -105,13 +105,13 @@ beat("Apunta eso también.", id="c1k", mus=("tension", 1), tono="intriga", hold=
      shots=[X(P, 229.4)], sfx=[("w:también", "stamp", 0.35)])
 
 # ================================================================ 2. PISTA 1: EL FREGADERO
-beat("Mientras Jason trabaja tumbado bajo el fregadero, Mandy le cuenta su pasatiempo favorito: cotillear Snapmatic, la red social del juego.",
+beat("Mientras Jason trabaja tumbado bajo el fregadero, Mandy le cuenta su pasatiempo favorito: chismear en Snapmatic, la red social del juego.",
      id="c2a", chapter=(2, "PISTA 1 · EL FREGADERO"), mus=("mystery", 2),
      shots=[X(P, 233.0), XA("su pasatiempo", P, 242.0)], sfx=[],
      sb=dict(plano="Contrapicado desde el desagüe, con Mandy de pie", objetivo="Situar la primera pista"))
 beat("«Puedes enterarte de todo sobre alguien: qué música escucha, con quién salía… o a qué gimnasio va».", id="c2b", mus=("mystery", 2),
      shots=[X(P, 249.5)], sfx=[])
-beat("Jason se lo dice claro: «Eso se llama acosar, Mandy». Y ella, tan tranquila: «No es acosar si ya os conocéis en persona».",
+beat("Jason se lo dice claro: «Eso se llama acosar, Mandy». Y ella, tan tranquila: «No es acosar si ya se conocen en persona».",
      id="c2c", mus=("mystery", 2), tono="sorpresa",
      shots=[X(P, 258.6), XA("Y ella", P, 262.4)], sfx=[])
 beat("Para IGN, esto apunta a algo más: Mandy podría estar usando Snapmatic para seguir la pista a sus exnovios.", id="c2c2", mus=("mystery", 2), tono="intriga",
@@ -124,15 +124,15 @@ beat("Rompiendo. A propósito. Así que no era culpa de Brian.", id="c2e", pre=0
      sb=dict(sonido="Silencio breve antes y después", objetivo="Primera conexión: el fregadero no se atascó solo"))
 beat("Y justo en ese momento, sale lo que viste al principio. En otra partida se ve aún mejor: Mandy se lo arranca de la mano, dice «uy, se me olvidó»… y cambia de tema: «ya te mandé el alquiler».",
      id="c2f", mus=("tension", 2),
-     shots=[X(I, 78.6), XA("dice «uy", I, 80.4), XA("y cambia de tema", P, 283.2)], sfx=[],
+     shots=[X(P, 275.9, replay=True, nofit=True), XA("En otra partida", I, 76.7), XA("dice «uy", I, 82.9), XA("y cambia de tema", P, 283.2)], sfx=[],
      sb=dict(gameplay="La misma escena en la partida de IGN", objetivo="Confirmar el hallazgo desde otro ángulo"))
 beat("Si amplías la imagen, se distingue una uña… y algo que parece hueso. Guárdate esta palabra: dedo. Volverá a aparecer.",
      id="c2g", mus=("tension", 2), tono="intriga",
-     shots=[X(I, 85.8, z=(1.35, 1.6), f=(0.5, 0.45), replay=True), S("Guárdate", "g:cargo", kicker="PISTA 1", txt="UN DEDO", lado="acusacion")], sfx=[("w:dedo", "impact", 0.4)],
+     shots=[X(I, 84.9, z=(1.35, 1.6), f=(0.5, 0.45), replay=True, nofit=True), XA("y algo que parece hueso", I, 88.25, z=(1.5, 1.7), f=(0.5, 0.45), replay=True, nofit=True), S("Guárdate", "g:cargo", kicker="PISTA 1", txt="UN DEDO", lado="acusacion")], sfx=[("w:dedo", "impact", 0.4)],
      sb=dict(camara="Acercamiento", objetivo="Pregunta abierta que se resuelve en la pista 5"))
 beat("Y aquí está la primera contradicción. Jason le preguntó si había algo atascado, y ella dijo que no. Sale algo del desagüe… y dice que «se le olvidó». ¿Cómo se te olvida algo que no existía?",
      id="c2h", mus=("tension", 2), tono="intriga",
-     shots=[C(None, "¿Seguro que no hay nada atascándolo? — Mmm… no. ¿Como qué?", "ANTES · JASON Y MANDY"),
+     shots=[C(None, "¿Seguro que no hay nada atascándolo? — Pues… no. ¿Como qué?", "ANTES · JASON Y MANDY"),
             C("Sale algo", "Uy, se me olvidó.", "DESPUÉS · MANDY")],
      sfx=[("w:contradicción", "stamp", 0.4)],
      sb=dict(plano="Las dos frases de Mandy, una tras otra", objetivo="Recompensa: el espectador une las dos notas del expediente"))
@@ -140,13 +140,13 @@ beat("Y aquí está la primera contradicción. Jason le preguntó si había algo
 # ================================================================ 3. PISTA 2: EL PATIO
 beat("Con el fregadero arreglado, cualquiera se iría a casa. Y casi todos lo hacen: según IGN, es un secreto muy fácil de pasar por alto. Pero si das la vuelta a la casa de Mandy…",
      id="c3a", chapter=(3, "PISTA 2 · EL PATIO"), mus=("mystery", 1), tono="intriga",
-     shots=[X(P, 287.6), XA("Y casi todos", I, 92.2), XA("Pero si das la vuelta", I, 96.2)], sfx=[])
+     shots=[X(P, 287.6), XA("Y casi todos", I, 91.0), XA("Pero si das la vuelta", I, 96.1)], sfx=[])
 beat("…encuentras garrafas y bidones de ácido, sierras… y, según la guía de IGN, cosas que servirían para deshacerse de un cuerpo.",
      id="c3b", mus=("tension", 1),
      shots=[X(I, 101.6, **ZIN), XA("sierras", I, 103.6), C("y, según", "Sierras sospechosamente adecuadas para desmembrar un cuerpo.", "IGN · LAS PISTAS DE MANDY")], sfx=[("w:cuerpo", "impact", 0.35)],
      sb=dict(plano="Modo enfoque del juego, como unos prismáticos", objetivo="Las pruebas empiezan a pesar"))
 beat("Y justo al lado, tierra removida. Algo que parece una tumba… recién cavada.", id="c3c", pre=0.8, mus=("tension", 2), tono="intriga", hold=0.8,
-     shots=[X(I, 106.2)], sfx=[],
+     shots=[X(I, 105.4)], sfx=[],
      sb=dict(sonido="Silencio antes de la frase", objetivo="Momento de más tensión de la primera mitad"))
 
 beat("Antes de abrir el maletero: si te gusta investigar Vice City con nosotros, dale like y suscríbete a Sal y Asfalto. Así sabemos que quieres más casos como este.",
@@ -154,13 +154,13 @@ beat("Antes de abrir el maletero: si te gusta investigar Vice City con nosotros,
      shots=[X(P, 22.0), S("dale like", "g:subscribe")], sfx=[("w:dale like", "ding", 0.45), ("w:suscríbete", "pop", 0.45)])
 
 # ================================================================ 4. PISTA 3: EL MALETERO
-beat("El coche de Mandy está aparcado delante de casa. Y su maletero se puede abrir.",
+beat("El coche de Mandy está estacionado frente a su casa. Y su maletero se puede abrir.",
      id="c4a", chapter=(4, "PISTA 3 · EL MALETERO"), mus=("mystery", 2),
-     shots=[X(I, 112.2)], sfx=[])
+     shots=[X(I, 112.1)], sfx=[])
 beat("Dentro: una cuerda, cinta, más ácido… y un cuchillo de carnicero.", id="c4b", pre=0.5, mus=("tension", 2), tono="intriga",
-     shots=[X(I, 116.0), XA("Dentro", I, 119.2, **ZIN)], sfx=[("w:carnicero", "impact", 0.4)])
+     shots=[X(I, 119.0, **ZIN)], sfx=[("w:carnicero", "impact", 0.4)])
 beat("Que, siendo justos, también podría ser el maletero de alguien que hace muchas barbacoas.", id="c4c", mus=("mystery", 1), tono="calma",
-     shots=[X(I, 122.6), XA("muchas barbacoas", P, 351.0)], sfx=[],
+     shots=[X(P, 349.0)], sfx=[],
      sb=dict(objetivo="Respiro de humor antes de la parte más incómoda"))
 
 # ================================================================ 5. PISTA 4: LA OBSESIÓN
@@ -175,7 +175,7 @@ beat("Y antes de que Jason se vaya, le corta el paso: «¿Por qué no te gusto? 
      shots=[X(P, 302.8)], sfx=[])
 beat("Ha preguntado en el bar Rusty Anchor… y sabe que Jason tiene una exnovia en la cárcel. Sí: Lucía.",
      id="c5b", mus=("tension", 1),
-     shots=[X(P, 313.6), XA("Sí: Lucía", P, 320.4)], sfx=[("w:Lucía", "ding", 0.4)])
+     shots=[X(P, 313.6), XA("Lucía", P, 320.4)], sfx=[("w:Lucía", "ding", 0.4)])
 beat("«¿Qué tiene una presidiaria que no tenga yo?». Y luego, esto…", id="c5c", mus=("tension", 2), tono="intriga", hold=2.6,
      shots=[X(P, 329.4), XA("Y luego", P, 334.6)], sfx=[],
      sb=dict(sonido="Pausa: se oye a Mandy gritar «You and me, we were supposed to get married!»", objetivo="Que la escena estalle sola"))
@@ -188,26 +188,26 @@ beat("Mandy lo echa de casa: «Déjame en paz, Jason. Lo has estropeado todo». 
 
 # ================================================================ 6. PISTA 5: LOS MENSAJES
 beat("Días después, a Jason le llega un mensaje de Mandy. Y es largo.", id="c6a", chapter=(6, "PISTA 5 · LOS MENSAJES"), mus=("mystery", 2),
-     shots=[X(P, 384.0), XA("Y es largo", I, 152.8)], sfx=[("w:mensaje", "pop", 0.35)])
+     shots=[X(P, 383.0)], sfx=[("w:mensaje", "pop", 0.35)])
 beat("«Sé lo que eres, Jason. Te crees un buen tipo porque haces lo mínimo… pero en realidad eres un raro inseguro y malvado».",
      id="c6b", mus=("mystery", 2),
-     shots=[X(I, 154.6, z=(1.1, 1.3), f=(0.5, 0.45))], sfx=[])
+     shots=[X(I, 152.9, z=(1.1, 1.3), f=(0.5, 0.45)), C("pero en realidad", "…pero en realidad eres un raro inseguro y malvado.", "EL MENSAJE DE MANDY")], sfx=[])
 beat("Y entonces: «Si no fueras tan guapo, te cortaría todos los dedos… para que te volvieras loco y ninguna chica te quisiera nunca más».",
      id="c6c", pre=0.8, mus=("tension", 2), tono="intriga",
-     shots=[X(I, 160.9, z=(1.2, 1.45), f=(0.5, 0.55))], sfx=[("w:dedos", "impact", 0.45)],
+     shots=[X(I, 158.0, z=(1.2, 1.45), f=(0.5, 0.55))], sfx=[("w:dedos", "impact", 0.45)],
      sb=dict(plano="El texto del móvil, ampliado", camara="Acercamiento a la frase de los dedos", objetivo="La conexión con el desagüe"))
 beat("Los dedos. Otra vez.", id="c6d", pre=0.6, mus=("tension", 2), tono="sorpresa", hold=0.6,
-     shots=[X(I, 86.8, z=(1.5, 1.75), f=(0.5, 0.45), replay=True)], sfx=[("w:Otra vez", "stamp", 0.45)])
+     shots=[X(I, 84.9, z=(1.5, 1.75), f=(0.5, 0.45), replay=True, nofit=True), XA("Otra vez", I, 88.25, z=(1.6, 1.8), f=(0.5, 0.45), replay=True, nofit=True)], sfx=[("w:Otra vez", "stamp", 0.45)])
 beat("Y remata: «Pero yo no te haría eso, porque soy una BUENA PERSONA… no como tú».", id="c6e", mus=("mystery", 1), tono="calma",
      shots=[C(None, "Pero yo no te haría eso, porque soy una BUENA PERSONA… no como tú.", "EL MENSAJE DE MANDY")], sfx=[])
 
 # ================================================================ 7. LA DEFENSA
 beat("Ahora, seamos justos con Mandy. Para mucha gente es la gran sorpresa de GTA 6: IGN la llama la estrella inesperada del juego. Y la pregunta que más se repite es si se puede salir con ella.",
      id="c7a", chapter=(7, "LA DEFENSA"), mus=("tropical", 1), tono="calma",
-     shots=[X(I, 169.6), XA("IGN la llama", I, 193.6), C("Y la pregunta", "¿Se puede salir con Mandy?", "LA GRAN PREGUNTA, SEGÚN IGN")], sfx=[])
+     shots=[X(I, 193.6), XA("IGN la llama", I, 198.8), C("Y la pregunta", "¿Se puede salir con Mandy?", "LA GRAN PREGUNTA, SEGÚN IGN")], sfx=[])
 beat("La respuesta es no. Según la guía de IGN, puedes pasarte por su casa a ver qué hace… y poco más.", id="c7b", mus=("tropical", 1),
-     shots=[X(I, 181.6), XA("puedes pasarte", I, 189.0)], sfx=[])
-beat("Y aquí viene la ironía. Mandy cotillea a la gente en las redes… y en la vida real, a su actriz, Lexie Shoaibi, le pasa lo contrario: hay gente que se hace pasar por ella en las redes sociales.",
+     shots=[X(I, 181.6), XA("puedes pasarte", I, 188.9)], sfx=[])
+beat("Y aquí viene la ironía. Mandy chismea sobre la gente en las redes… y en la vida real, a su actriz, Lexie Shoaibi, le pasa lo contrario: hay gente que se hace pasar por ella en las redes sociales.",
      id="c7b2", mus=("tropical", 1), tono="sorpresa",
      shots=[X(I, 127.0), XA("y en la vida real", I, 133.4)], sfx=[],
      sb=dict(objetivo="Dato real que conecta la pista del acoso con el mundo de fuera del juego"))
@@ -236,12 +236,24 @@ beat("Repasemos el expediente. Un dedo en el desagüe… que, según ella, no ex
               cues=["Un dedo", "que, según ella", "Ácido", "Una tumba", "Cuerda", "Electrodomésticos", "Y un mensaje"])], sfx=[],
      sb=dict(plano="Expediente en pantalla, punto a punto", objetivo="Recompensa: todas las pistas juntas"))
 beat("¿Casualidad? Puede ser. Pero Rockstar dejó demasiadas pistas como para no sospechar.", id="r0b", mus=("tension", 2), tono="intriga",
-     shots=[X(I, 198.6), XA("Pero Rockstar", I, 205.0)], sfx=[])
+     shots=[X(I, 202.4), XA("Pero Rockstar", I, 205.0)], sfx=[])
 beat("Ahora te toca a ti: ¿Mandy es inocente… o la vecina más peligrosa de Vice City? Déjalo en los comentarios. Y suscríbete: en Sal y Asfalto, el próximo caso ya está abierto.",
      id="r01", mus=("tension", 1), hold=0.8, tono="animada",
      shots=[C(None, "¿Mandy es inocente… o la vecina más peligrosa de Vice City?", "TU VEREDICTO, EN LOS COMENTARIOS"), S("Y suscríbete", "g:subscribe")],
      sfx=[("w:suscríbete", "pop", 0.45)])
 beat("", dur=20.0, mus=("tension", 1), id="end", shots=[S(None, "g:end")], trans="fade")
+
+# planos cuyo segundo es intocable: en la pausa suena la frase del juego que la narración traduce
+FIXED = {("o01", 0), ("c1c", 1), ("c1f", 2), ("c1j", 1), ("c5c", 1),
+         ("c1e", 1), ("c1e2", 0), ("c1e2", 1), ("c1e3", 0), ("c1f", 0), ("c1f", 1)}   # cadena hacia atrás desde «unless you want me to?»
+# segundos de inicio recalculados con la duración real de la narración (sin solapes ni saltos atrás; ver tools/pack_long.py)
+SHOT_T = {('c1e', 1): 119.1, ('c1e2', 0): 127.1, ('c1e2', 1): 132.3, ('c1e3', 0): 135.3, ('c1f', 0): 141.0, ('c1f', 1): 144.45, ('o02', 0): 280.4, ('c1c2', 1): 97.5, ('c1d', 0): 100.6, ('c1e', 0): 114.4, ('c1h', 0): 163.57, ('c1h', 1): 168.48, ('c1h', 2): 171.8, ('c1h2', 0): 175.48, ('c1i', 0): 180.57, ('c1i', 1): 188.5, ('c1k', 0): 230.39, ('c2f', 3): 287.2, ('c3a', 0): 290.2, ('c3b', 1): 103.8, ('cta', 0): 21.9, ('c5a', 0): 293.4, ('c5a', 1): 298.2, ('c5a2', 0): 304.6, ('c5a3', 0): 309.7, ('c5b', 0): 316.9, ('c5b', 1): 323.17, ('c5d', 0): 338.8, ('c5d', 1): 341.87, ('c5e', 0): 354.2, ('c5e', 1): 360.2}
+def _apply_shot_t():
+    import re as _re
+    ids = {b["id"]: b for b in B}
+    for (bid, k), T in SHOT_T.items():
+        sh = ids[bid]["shots"][k]; sh["src"] = _re.sub(r"@[0-9.]+$", f"@{T}", sh["src"])
+_apply_shot_t()
 
 def music_fn(total, beats_tl):
     segs = []

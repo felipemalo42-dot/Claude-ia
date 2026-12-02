@@ -57,21 +57,21 @@ beat("Y Lucía le confiesa a Jason en voz baja: «En realidad no es mi coche. Lo
      id="c1b3", mus=("mystery", 1), tono="sorpresa",
      shots=[X(Z, 60.4), XA("Y añade", Z, 69.6)], sfx=[],
      sb=dict(plano="Los dos con las manos en alto, ante el coche patrulla", objetivo="Humor: el primer giro de su historia"))
-beat("Al policía le cuenta otra historia: «Sí, es mi novio. Es un coche nuevo, y estábamos discutiendo quién conducía. Él quería, pero conduce peor que mi abuela… y eso que tiene cataratas».",
+beat("Al policía le cuenta otra historia: «Sí, es mi novio. Es un coche nuevo, y estábamos discutiendo quién manejaba. Él quería, pero maneja peor que mi abuela… y eso que tiene cataratas».",
      id="c1c", mus=("mystery", 1), tono="sorpresa", hold=0.6,
      shots=[X(Z, 78.0), XA("Él quería", Z, 91.0)], sfx=[("w:cataratas", "pop", 0.35)])
 beat("El policía la llama loca. Mala idea.", id="c1c2", mus=("mystery", 2), tono="sorpresa", hold=1.2,
      shots=[X(Z, 99.0), XA("Mala idea", Z, 111.4)], sfx=[("w:Mala idea", "impact", 0.4)],
      sb=dict(sonido="En la pausa se oye la pelea", objetivo="Sorpresa: Lucía no es de las que se callan"))
-beat("Y se escapan juntos… conduciendo ella, claro.", id="c1d", mus=("tropical", 1), tono="sorpresa",
-     shots=[X(Z, 115.6), XA("conduciendo ella", Z, 121.2)], sfx=[])
-beat("Escondidos en el coche, Jason le pregunta: «¿De verdad lo robaste para tu madre?». «Quiere ser agente inmobiliaria. Para triunfar en eso, hay que dar el pego». Y él, como buen profesional: «Pues cámbiale las matrículas antes de dárselo».",
+beat("Y se escapan juntos… manejando ella, claro.", id="c1d", mus=("tropical", 1), tono="sorpresa",
+     shots=[X(Z, 115.6), XA("manejando ella", Z, 121.2)], sfx=[])
+beat("Escondidos en el coche, Jason le pregunta: «¿De verdad lo robaste para tu madre?». «Quiere ser agente inmobiliaria. Para triunfar en eso, hay que aparentar». Y él, como buen profesional: «Pues cámbiale las placas antes de dárselo».",
      id="c1d2", mus=("tropical", 1),
      shots=[X(Z, 141.0), XA("«Quiere ser", Z, 147.4), XA("Y él", Z, 154.0)], sfx=[])
 beat("Él se ofrece a irse para que ella pueda irse a la cama. «¿A la cama? ¿Me tomas el pelo?». Y por fin, se presentan: «Soy Jason».",
      id="c1d3", mus=("tropical", 1), tono="animada",
      shots=[X(Z, 162.0), XA("«¿A la cama", Z, 166.4), XA("Y por fin", Z, 170.4)], sfx=[])
-beat("Tiempo después, ya viven juntos. «Todavía no me creo que me liara con un ladrón de coches», bromea ella. Pero sabe que Jason anda en algo peor: vuelve a casa «con un fajo de billetes». Ella quiere entrar: «Llévame, sé usar una pistola». Y Jason, tajante: «Esta vida no es para ti. No es para nadie».",
+beat("Tiempo después, ya viven juntos. «Todavía no me creo que me juntara con un ladrón de coches», bromea ella. Pero sabe que Jason anda en algo peor: vuelve a casa «con un fajo de billetes». Ella quiere entrar: «Llévame, sé usar una pistola». Y Jason, tajante: «Esta vida no es para ti. No es para nadie».",
      id="c1e", mus=("tropical", 1),
      shots=[X(Z, 196.6), XA("Pero sabe", Z, 207.0), XA("Ella quiere", Z, 219.4), XA("Y Jason", Z, 225.8)], sfx=[])
 beat("Le promete una buena cena, ir de compras… y pensar «un plan que no sea una estupidez». Pero ella no quiere esperar: «Pues lo haré por mi cuenta». «No, no lo harás».",
@@ -99,7 +99,7 @@ beat("Otra presa hace averiguaciones: «Stephanie Gates. Diez años en el puesto
      shots=[X(Z, 533.0), XA("Y le da un consejo", Z, 562.0)], sfx=[])
 beat("Ya en el despacho, Gates le pregunta si sabe por qué está ahí. «Mala suerte, supongo». No: es por una oferta. Libertad vigilada, con pulsera electrónica… para dejar camas libres.",
      id="c2a3", mus=("mystery", 1), tono="sorpresa",
-     shots=[X(Z, 588.0), XA("«Mala suerte", Z, 599.4), XA("No: es por", Z, 614.0)], sfx=[])
+     shots=[X(Z, 588.0), XA("«Mala suerte", Z, 599.4), XA("es por una oferta", Z, 614.0)], sfx=[])
 beat("Solo tiene que contar cómo acabó ahí. «Tuve un mal día», dice. «Mi vida se estaba desmoronando… y vi una señal».",
      id="c2b", mus=("mystery", 2), tono="calma",
      shots=[X(Z, 628.0), XA("«Tuve un mal día»", Z, 638.0), XA("y vi una señal", Z, 650.0)], sfx=[])

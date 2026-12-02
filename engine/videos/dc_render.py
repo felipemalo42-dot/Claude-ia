@@ -325,7 +325,7 @@ def fit(shots, total):
         if i in reserved: used[reserved[i][0]].remove(reserved[i][1])   # su propio momento vuelve a quedar libre para él
         if not s["src"].startswith("x:") or s.get("cont") or s.get("nofit"):
             out.append(s)
-            if s["src"].startswith("x:"):
+            if s["src"].startswith("x:") and not s.get("replay"):   # una vuelta deliberada (replay) no bloquea su material para los demás
                 vid, T = parse_x(s["src"]); used.setdefault(vid, []).append((T, T + (s["t1"] - s["t0"]) * MZ.rate(vid)))
             continue
         vid, T0 = parse_x(s["src"]); rt = MZ.rate(vid)
