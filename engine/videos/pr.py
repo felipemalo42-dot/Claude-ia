@@ -226,6 +226,17 @@ beat("¿Y tú? ¿Te atraparon o escapaste? Cuéntalo en los comentarios… y sus
      sfx=[("w:suscríbete", "pop", 0.45)])
 beat("", dur=20.0, mus=("tension", 1), id="end", shots=[S(None, "g:end")], trans="fade")
 
+# planos cuyo segundo es intocable: en la pausa suena la frase del juego (la llamada, «So you're saying you ran?», el pitido de la tinta, el bebé)
+FIXED = {("c1c2", 1), ("c1f", 0), ("c3b", 0), ("c4b", 1), ("c4e", 0), ("c6c2", 0), ("c6e", 0)}
+# segundos de inicio recalculados con la duración real de la narración (sin solapes ni saltos atrás; ver tools/pack_long.py)
+SHOT_T = {}
+def _apply_shot_t():
+    import re as _re
+    ids = {b["id"]: b for b in B}
+    for (bid, k), T in SHOT_T.items():
+        sh = ids[bid]["shots"][k]; sh["src"] = _re.sub(r"@[0-9.]+$", f"@{T}", sh["src"])
+_apply_shot_t()
+
 def music_fn(total, beats_tl):
     segs = []
     for b, bd in zip(B, beats_tl):
