@@ -123,12 +123,21 @@ def x_frame(sh, tau, slot):
         cl = Clip(path, loc, avail + 0.3, size); _CL[slot] = cl
     return cl.get(k), vert
 
-def draw_img(c, img, z=1.0, cx=0.5, cy=0.5, k=0.0, a=1.0):
+_GAMMA = {}
+def _gamma_filter(g):
+    """Curva de gamma (g > 1 aclara las sombras sin quemar las luces): para planos nocturnos casi negros en el original."""
+    if g not in _GAMMA:
+        t = [int(round(255 * (i / 255) ** (1 / g))) for i in range(256)]   # misma tabla para alfa: 0 y 255 no cambian
+        _GAMMA[g] = skia.TableColorFilter.Make(t)
+    return _GAMMA[g]
+
+def draw_img(c, img, z=1.0, cx=0.5, cy=0.5, k=0.0, a=1.0, gamma=None):
     iw, ih = img.width(), img.height(); s = max(W / iw, H / ih) * z; dw, dh = iw * s, ih * s
     tx = lerp(W * cx, W / 2, k); ty = lerp(H * cy, H / 2, k)
     x = tx - dw * cx; y = ty - dh * cy
     x = min(0, max(W - dw, x)); y = min(0, max(H - dh, y))
     p = skia.Paint(); p.setAlphaf(a)
+    if gamma and abs(gamma - 1.0) > 1e-3: p.setColorFilter(_gamma_filter(round(gamma, 2)))
     c.drawImageRect(img, skia.Rect.MakeXYWH(x, y, dw, dh), SO_HQ if z > 1.25 else SO, p)
     return x, y, s
 
@@ -169,10 +178,10 @@ def footage(c, sh, tau, d, ctx, slot="main"):
     if zm:
         cx, cy, z1, tz = zm; t0z = sh.get("zoom_at", 0.0)
         e = ease_io(prog(tau, t0z, t0z + tz)); z = lerp(sh.get("z0", 1.0), z1, e)
-        draw_img(c, img, z, cx, cy, e)
+        draw_img(c, img, z, cx, cy, e, gamma=sh.get("gamma"))
     else:
         z0, z1 = sh.get("z", (1.0, 1.05)); fx, fy = sh.get("f", (0.5, 0.5))
-        draw_img(c, img, lerp(z0, z1, clamp(tau / max(d, 0.1))), fx, fy, 0.0)
+        draw_img(c, img, lerp(z0, z1, clamp(tau / max(d, 0.1))), fx, fy, 0.0, gamma=sh.get("gamma"))
 
 # ================================================================ tabla de planos
 _T = {}

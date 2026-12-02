@@ -50,9 +50,9 @@ beat("Pero antes de la huida, el juego te lleva atrás. Vice City, dos años ant
      sb=dict(plano="El rótulo del propio juego: «Vice City, two years ago»", transicion="Salto en el tiempo"))
 beat("Así se conocen Jason y Lucía. Él intenta llevarse un coche… y aparece ella, furiosa: «¿Qué haces con el coche de mi madre?».",
      id="c1b", mus=("mystery", 1),
-     shots=[X(Z, 28.4), XA("y aparece ella", Z, 33.6)], sfx=[])
+     shots=[X(Z, 31.2, gamma=1.9), XA("y aparece ella", Z, 39.6, gamma=1.6)], sfx=[])
 beat("Pero llega la policía.", id="c1b2", mus=("mystery", 1), tono="intriga", hold=0.6,
-     shots=[X(Z, 43.6)], sfx=[("w:policía", "whoosh", 0.3)])
+     shots=[X(Z, 45.2, gamma=1.3)], sfx=[("w:policía", "whoosh", 0.3)])
 beat("Y Lucía le confiesa a Jason en voz baja: «En realidad no es mi coche. Lo robé… para mi madre». Y le pide: «Sígueme la corriente».",
      id="c1b3", mus=("mystery", 1), tono="sorpresa",
      shots=[X(Z, 60.4), XA("Y le pide", Z, 69.6)], sfx=[],
