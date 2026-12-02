@@ -159,7 +159,7 @@ def build_audio(V, outdir, narr=None, aligner=None):
         if items and os.path.exists(human):
             plan.append([dict(bi=bi, take=items, voice="humana", speed=None, human=human)])
         else:
-            plan.append([dict(bi=bi, take=tk, voice=voice, speed=speed, exag=b.get("exag"), cfg=b.get("cfg")) for tk in group_takes(items)])
+            plan.append([dict(bi=bi, take=tk, voice=voice, speed=speed, exag=b.get("exag"), cfg=b.get("cfg"), tono=b.get("tono")) for tk in group_takes(items)])
     takes = [tk for bt in plan for tk in bt]
     for tk in takes:
         tk["text"] = " ".join(it["spk"] for it in tk["take"]); tk["flat"] = [w for it in tk["take"] for w in it["sub"].split()]
@@ -217,8 +217,10 @@ def build_audio(V, outdir, narr=None, aligner=None):
         import hashlib, voice_expr
         allj = []
         for tk in synth:
+            # interpretación según el momento (beat «tono»): la misma voz, con más o menos energía; sin «tono», la más animada
+            confs = (EP.get("tonos") or {}).get(tk.get("tono"), EP["confs"])
             tk["cands"] = [cb_job(tk["text"], tk["voice"], take_seed(tk["text"], tk["voice"]) + 1000 * (ci + 1) + s, ex, cf)
-                           for ci, (ex, cf) in enumerate(EP["confs"]) for s in range(EP["seeds"])]
+                           for ci, (ex, cf) in enumerate(confs) for s in range(EP["seeds"])]
             allj += tk["cands"]
         print(f"  voz: {len(allj)} tomas candidatas ({len(synth)} frases × {len(allj) // len(synth)}) para elegir la más animada")
         cb_batch(allj)
@@ -254,7 +256,9 @@ def build_audio(V, outdir, narr=None, aligner=None):
             ok = [e for e in ev if e[0] >= thr and voice_expr.clean(e[5]) and end_ok(e[1], e[2])]
             tk["tries"] = len(ev)
             if ok:
-                sc = voice_expr.scores([e[5] for e in ok]); i = int(np.argmax(sc)); e = ok[i]
+                sc = voice_expr.scores([e[5] for e in ok])
+                # «calma» o «intriga»: la toma más contenida de las buenas; el resto de momentos: la más animada
+                i = int(np.argmin(sc)) if tk.get("tono") in ("calma", "intriga") else int(np.argmax(sc)); e = ok[i]
                 tk["best"] = e[:5]; tk["job"] = e[6]; tk["expr"] = dict(ok=len(ok), de=len(ev), exag=e[6]["exaggeration"], cfg=e[6]["cfg"], seed=e[6]["seed"])
             else:
                 e = max(ev, key=lambda e: e[0]); tk["best"] = e[:5]; tk["job"] = e[6]
@@ -596,6 +600,8 @@ def render_parallel(V, tl, outdir, vid, jobs, master=False):
             with open(f"{outdir}/{rdir(V)}/_seg_{k:02d}.h264", "rb") as fi: shutil.copyfileobj(fi, fo, 1 << 24)
             os.remove(f"{outdir}/{rdir(V)}/_seg_{k:02d}.h264")
     mp4 = f"{outdir}/{V['file']}.mp4"; wav = f"{outdir}/{rdir(V)}/mezcla_final.wav"
+    if V.get("game_audio"):   # sonido de la partida (fuentes sin comentarista) bajo la narración: ver gameaudio.py
+        import gameaudio; wav = gameaudio.build(V, tl, outdir, rdir(V)) or wav
     if V.get("final_codec") == "av1":
         # tamaño objetivo (GitHub admite archivos de hasta 100 MB): AV1 de 10 bits conserva mucho más detalle que H.264 a la misma tasa
         abr = 128; kbps = int(V.get("target_mb", 94) * 8 * 1024 / tl["total"] - abr)

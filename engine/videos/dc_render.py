@@ -51,12 +51,14 @@ def th(ctx): return THEMES[ctx.V.get("theme", "planeta")]
 AUTHOR = {"IG2hfrBVjh4": "Kotaku", "Q5XgKNEnbP4": "The Escapist", "V99Ng_VTBUs": "LOCAL GAMING", "nqmpDCbz3lA": "Sirloin",
           "cEDUO1zjB5c": "toaster", "-UuHA1h-Cf8": "GameV", "3UiRmXUIE9k": "IGN", "xnNu7YybiCM": "IGN", "jZka1Ay1-gI": "IGN",
           "4HCd052lpnA": "IGN", "gN5qaT7u-uM": "IGN", "R9r9ew12GcA": "IGN", "vpHospital1": "Video Pump", "gvlY1gVmSKM": "Yamatum O", "NwQKirh2dxE": "LazarBeam",
-          "QV9A1GYQ4Sc": "IGN", "JKjf8-mt1X8": "IGN", "SwiOWTSQBbw": "MELOO"}
+          "QV9A1GYQ4Sc": "IGN", "JKjf8-mt1X8": "IGN", "SwiOWTSQBbw": "MELOO",
+          "nMZowx_HKzM": "IGN", "OgHePn5Kfls": "IGN", "Iy1N9vfQlOM": "IGN"}
 EDITED = set(AUTHOR)          # todas son vídeos montados: un plano no puede cruzar un corte (detección de escena + cortes a mano)
 MANUAL_CUTS = {"3UiRmXUIE9k": [33.0, 36.0],      # icono de IGN sobre la imagen
                "xnNu7YybiCM": [83.4, 92.47, 94.33, 98.2],
                # cortes del montaje de IGN que la detección (umbral 0,32) no ve: comprobados fotograma a fotograma
-               "QV9A1GYQ4Sc": [107.5, 140.17, 152.17, 1057.6], "JKjf8-mt1X8": [25.23, 81.3, 292.33, 300.47, 346.57]}
+               "QV9A1GYQ4Sc": [107.5, 140.17, 152.17, 1057.6], "JKjf8-mt1X8": [25.23, 81.3, 292.33, 300.47, 346.57],
+               "nMZowx_HKzM": [82.4, 84.7, 88.1]}
 # tramos que nunca se usan como gameplay (en segundos del original): carteles negros con texto de la guía de The Escapist
 # Rótulos del montaje original en la franja de arriba (filas 20-91 de 1080) que no se pueden evitar sin cambiar los planos:
 # en los planos que los pisan se amplía la imagen un 9-12 % anclada abajo, de modo que la franja queda fuera del encuadre.
