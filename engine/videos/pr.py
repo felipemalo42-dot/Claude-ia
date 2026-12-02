@@ -167,7 +167,7 @@ beat("Rockstar lo vio venir. Si lo haces, la consejera no da crédito: «¿Ibas 
 beat("Resultado del experimento. Si te atrapan, pasas directamente a la siguiente escena. Si escapas a pie, hay entrevista extra. Si huyes en coche, vuelves al volante. Y en moto de agua, diálogo especial. Cuatro escapes distintos… y un mismo final: la tinta.",
      id="c5d", mus=("electro", 1), tono="animada",
      shots=[S(None, "g:list", title="EL EXPERIMENTO", subt="Cuatro huidas",
-              items=["Atrapada → escena siguiente", "A pie → «¿Así que corriste?»", "En coche → otra vez al volante", "Moto de agua → «Es Vice City»"],
+              items=["Atrapada → escena siguiente", "A pie → «¿Saliste huyendo?»", "En coche → otra vez al volante", "Moto de agua → «Es Vice City»"],
               cues=["Si te atrapan", "Si escapas", "Si huyes", "Y en moto"]),
             XA("Cuatro escapes", N, 340.0)], sfx=[("w:la tinta", "stamp", 0.4)],
      sb=dict(plano="Tabla de resultados", objetivo="Recompensa: la respuesta del experimento antes del giro final"))
