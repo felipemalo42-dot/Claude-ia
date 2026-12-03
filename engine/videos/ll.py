@@ -317,7 +317,7 @@ beat("", id="h3ab", dur=2.6, mus=("none", 0), shots=[Gx(None, "black")], sfx=[(0
 beat("Mientras tanto, Jason recibe un mensaje desde el teléfono de Lucía.", id="h3ac", mus=("tension", 1), tono="intriga",
      shots=[N(AK, 726.0, z=(1.0, 1.05))],
      sb=dict(accion="Jason mira el teléfono", objetivo="Segunda pista: el espectador ya sabe mirar"))
-beat("Fíjate en la firma: el mensaje anterior de Lucía no va firmado. Este sí. Y Jason contesta: «Eh… ¿okey? Voy para allá».",
+beat("Fíjate en la firma: el mensaje anterior de Lucía no tiene firma. Este sí. Y Jason contesta: «Eh… ¿okey? Voy para allá».",
      id="h3ad", mus=("tension", 1), tono="intriga",
      shots=[N(AK, 735.6, freeze=0.0, z=(1.0, 1.0),
               ring=[(0.405, 0.595, 0.5, 0.675, 0.5), (0.3, 0.0, 0.64, 0.3, 2.0)])],
