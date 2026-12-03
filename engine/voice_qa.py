@@ -130,6 +130,9 @@ WER_ALIAS = [
     (r"\b(?:equis|x)[ -]?box\b", "Xbox"), (r"\bs[ií]ries\b", "Series"), (r"\bNor[tzs]h?\b", "North"),
     (r"\bRed[ -]?D[eé]d\b", "Red Dead"), (r"\bR[ei]d[eé]mp?(?:sh|ch|s)[ie]?[oó]n\b", "Redemption"),
     (r"\bP[aá]r+o[td]\b", "Parrot"), (r"\bP[aá]r[aá]d[aá][iy]s[e]?\b", "Paradise"),
+    # vídeo especial (historias de terror)
+    (r"(?<=saga de )(?:s[oóa]u?w?|saw|sou|sol)\b", "Saw"), (r"\b(?:c[eé]sar|caesar|s[ií]i?s[ae]r|c[ií]sar|seaser|ceaser)\b", "Caesar"),
+    (r"\b[aá]l[vb][aáeií]n\b", "Alvan"), (r"\b(?:ok|okay|okei|oquei|okey)\b", "okey"),
 ]
 _WALIAS = [(re.compile(a, re.I), b) for a, b in WER_ALIAS]
 

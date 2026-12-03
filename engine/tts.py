@@ -95,6 +95,8 @@ PRON = [
     (r"\bJustice\b", "Yóstis"), (r"\bNetflix\b", "Nétflix"), (r"\bYouTube\b", "Yutub"), (r"\bTikTok\b", "Tíktok"),
     (r"\bReddit\b", "Rédit"), (r"\bGoogle\b", "Gúgol"), (r"\bAndroid\b", "Ándroid"), (r"\biPhone\b", "áifon"),
     (r"\bWindows\b", "Uíndous"), (r"\blink\b", "link"), (r"\bbeta\b", "beta"), (r"\bcheat\b", "chit"),
+    # vídeo especial (historias de terror): la saga «Saw», el perro Caesar y Alvan West
+    (r"\bSaw\b", "Só"), (r"\bCaesar\b", "Sísar"), (r"\bAlvan West\b", "Álvan Uést"), (r"\bAlvan\b", "Álvan"),
 ]
 _PRON = [(re.compile(a), b) for a, b in PRON]
 

@@ -41,6 +41,8 @@ THEMES = {
     "racing": dict(acc="#39FF14", acc2="#FFFFFF", bg="#05090A", glow1="#2F80FF", glow2="#39FF14", chap="VUELTA"),
     "finales": dict(acc="#FF5A5F", acc2="#FFFFFF", bg="#0A0708", glow1="#7A1020", glow2="#2B3A67", chap="PARTE"),
     "policia": dict(acc="#4DA3FF", acc2="#FFFFFF", bg="#05080F", glow1="#E5484D", glow2="#2F6BFF", chap="NIVEL"),
+    # historias de terror: los colores de la marca (amarillo carril, sal, asfalto y mar)
+    "noche": dict(acc="#FFC72C", acc2="#F3F0E9", bg="#16181B", glow1="#13A8A0", glow2="#0B4F4B", chap="HISTORIA"),
 }
 G5, G6 = "#5BC26A", "#F25C9B"
 LADO_COL = {"acusacion": "#E5484D", "defensa": "#4C8DF6", "gta5": G5, "gta6": G6}
@@ -52,13 +54,16 @@ AUTHOR = {"IG2hfrBVjh4": "Kotaku", "Q5XgKNEnbP4": "The Escapist", "V99Ng_VTBUs":
           "cEDUO1zjB5c": "toaster", "-UuHA1h-Cf8": "GameV", "3UiRmXUIE9k": "IGN", "xnNu7YybiCM": "IGN", "jZka1Ay1-gI": "IGN",
           "4HCd052lpnA": "IGN", "gN5qaT7u-uM": "IGN", "R9r9ew12GcA": "IGN", "vpHospital1": "Video Pump", "gvlY1gVmSKM": "Yamatum O", "NwQKirh2dxE": "LazarBeam",
           "QV9A1GYQ4Sc": "IGN", "JKjf8-mt1X8": "IGN", "SwiOWTSQBbw": "MELOO",
-          "nMZowx_HKzM": "IGN", "OgHePn5Kfls": "IGN", "Iy1N9vfQlOM": "IGN"}
+          "nMZowx_HKzM": "IGN", "OgHePn5Kfls": "IGN", "Iy1N9vfQlOM": "IGN",
+          "x2jygdevpBQ": "IGN", "nVkw6F1jPeg": "IGN", "9ghxq2sC1f0": "IGN", "Ple3DDA24Tw": "Testing Games", "q_3FF5FmfXo": "RajmanGaming HD"}
 EDITED = set(AUTHOR)          # todas son vídeos montados: un plano no puede cruzar un corte (detección de escena + cortes a mano)
 MANUAL_CUTS = {"3UiRmXUIE9k": [33.0, 36.0],      # icono de IGN sobre la imagen
                "xnNu7YybiCM": [83.4, 92.47, 94.33, 98.2],
                # cortes del montaje de IGN que la detección (umbral 0,32) no ve: comprobados fotograma a fotograma
                "QV9A1GYQ4Sc": [107.5, 140.17, 152.17, 1057.6], "JKjf8-mt1X8": [25.23, 81.3, 292.33, 300.47, 346.57],
-               "nMZowx_HKzM": [82.4, 84.7, 88.1]}
+               "nMZowx_HKzM": [82.4, 84.7, 88.1],
+               "nVkw6F1jPeg": [55.87],          # IGN (Saw): cajero → contenedor, mismo tono oscuro que la detección no separa
+               "x2jygdevpBQ": [11.7, 18.3, 21.3]}   # IGN (La Llorona): cortes entre tomas oscuras que la detección no separa
 # tramos que nunca se usan como gameplay (en segundos del original): carteles negros con texto de la guía de The Escapist
 # Rótulos del montaje original en la franja de arriba (filas 20-91 de 1080) que no se pueden evitar sin cambiar los planos:
 # en los planos que los pisan se amplía la imagen un 9-12 % anclada abajo, de modo que la franja queda fuera del encuadre.
@@ -116,6 +121,7 @@ _CL = {}
 def x_frame(sh, tau, slot):
     path, loc, avail, vert = x_window(sh)
     k = int(math.floor(tau * FPS + 1e-6)); kmax = max(0, int(avail * FPS) - 1)
+    if sh.get("freeze") is not None: k = min(k, int(round(float(sh["freeze"]) * FPS)))   # congelado deliberado (no cuenta como desbordamiento)
     if k > kmax: sh["_over"] = max(sh.get("_over", 0), k - kmax); k = kmax
     cl = _CL.get(slot); size = (1080, 1920) if vert else (W, H)
     if cl is None or cl.path != path or abs(cl.t0 - loc) > 1e-3:
@@ -225,6 +231,11 @@ def table(ctx):
             pT, pt0 = lastx[vid]; T = pT + (s["t0"] - pt0) * MZ.rate(vid); s["src"] = f"x:{vid}@{T:.3f}"
         lastx[vid] = (T, s["t0"])
     for i, s in enumerate(shots): s["t1"] = shots[i + 1]["t0"] if i + 1 < len(shots) else tl["total"]
+    # end_at: plano «a contrarreloj»: su material TERMINA en ese segundo del original, de modo que empalma sin salto con el
+    # plano siguiente (p. ej. la narración sobre el sonido separado y, justo después, el diálogo con el sonido original)
+    for s in shots:
+        if s.get("end_at") is not None and s["src"].startswith("x:"):
+            vid, _ = parse_x(s["src"]); s["src"] = f"x:{vid}@{float(s['end_at']) - (s['t1'] - s['t0']) * MZ.rate(vid):.3f}"
     shots = fit(shots, tl["total"])
     for s_ in shots:
         if not s_["src"].startswith("x:") or s_.get("zoom"): continue
@@ -335,7 +346,9 @@ def fit(shots, total):
         if not s["src"].startswith("x:") or s.get("cont") or s.get("nofit"):
             out.append(s)
             if s["src"].startswith("x:") and not s.get("replay"):   # una vuelta deliberada (replay) no bloquea su material para los demás
-                vid, T = parse_x(s["src"]); used.setdefault(vid, []).append((T, T + (s["t1"] - s["t0"]) * MZ.rate(vid)))
+                vid, T = parse_x(s["src"]); dd = s["t1"] - s["t0"]
+                if s.get("freeze") is not None: dd = min(dd, float(s["freeze"]) + 0.05)   # congelado: solo gasta el material hasta el congelado
+                used.setdefault(vid, []).append((T, T + dd * MZ.rate(vid)))
             continue
         vid, T0 = parse_x(s["src"]); rt = MZ.rate(vid)
         if vid not in segs: segs[vid] = _segments(vid)
@@ -374,11 +387,12 @@ def validate(ctx, verbose=True):
         if not s["src"].startswith("x:"): continue
         nx = T["shots"][i + 1] if i + 1 < len(T["shots"]) else None
         trd = (nx.get("tr") or (0, 0.13 if nx["src"].startswith("g:") else 0.0))[1] if nx else 0.0
-        d = s["t1"] - s["t0"] + trd + 0.05
+        d = s["t1"] - s["t0"] + trd + 0.05; dm = s["t1"] - s["t0"]
+        if s.get("freeze") is not None: d = min(d, float(s["freeze"]) + 0.1); dm = min(dm, float(s["freeze"]) + 0.05)
         path, loc, avail, vert = x_window(s)
         if not os.path.exists(path): bad.append((s, "falta el tramo", 0)); continue
         if d > avail: bad.append((s, f"dura {d:.2f} s y solo hay {avail:.2f} s continuos", d - avail))
-        vid, T0 = parse_x(s["src"]); seg = (T0, T0 + (s["t1"] - s["t0"]) * MZ.rate(vid))
+        vid, T0 = parse_x(s["src"]); seg = (T0, T0 + dm * MZ.rate(vid))
         for o in used.get(vid, []):   # el mismo material no se repite en dos planos
             if seg[0] < o[1] - 0.05 and o[0] < seg[1] - 0.05 and not s.get("cont") and not s.get("replay"):   # replay: vuelta deliberada a un momento ya visto (la apertura)
                 bad.append((s, f"repite material de {vid} ({o[0]:.1f}-{o[1]:.1f})", 0))
@@ -434,6 +448,13 @@ def draw_shot(c, sh, tau, d, ctx, slot="main"):
     if sh.get("prueba"): exhibit_tag(c, sh["prueba"], sh.get("lado", "acusacion"), tau, d, ctx)
     if sh.get("say"): say_chip(c, sh["say"], tau, d, ctx)
     if sh.get("vig", True) and k == "x": vignette(c, W, H, 0.35)
+    for u0, v0, u1, v1, ton in sh.get("ring", []):   # aro amarillo sobre un detalle (la imagen debe estar quieta: z fijo)
+        p = ease_out_back(prog(tau, ton, ton + 0.35)) * (1 - prog(tau, d - 0.12, d))
+        if p > 0:
+            cx_, cy_ = (u0 + u1) / 2 * W, (v0 + v1) / 2 * H; s_ = 1.25 - 0.25 * clamp(p)
+            ww, hh = (u1 - u0) * W * s_, (v1 - v0) * H * s_
+            rect(c, cx_ - ww / 2 - 4, cy_ - hh / 2 - 4, ww + 8, hh + 8, "#000000", 0.45 * clamp(p), r=12, stroke=10)
+            rect(c, cx_ - ww / 2, cy_ - hh / 2, ww, hh, YEL, clamp(p), r=10, stroke=6)
 
 def big_text(c, lines, tau, d, col):
     if isinstance(lines, str): lines = [lines]
@@ -473,7 +494,8 @@ def say_chip(c, txt, tau, d, ctx):
 TAGS = {"PARTIDA": (GRN, "SE VE EN LA PARTIDA"), "GUIA": ("#36E3FF", "SEGÚN LA GUÍA DE IGN"), "PRENSA": ("#36E3FF", "SEGÚN LA PRENSA"),
         "ROCKSTAR": (YEL, "SEGÚN ROCKSTAR"), "FILTRADO": ("#FF8A1F", "DOCUMENTO FILTRADO · SIN CONFIRMAR"),
         "OBSERVADO": ("#9BE38D", "OBSERVADO EN PARTIDAS REALES"),
-        "GUIA2013": ("#36E3FF", "SEGÚN UNA GUÍA DE 2013"), "GUIAS": ("#36E3FF", "SEGÚN LAS GUÍAS")}
+        "GUIA2013": ("#36E3FF", "SEGÚN UNA GUÍA DE 2013"), "GUIAS": ("#36E3FF", "SEGÚN LAS GUÍAS"),
+        "SPOILER": ("#FFC72C", "CONTIENE SPOILERS DE UNA MISIÓN SECUNDARIA")}
 def cert(c, kind, a=1.0, y=82, left=False):
     if a <= 0 or kind not in TAGS: return
     col, txt = TAGS[kind]; size = 24; f = font("ovmono", size); w = text_w(txt, f, 1) + size * 2.2; h = size * 1.75
@@ -512,7 +534,27 @@ def overlay(c, gt, ctx):
         if sh["src"].startswith("x:") and ctx.V.get("credit", True): credit(c, sh)   # credit=False: créditos solo en la descripción
     if b.get("cta"): cta_pill(c, gt - T["bstarts"][bi], ctx)
     if not sh.get("nosub"): G.subtitles(c, gt, ctx)   # nosub: el plano enseña el subtítulo del propio juego
+    if sh.get("dlg"): dialog_sub(c, sh, gt, ctx)
     if gt > 3: K.watermark(c, W, H, 0.45, corner="tl", size=40)
+
+def dialog_sub(c, sh, gt, ctx):
+    """Traducción de lo que dicen los personajes de la partida (el audio original suena en inglés): abajo, donde el encuadre
+    dejó fuera los subtítulos del juego, en cursiva y con el nombre de quien habla. dlg = [(Ta, Tb, quién, texto)] en segundos
+    del original, así que sigue a la imagen aunque el plano se recoloque."""
+    if not sh["src"].startswith("x:"): return
+    vid, T = parse_x(sh["src"]); Tn = T + (gt - sh["t0"]) * MZ.rate(vid)
+    if sh.get("freeze") is not None: Tn = min(Tn, T + float(sh["freeze"]) * MZ.rate(vid))
+    for a, b, who, txt in sh["dlg"]:
+        if not (a <= Tn < b): continue
+        p = clamp(min((Tn - a) / 0.12, (b - Tn) / 0.12, 1.0))
+        lines = wrap(txt, "dmserifi", 50, 1500); lh = 60
+        w = max(text_w(ln, font("dmserifi", 50)) for ln in lines) + 70; hh = 44 + lh * len(lines) + 18
+        x = W / 2 - w / 2; y = H - 52 - hh
+        rect(c, x, y, w, hh, "#000000", 0.68 * p, r=12)
+        if who: draw_text(c, who.upper(), W / 2, y + 36, "ovmonomd", 24, th(ctx)["acc"], p, align="center", tracking=3)
+        for j, ln in enumerate(lines):
+            draw_text(c, ln, W / 2, y + 44 + lh * (j + 1) - 12, "dmserifi", 50, WHITE, p, align="center")
+        return
 
 def cta_pill(c, tt, ctx):
     """Llamada a mitad del vídeo sin tapar la partida: «DALE LIKE» y «SUSCRÍBETE» abajo a la izquierda, con un pulso."""
@@ -540,6 +582,10 @@ def panel(c, t, ctx, dark=0.0):
 def title_top(c, txt, p, ctx, sub=None, col=None):
     draw_text(c, txt, W / 2, 190, "anton", 96, col or th(ctx)["acc"], p, align="center", tracking=3)
     if sub: draw_text(c, sub, W / 2, 250, "intersb", 34, WHITE, 0.85 * p, align="center")
+
+def g_black(c, t, d, sh, ctx):
+    """Negro: pausa deliberada (tras un susto o antes de un cambio de historia)."""
+    rect(c, 0, 0, W, H, "#000000", 1)
 
 def g_sting(c, t, d, sh, ctx):
     class I: pass
@@ -723,7 +769,7 @@ def g_subscribe(c, t, d, sh, ctx):
 
 def g_end(c, t, d, sh, ctx):
     class I: pass
-    K.end_screen(c, t, I(), ctx, title="SIGUIENTE SALIDA", sub="Más GTA 6 contado de otra forma, sin spoilers")
+    K.end_screen(c, t, I(), ctx, title=sh.get("title", "SIGUIENTE SALIDA"), sub=sh.get("sub", "Más GTA 6 contado de otra forma, sin spoilers"))
 
 GFX = {k[2:]: v for k, v in list(globals().items()) if k.startswith("g_")}
 

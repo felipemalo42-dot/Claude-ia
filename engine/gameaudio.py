@@ -5,6 +5,11 @@ fuentes se lee el audio original del mismo tramo que se ve en pantalla y se colo
 los cortes. Después se baja mientras habla la narradora (–14 dB) y se deja respirar en los silencios: entre frases, antes
 de una revelación (beat «pre») o al final de un beat («hold»). Un beat puede subirlo o quitarlo con «amb» (multiplicador).
 
+Fuentes con narrador encima (guías de IGN): V["game_audio_stems"] = {id: (wav separado sin voz, dB extra)}. El wav es
+la pista «no_vocals» de Demucs en el tiempo del original; se usa en todos los planos de esa fuente salvo en los marcados
+con ga="orig" (ventanas sin narrador: ahí suena el original, con los diálogos del juego). Por plano: ga="off" quita el
+sonido, ga_db suma dB y, si el plano se congela (freeze), el sonido se apaga en ese instante.
+
 La pista se guarda aparte (pistas/juego.wav) y se suma a la mezcla final en mezcla_final_juego.wav, que es la que lleva el
 MP4. La comprobación de la voz (WER) sigue leyendo solo la narración, así que las voces en inglés de la partida no la tocan.
 """
@@ -28,14 +33,15 @@ def _url(vid):
     except Exception: name = f"{vid}.webm"
     return f"https://archive.org/download/youtube-{vid}/{name}"
 
-def segment(vid, T, dur):
-    """Audio original (estéreo, 48 kHz) del segundo T al T+dur, con caché."""
+def segment(vid, T, dur, stem=None):
+    """Audio original (estéreo, 48 kHz) del segundo T al T+dur, con caché. stem: wav local (p. ej. el juego sin la voz del
+    narrador, separado con Demucs) en el mismo tiempo que el original."""
     os.makedirs(CACHE, exist_ok=True)
-    key = f"{vid}_{T:09.3f}_{dur:07.3f}"
+    key = f"{vid}_{'stem_' if stem else ''}{T:09.3f}_{dur:07.3f}"
     path = f"{CACHE}/{key}.wav"
     if not os.path.exists(path):
         loc = f"{SCR}/xmez/_src/{vid}.webm"
-        inp = [loc] if os.path.exists(loc) else [*PROXY, _url(vid)]
+        inp = [stem] if stem else ([loc] if os.path.exists(loc) else [*PROXY, _url(vid)])
         for k in range(4):
             tmp = path + ".part.wav"
             r = subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", *inp[:-1], "-ss", f"{max(0, T):.3f}", "-i", inp[-1], "-t", f"{dur:.3f}",
@@ -58,7 +64,7 @@ def _shots(V, tl):
         src = s["src"]
         if not src.startswith(("x:", "v:", "c:")): continue
         parts = src[2:].split("@"); vid, t = parts[0], float(parts[1])
-        out.append((s["t0"], s["t1"], vid, t, MZ.rate(vid) if vid in MZ.SRC else 1.0, s.get("beat")))
+        out.append((s["t0"], s["t1"], vid, t, MZ.rate(vid) if vid in MZ.SRC else 1.0, s.get("beat"), s))
     return out
 
 def build(V, tl, outdir, rdir):
@@ -66,15 +72,21 @@ def build(V, tl, outdir, rdir):
     if not gains: return None
     total = tl["total"]; n = int((total + 1) * SR)
     stem = np.zeros((n, 2), np.float32)
-    for t0, t1, vid, T, rt, bi in _shots(V, tl):
-        if vid not in gains or t1 - t0 < 0.05: continue
+    stems = V.get("game_audio_stems") or {}
+    for t0, t1, vid, T, rt, bi, sh in _shots(V, tl):
+        if vid not in gains or t1 - t0 < 0.05 or sh.get("ga") == "off": continue
         dur = t1 - t0
-        x = segment(vid, T, dur * rt + 0.05)
+        if sh.get("freeze") is not None: dur = min(dur, float(sh["freeze"]) + 0.12)   # imagen congelada: el sonido se corta ahí
+        st = stems.get(vid) if sh.get("ga") != "orig" else None
+        x = segment(vid, T, dur * rt + 0.05, stem=st[0] if st else None)
         if x is None: print(f"  sonido del juego: no se pudo leer {vid}@{T}", flush=True); continue
         m = min(len(x), int(dur * SR)); x = x[:m].copy()
         f = min(int(FADE * SR), m // 4)
         if f > 0: x[:f] *= np.linspace(0, 1, f)[:, None]; x[-f:] *= np.linspace(1, 0, f)[:, None]
-        g = 10 ** (gains[vid] / 20)
+        if sh.get("freeze") is not None:
+            fo = min(int(0.12 * SR), m // 3)
+            if fo > 0: x[-fo:] *= np.linspace(1, 0, fo)[:, None]
+        g = 10 ** ((gains[vid] + (st[1] if st else 0.0) + sh.get("ga_db", 0.0)) / 20)
         b = V["beats"][bi] if bi is not None and bi < len(V["beats"]) else {}
         g *= b.get("amb", 1.0)
         a = int(t0 * SR); stem[a:a + m] += x * g

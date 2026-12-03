@@ -68,15 +68,32 @@ SRC_CROP["OgHePn5Kfls"] = "crop=864:486:0:640"
 SRC_CROP["Iy1N9vfQlOM"] = "crop=864:486:0:615"
 SRC_CROP["gyGEkYIcpYY"] = SRC_CROP["Zh6VrJuW_i8"] = "crop=iw*0.78:ih*0.78:iw*0.06:ih*0.12"   # sin el logo de GTA Series ni los subtítulos
 SRC_CROP["Noj01-ScLv8"] = "crop=iw*0.82:ih*0.82:iw*0.09:ih*0.06"                             # sin el logo TG ni los subtítulos
+# vídeo especial (tres historias de terror): guías de IGN (La Llorona y el juego a 30 fps; los desaparecidos a 59,94 con
+# imágenes repetidas) y Vice City de Testing Games y RajmanGaming HD (60 fps de un juego a 30 → decimate)
+SRC.update({"x2jygdevpBQ": (30.0, False), "nVkw6F1jPeg": (30.0, False), "9ghxq2sC1f0": (59.94, False),
+            "Ple3DDA24Tw": (60.0, False), "q_3FF5FmfXo": (60.0, False)})
+for _v in ("9ghxq2sC1f0", "Ple3DDA24Tw", "q_3FF5FmfXo"): DEC[_v] = DECIMATE2
 def rate(vid):
     """Segundos del original por segundo del tramo: 1,001 si el original va a 29,97/59,94 fps; 1 si va a 30/60 fps exactos."""
     return 1.0 if abs(SRC[vid][0] - round(SRC[vid][0])) < 1e-3 else 1.001
 # tramos (segundos del original) que usa el montaje; se amplían 1 s por cada lado para poder ajustar los planos
 _VD = os.path.join(os.path.dirname(os.path.abspath(__file__)), "videos")
 WINDOWS = {}
-for _f in ("gx_windows.json", "pv_windows.json", "jz_windows.json", "cv_windows.json", "shx_windows.json", "sh2_windows.json", "fn_windows.json", "pl_windows.json", "vc_windows.json", "kj_windows.json", "sh3_windows.json", "an_windows.json", "md_windows.json", "pr_windows.json", "sh4_windows.json"):   # un archivo por vídeo; se suman las ventanas de cada fuente
+for _f in ("gx_windows.json", "pv_windows.json", "jz_windows.json", "cv_windows.json", "shx_windows.json", "sh2_windows.json", "fn_windows.json", "pl_windows.json", "vc_windows.json", "kj_windows.json", "sh3_windows.json", "an_windows.json", "md_windows.json", "pr_windows.json", "sh4_windows.json", "ll_windows.json"):   # un archivo por vídeo; se suman las ventanas de cada fuente
     if os.path.exists(os.path.join(_VD, _f)):
         for _k, _v in json.load(open(os.path.join(_VD, _f), encoding="utf-8")).items(): WINDOWS.setdefault(_k, []).extend(_v)
+# encuadre propio de un tramo, en la resolución del original (antes de escalar a 1080p): [a, b, z, fx, fy] recorta 1/z del
+# ancho y del alto, con el encuadre en (fx, fy) como en los planos (0 = izquierda/arriba, 1 = derecha/abajo). Sirve para dejar
+# fuera rótulos, recuadros o subtítulos quemados que cambian de sitio a lo largo de una misma fuente sin perder nitidez (4K).
+WCROP = {}
+for _k, _v in WINDOWS.items():
+    for _w in _v:
+        if len(_w) >= 5: WCROP[(_k, round(float(_w[0]), 2), round(float(_w[1]), 2))] = tuple(float(x) for x in _w[2:5])
+
+def wcrop_filter(vid, a, b):
+    z, fx, fy = WCROP.get((vid, round(a, 2), round(b, 2)), (1.0, 0.5, 0.5))
+    if z <= 1.0001: return None
+    return f"crop=trunc(iw/{z:.4f}/2)*2:trunc(ih/{z:.4f}/2)*2:(iw-iw/{z:.4f})*{fx:.4f}:(ih-ih/{z:.4f})*{fy:.4f}"
 
 def source(vid):
     """Copia local completa del original si existe (descargada con reanudación: la red corta las lecturas largas);
@@ -99,7 +116,8 @@ def build(vid, a, b):
     out = name(vid, a, b)
     if os.path.exists(out): return out
     fps, hdr = SRC[vid]
-    vf = ([SRC_CROP[vid]] if vid in SRC_CROP else []) + [TONEMAP if hdr else (SCALE.replace("1920:1080", "1080:1920") if vid in VERTICAL else SCALE)]
+    wc = wcrop_filter(vid, a, b)
+    vf = ([SRC_CROP[vid]] if vid in SRC_CROP else []) + ([wc] if wc else []) + [TONEMAP if hdr else (SCALE.replace("1920:1080", "1080:1920") if vid in VERTICAL else SCALE)]
     if fps > 50: vf.append(DEC.get(vid, DECIMATE))
     vf.append("setpts=N/(30*TB)")
     inp = source(vid)
