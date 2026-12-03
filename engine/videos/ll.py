@@ -165,8 +165,8 @@ beat("Segundo intento. Esta vez, Jason no deja de disparar.", id="h2l", mus=("te
 beat("", id="h2m", dur=6.0, mus=("tension", 3), shots=[N(SW, 172.8, z=(1.0, 1.0))],
      sb=dict(accion="El cazador cae; Jason se acerca", sonido="Partida + tensión"))
 beat("Y el cazador deja su rifle de francotirador.", id="h2n", mus=("electro", 1), tono="animada", hold=1.6,
-     shots=[N(SW, 178.8, card=True, card_zoom=(0.7, 0.3, 0.99, 0.47), zoom_at=2.4)],
-     sb=dict(accion="Indicaciones: «Island Poacher FF-50», munición, adrenalina", plano="Medio + inserto", objetivo="Recompensa visible"))
+     shots=[N(SW, 178.8, card=True, freeze=0.5, card_zoom=(0.5, 0.46, 0.82, 0.6), zoom_at=0.5)],
+     sb=dict(accion="Jason recoge el rifle: «Island Poacher FF-50 Sniper», detenido con lupa", plano="Medio + inserto", objetivo="Recompensa visible"))
 beat("En el cobertizo de los botes está tu bolsa con tus cosas… y el premio: unos veinte mil dólares, a veces más.",
      id="h2o", mus=("electro", 1), tono="calma", cert="GUIA",
      shots=[N(SW, 190.4), NA("tu bolsa", SW, 193.0)],
@@ -289,7 +289,7 @@ beat("Rebobinemos. Por teléfono, Lucía dijo «en la cajuela de un auto viejo»
      shots=[Gx(None, "list", title="LO QUE LUCÍA DIJO POR TELÉFONO", subt="Sus palabras exactas",
                items=["«En la cajuela de un auto viejo»", "«Debajo del piso de un tráiler»", "«Sí»", ("Nunca dijo «encadenados»", ROJO)],
                cues=["en la cajuela", "debajo del piso", "y en la última", "Nunca dijo"]),
-            NA("Y las cadenas", AK, 312.3, replay=True, card=True, card_zoom=(0.4, 0.38, 0.78, 0.86), zoom_at=0.35, freeze=0.3),
+            NA("Y las cadenas", AK, 312.3, replay=True, card=True, card_zoom=(0.38, 0.42, 0.78, 0.92), zoom_at=0.35, freeze=0.3),
             NA("Eso solo podía", AK, 594.85, replay=True, freeze=0.0, z=(1.12, 1.3), f=(0.5, 0.45))],
      sfx=[(0.0, "whoosh", 0.4), ("w:en la cajuela", "tick", 0.3), ("w:debajo del piso", "tick", 0.3), ("w:y en la última", "tick", 0.3),
           ("w:Nunca dijo", "stamp", 0.45), ("w:encadenó", "impact", 0.45)],
