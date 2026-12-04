@@ -62,7 +62,7 @@ beat("", id="o4", dur=3.4, mus=("tension", 1),
 # ================================================================ PRELUDIO (contraste)
 beat("Vice City, de día, es esto.", id="p1", pre=0.2, mus=("tropical", 2), tono="animada", hold=0.4, shots=[N(TG, 80.0)],
      sb=dict(accion="Centro de Vice City con sol", sonido="Música tropical", objetivo="El GTA que todos conocen"))
-beat("Y de noche, esto.", id="p2", mus=("synthwave", 2), tono="animada", hold=0.5, shots=[N(RJ, 100.0)],
+beat("Y de noche, esto.", id="p2", mus=("synthwave", 2), tono="animada", hold=0.5, shots=[N(RJ, 100.0, z=(1.25, 1.28), f=(0.45, 0.0))],
      sb=dict(accion="Carreras entre neones", sonido="Synthwave", transicion="Corte a ritmo"))
 beat("Pero si manejas hacia el norte, lejos de las luces, el juego cambia de género.", id="p3", mus=("none", 0), tono="intriga", hold=0.4,
      shots=[N(LL, 21.45, z=(1.0, 1.08))],
@@ -126,7 +126,7 @@ beat("Basta con pisar esta isla, también en el norte.", id="h2b", mus=("mystery
 beat("Un pinchazo en el cuello…", id="h2b2", mus=("tension", 1), tono="intriga", hold=0.0, min=5.9,
      shots=[N(SW, 41.6, z=(1.0, 1.05))],
      sb=dict(accion="Jason se toca el cuello, mira el dardo y se tambalea", sonido="Se oye la partida en la pausa"))
-beat("Y todo se apaga.", id="h2b3", mus=("none", 0), tono="intriga", hold=0.4, shots=[Gx("se apaga", "black")],
+beat("Y todo se apaga.", id="h2b3", mus=("none", 0), tono="intriga", hold=0.0, pause_mul=0.4, shots=[Gx("se apaga", "black")],
      sb=dict(sonido="La música se corta", plano="La imagen se va a negro con la palabra"))
 beat("", id="h2c", dur=3.45, mus=("none", 0),
      shots=[N(SW, 56.0, z=(1.0, 1.0)), N(SW, 56.95, dt=0.95, ga="orig", z=(1.0, 1.02), dlg=[(57.0, 59.4, "UNA VOZ", "Arriba, dormilón.")])],
@@ -136,12 +136,12 @@ beat("Jason despierta encerrado en un contenedor. Sin armas, sin medicinas… y 
      sb=dict(accion="Jason se levanta; un televisor al fondo; luz roja", plano="Medio → primer plano", camara="Lupa lenta",
              objetivo="Amenaza concreta"))
 beat("", id="h2e", dur=5.65, mus=("none", 0),
-     shots=[N(SW, 70.3, ga="orig", freeze=5.45, z=(1.0, 1.0),
+     shots=[N(SW, 70.3, ga="orig", freeze=5.45, z=(1.1, 1.1), f=(0.5, 0.2),
               dlg=[(70.4, 72.1, "LA VOZ", "El juego empieza en diez."), (72.1, 73.5, "LA VOZ", "Diez… nueve…"), (73.5, 75.85, "LA VOZ", "Vive o muere. Tú eliges.")])],
      sb=dict(accion="Cuenta atrás; Jason camina hacia la puerta («Survive»)", sonido="Original: la voz del contenedor", objetivo="Reconocimiento cultural"))
 beat("Si esa frase te suena, es de «El juego del miedo»: la saga de Saw. Afuera te espera un cazador… y su perro, Caesar.",
      id="h2f", mus=("tension", 2), tono="intriga",
-     shots=[N(SW, 76.05, z=(1.0, 1.05))],
+     shots=[N(SW, 76.05, z=(1.1, 1.13), f=(0.5, 0.2))],
      sb=dict(accion="Jason corre por un campo de noche, entre reflectores", objetivo="Reglas del juego dentro del juego"))
 beat("Por la isla hay luces que marcan dónde hay munición y adrenalina. Y lo mejor está arriba de unos contenedores: una escopeta.",
      id="h2g", mus=("tension", 2), tono="calma",
@@ -160,13 +160,13 @@ beat("La primera vez, gana el cazador. Y si mueres aquí, pierdes todo el efecti
      id="h2k", mus=("none", 0), tono="calma",
      shots=[N(SW, 156.6, freeze=1.7, z=(1.0, 1.08))],
      sb=dict(accion="WASTED, detenido", sonido="Silencio; solo la voz", objetivo="Cosecha del consejo del banco"))
-beat("Segundo intento. Esta vez, Jason no deja de disparar.", id="h2l", mus=("tension", 3), tono="animada", hold=0.0, min=14.0,
+beat("Segundo intento.", id="h2l", mus=("tension", 3), tono="animada", hold=0.0, min=14.0,
      shots=[N(SW, 158.8, ga="orig", z=(1.0, 1.03), dlg=[(162.6, 165.6, "", "¡Más te vale saber usarla!")])],
      sb=dict(accion="Revancha bajo el reflector: disparos sin parar", sonido="Original del combate", objetivo="Revancha"))
 beat("", id="h2m", dur=6.0, mus=("tension", 3), shots=[N(SW, 172.8, z=(1.0, 1.0))],
      sb=dict(accion="El cazador cae; Jason se acerca", sonido="Partida + tensión"))
 beat("Y el cazador deja su rifle de francotirador.", id="h2n", mus=("electro", 1), tono="animada", hold=1.6,
-     shots=[N(SW, 178.8, card=True, freeze=0.5, card_zoom=(0.5, 0.46, 0.82, 0.6), zoom_at=0.5)],
+     shots=[N(SW, 178.8, freeze=0.5, zoom=(0.58, 0.55, 2.0, 1.2), zoom_at=0.5)],
      sb=dict(accion="Jason recoge el rifle: «Island Poacher FF-50 Sniper», detenido con lupa", plano="Medio + inserto", objetivo="Recompensa visible"))
 beat("En el cobertizo de los botes está tu bolsa con tus cosas… y el premio: unos veinte mil dólares, a veces más.",
      id="h2o", mus=("electro", 1), tono="calma", cert="GUIA",
@@ -200,7 +200,7 @@ beat("Primera foto: un deshuesadero.", id="h3e", pre=0.3, mus=("mystery", 1), to
      shots=[N(AK, 213.0)],
      sb=dict(accion="El deshuesadero de Port Gellhorn, con un auto rosa", objetivo="Primer hallazgo"))
 beat("", id="h3f", dur=4.5, mus=("none", 0),
-     shots=[N(AK, 225.6, z=(1.0, 1.04))], sfx=[(1.3, "impact", 0.25)],
+     shots=[N(AK, 225.6, z=(1.25, 1.29), f=(0.0, 0.3)), N(AK, 227.6, dt=1.95, z=(1.0, 1.04))], sfx=[(1.3, "impact", 0.25)],
      sb=dict(accion="Lucía abre la cajuela: un esqueleto", sonido="La partida; golpe grave al abrir"))
 beat("Primer turista. Lucía lo reporta a una línea de denuncias.", id="h3g", mus=("mystery", 1), tono="calma",
      shots=[N(AK, 230.15), NA("una línea", AK, 234.6, z=(1.0, 1.02))])
@@ -316,11 +316,11 @@ beat("", id="h3aa", dur=18.7, mus=("none", 0),
              objetivo="El momento más perturbador del vídeo"))
 beat("", id="h3ab", dur=2.6, mus=("none", 0), shots=[Gx(None, "black")], sfx=[(0.2, "heartbeat", 0.5)])
 beat("Mientras tanto, Jason recibe un mensaje desde el teléfono de Lucía.", id="h3ac", mus=("tension", 1), tono="intriga",
-     shots=[N(AK, 726.0, nocut=True, z=(1.0, 1.05))],
+     shots=[N(AK, 726.0, nocut=True, z=(1.13, 1.16), f=(0.5, 0.0))],
      sb=dict(accion="Jason mira el teléfono", objetivo="Segunda pista: el espectador ya sabe mirar"))
 beat("Fíjate en la firma: el mensaje anterior de Lucía no tiene firma. Este sí. Y Jason contesta: «Eh… ¿okey? Voy para allá».",
      id="h3ad", mus=("tension", 1), tono="intriga",
-     shots=[N(AK, 735.6, freeze=0.0, z=(1.0, 1.0),
+     shots=[N(AK, 735.6, freeze=0.0, z=(1.0, 1.0), clean=True,
               ring=[(0.405, 0.595, 0.5, 0.675, 0.5), (0.3, 0.0, 0.64, 0.3, 2.0)])],
      sb=dict(accion="El chat: el mensaje nuevo termina en «Lucia.»; el anterior, no", plano="Inserto", camara="Aros sobre la firma y el mensaje anterior"))
 beat("El objetivo del mapa cambia: investigar la mina abandonada y encontrar a tu pareja. Ahora, la persona desaparecida es ella.",
@@ -363,7 +363,7 @@ beat("", id="h3am", dur=8.6 + 5.6 + 5.6, mus=("seventies", 1),
               dlg=[(1285.2, 1288.4, "LUCÍA", "¿Entonces todo este tiempo… era solo él?"), (1288.6, 1290.4, "JASON", "Sí, eso parece.")])],
      sb=dict(accion="Jason la ayuda a levantarse", sonido="Original + música cálida"))
 beat("Y en pantalla aparece una opción: tomarse de la mano.", id="h3an", mus=("seventies", 1), tono="calma", hold=1.0,
-     shots=[N(AK, 1290.5, ga="off", freeze=1.4, card=True, card_zoom=(0.87, 0.9, 1.0, 0.99), zoom_at=1.0)],
+     shots=[N(AK, 1290.5, ga="off", freeze=1.4, card=True, card_zoom=(0.835, 0.885, 0.995, 0.995), zoom_at=1.0)],
      sb=dict(accion="La indicación «HOLD HANDS»", plano="Inserto", objetivo="Recompensa emocional real"))
 
 # ================================================================ EPÍLOGO
@@ -373,7 +373,7 @@ beat("Tres historias. Un fantasma que solo quiere asustarte. Un juego con reglas
      sb=dict(accion="Vice City de día", sonido="Tropical suave: vuelta al principio", objetivo="Resumen en tres imágenes"))
 beat("Al final, lo que más miedo da en GTA 6 no está en la niebla. Está en la gente. Y lo único que te salva… también.",
      id="ep2", mus=("tropical", 1), tono="calma", hold=0.6,
-     shots=[N(RJ, 419.1), NA("Y lo único", TG, 236.0)],
+     shots=[N(RJ, 419.1, z=(1.25, 1.28), f=(0.45, 0.0)), NA("Y lo único", TG, 236.0)],
      sb=dict(accion="Vice City de noche; después, de día", objetivo="La idea final nace de lo visto"))
 beat("¿Cuál de las tres te dio más miedo? Te leo en los comentarios.", id="cta", mus=("tropical", 1), tono="animada", hold=0.8,
      shots=[Gx(None, "subscribe")], sfx=[(0.1, "pop", 0.35)],
@@ -419,6 +419,10 @@ VIDEO = dict(id="ll", folder=FOLDER, file="VIDEO_FINAL", res_dir="trabajo", them
              expr_pick=dict(seeds=2, confs=[(0.6, 0.4), (0.7, 0.45)],
                             tonos={"calma": [(0.45, 0.5), (0.5, 0.45)], "intriga": [(0.5, 0.45), (0.55, 0.42)], "sorpresa": [(0.7, 0.4), (0.8, 0.38)]}),
              game_audio={LL: 0.0, SW: 0.0, AK: 0.0, TG: -6.0, RJ: -6.0}, game_duck_db=-15.0, game_level=-16.0,
+             # barra de progreso roja de la guía de IGN pegada arriba (segundos del original, fila inferior en el intermedio)
+             topband={AK: [(14.5, 32.0, 17), (59.5, 66.8, 10), (94.5, 101.0, 25), (111.0, 141.0, 11), (200.5, 224.5, 25),
+                           (283.5, 304.0, 33), (411.0, 431.5, 25), (519.9, 536.5, 67), (748.5, 753.0, 1), (785.5, 798.5, 25),
+                           (845.5, 857.0, 25), (1147.5, 1153.0, 67)]},
              game_audio_stems={LL: (f"{_SCR}/sep/out/htdemucs/llo/no_vocals.wav", 16.0), SW: (f"{_SCR}/sep/out/htdemucs/saw/no_vocals.wav", 14.0)},
              src_names={LL: "IGN · La Llorona", SW: "IGN · la trampa de Saw", AK: "IGN · los turistas desaparecidos",
                         TG: "Testing Games · Vice City de día", RJ: "RajmanGaming HD · Vice City de noche"},

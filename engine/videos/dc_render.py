@@ -253,6 +253,22 @@ def table(ctx):
             s_["z"] = (max(zc[0], z0_), max(zc[1], z0_ + (zc[1] - zc[0]))); s_["f"] = (s_.get("f", (0.5, 0.5))[0], fy_); continue
         s_["z"] = (z1_, z0_) if odd else (z0_, z1_)
         s_["f"] = (m_[3], fy_) if len(m_) > 3 else (0.62 if odd else 0.38, fy_)   # 4.º valor: encuadre horizontal fijo
+    # topband={fuente: [(a, b, fila)]}: franja quemada arriba en esos segundos del original (p. ej. la barra de progreso roja de
+    # una guía), con su fila inferior en px del intermedio 1080p. Se deja fuera con el zoom mínimo y el encuadre abajo, sin
+    # quitarle el movimiento al plano. Los planos con lupa o tarjeta se encuadran a mano.
+    for s_ in shots:
+        if not s_["src"].startswith("x:") or s_.get("zoom") or s_.get("card"): continue
+        vid_, T_ = parse_x(s_["src"]); bands_ = ctx.V.get("topband", {}).get(vid_)
+        if not bands_: continue
+        d_ = s_["t1"] - s_["t0"]
+        if s_.get("freeze") is not None: d_ = min(d_, float(s_["freeze"]))
+        T1_ = T_ + d_ * MZ.rate(vid_)
+        y_ = max([r_ for a_, b_, r_ in bands_ if T_ < b_ and T1_ > a_], default=-1)
+        if y_ < 0: continue
+        z0_, z1_ = s_.get("z", (1.0, 1.05)); fx_, fy_ = s_.get("f", (0.5, 0.5))
+        if 1080 * (1 - 1 / min(z0_, z1_)) * fy_ >= y_ + 6: continue
+        zm_ = 1.0 / (1.0 - (y_ + 6) / 1080.0); dz_ = max(0.0, zm_ - min(z0_, z1_))
+        s_["z"] = (z0_ + dz_, z1_ + dz_); s_["f"] = (fx_, 1.0); s_["topband"] = y_
     _T.update(shots=shots, starts=[s["t0"] for s in shots], beats=beats, chapters=chapters, bstarts=[x["bd"]["start"] for x in beats])
     return _T
 
