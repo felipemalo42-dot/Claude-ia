@@ -361,3 +361,45 @@ Esta prueba se repite con el montaje real (sección «Retención» del storyboar
 | Las fotos indican dónde están los turistas | IGN, guía de texto: «a series of photographs that hint at the whereabouts of the missing tourists» |
 | Frases de Lucía y Alvan | Audio del juego (AK), transcrito con marcas finas |
 | Dos finales: sola o con pareja | Rótulos de IGN en AK: «Ending #1 – Without Partner», «Ending #2 – With Partner» |
+
+---
+
+## 9. Auditoría final (sobre el montaje real, 11:16)
+
+### Prueba de aburrimiento con el vídeo terminado
+
+Revisado con hojas de fotogramas cada 3 s y cada 7,5 s, y con la línea de tiempo real. Los arreglos son de narración y montaje, no de efectos.
+
+| Tramo | Qué pasa | Problema encontrado | Arreglo |
+|---|---|---|---|
+| 0:00–0:41 | 14 s sin palabras en la niebla, el nombre, la promesa, Vice City de día y de noche, el giro al norte | La noche de Vice City llevaba el HUD de una carrera y una marca de agua | Encuadre que los deja fuera |
+| 0:41–1:54 | Leyenda, reglas, apagón, «Lucía se baja del auto», la llamada, el susto, «Solo asusta» | Ninguno: algo nuevo cada 4–9 s | — |
+| 1:54–3:55 | Consejo sin explicar, dardo, negro, contenedor, *Saw*, cazador, WASTED, revancha, rifle, premio | 2 s de negro mudo tras «Y todo se apaga»; la narración pisaba el «¡Más te vale saber usarla!» del cazador; el «Survive» del juego bajo los subtítulos; el nombre del rifle ilegible | Negro más corto; en la revancha solo «Segundo intento.» y se deja hablar a la partida; encuadre sin «Survive»; lupa sobre el rifle |
+| 3:55–7:29 | Carteles, tres fotos, tres llamadas (grabación → hombre amable → él llama), el encuentro | La barra de progreso roja de la guía de IGN arriba en 19 planos; subtítulos del juego en inglés asomando abajo en 9; el recuadro de IGN sobre la cajuela | Recorte automático arriba y abajo con el zoom mínimo; la cajuela, en dos planos (acercamiento y plano abierto) |
+| 7:29–8:38 | «Rebobinemos», la palabra que lo delata, el ataque, el primer plano de Alvan | 7 s del arrastre casi en negro antes del primer plano | El arrastre se queda en «¡Arriba!» y 2 s de oscuridad |
+| 8:38–10:01 | La firma del mensaje, la mina, «Encadenada. Pero viva.», la cacería | El rótulo del capítulo tapaba el primer mensaje del chat; «Go to the mine» bajo la narración | Chat sin rótulo; encuadre sin el texto del juego |
+| 10:01–11:16 | El otro final, «tomarse de la mano», epílogo de tres frases, pregunta final, pantalla final | «HOLD HANDS» cortado en el recuadro | Recuadro completo |
+
+### Puntuación (sobre 10)
+
+| Criterio | Nota | Por qué |
+|---|---|---|
+| Originalidad | 8,5 | Tres historias en escalera de miedo con una tesis que se gana al final; no es una lista de curiosidades |
+| Gancho | 8,5 | Escena real sin palabras y una promesa concreta en 24 s |
+| Narrativa | 8,5 | Siembra y cosecha (consejo del banco → WASTED; «encadenados» → rebobinar; la firma del mensaje) |
+| Entretenimiento | 8 | Humor breve («Lucía se baja del auto», «Lo siento, Caesar») entre sustos |
+| Retención | 7,5 | Cambio real cada 30–60 s; el tramo de las llamadas (5:00–6:10) es el más hablado, en inglés con traducción |
+| Gameplay | 8,5 | Todo es GTA 6 real con su sonido; nada ajeno a la historia |
+| Montaje | 8 | Congelados y lupas con propósito; sin transiciones llamativas |
+| Sonido | 8 | −14,0 LUFS, pico −0,6 dBTP, LRA 7,3; diálogos del juego igualados; silencios donde importan |
+| Narración | 8,5 | Misma voz; 0 errores en 768 palabras (WER 0 %); subtítulos idénticos al guion |
+| Calidad técnica | 9 | 1920×1080, 30 fps constantes, H.264 + AAC; sin texto ajeno en pantalla |
+
+No hace falta reestructurar: la progresión no es lineal (tres escalones, un rebobinado que cambia el sentido de lo visto y un segundo final).
+
+### Límites conocidos
+
+- Los tirones de un fotograma que quedan (unos 30, sobre todo en el combate con el cazador) vienen de las grabaciones originales: el intermedio de la fuente repite ese mismo fotograma. El montaje no añade ninguno.
+- Algunos planos están ampliados hasta 1,29× sobre el intermedio 1080p (la cajuela, los recortes de las franjas de IGN) y se ven un poco más blandos.
+- En la noche de Vice City del epílogo quedan las flechas rosas de la carrera: forman parte del mundo del juego.
+- El gameplay es de IGN, Testing Games y RajmanGaming HD, con créditos en la descripción y en el comentario fijado. YouTube puede asociarle reclamaciones de Content ID.
