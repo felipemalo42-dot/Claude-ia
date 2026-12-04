@@ -39,7 +39,7 @@ SAL = "#F3F0E9"; ROJO = "#E5484D"
 PUNCH = dict(z=(1.13, 1.15), f=(0.5, 0.42))      # segundo encuadre en los diálogos: disimula el salto entre frases
 
 # ================================================================ GANCHO (sin explicar nada)
-beat("", id="o1", dur=14.4, mus=("none", 0),
+beat("", id="o1", dur=14.2, mus=("none", 0),
      shots=[N(LL, 59.5, z=(1.0, 1.06)), N(LL, 63.0, dt=3.5, ga="orig", z=(1.0, 1.0)), N(LL, 72.4, dt=12.9, z=(1.0, 1.0))],
      sb=dict(accion="Un auto rojo detenido bajo un farol, en una niebla verde. Algo se levanta en la carretera, gatea sobre el cofre y llega al parabrisas",
              plano="General → subjetiva desde el asiento", camara="Fijo; la cámara del juego", sonido="Sin música ni voz: viento, motor, llanto y gritos de la partida",
@@ -49,7 +49,7 @@ beat("Los jugadores la llaman La Llorona.", id="o2", mus=("none", 0), tono="intr
      shots=[Gx("La Llorona", "black", big="LA LLORONA", big_col=SAL)],
      sb=dict(plano="Negro y el nombre", sonido="Viento; ni música", objetivo="Nombrar lo que acabamos de ver"))
 beat("Y no es, ni de lejos, lo más perturbador que esconde GTA 6.", id="o3", mus=("tension", 1), tono="intriga", hold=0.5,
-     shots=[N(SW, 146.7, z=(1.1, 1.14)), NA("lo más perturbador", AK, 29.4, z=(1.0, 1.06)), NA("GTA 6", AK, 689.95, z=(1.0, 1.05))],
+     shots=[N(SW, 145.25, z=(1.1, 1.14)), NA("lo más perturbador", AK, 29.4, z=(1.0, 1.06)), NA("GTA 6", AK, 689.95, z=(1.0, 1.05))],
      sfx=[(0.0, "impact", 0.3), ("w:lo más perturbador", "impact", 0.3), ("w:GTA 6", "impact", 0.45)],
      sb=dict(accion="Tres destellos: un cazador camuflado con gafas que brillan, carteles de desaparecidos y la cara de un hombre de lentes",
              plano="Primeros planos", camara="Fijo", sonido="Un pulso grave entra; golpe en cada corte", transicion="Cortes secos",
@@ -65,7 +65,7 @@ beat("Vice City, de día, es esto.", id="p1", pre=0.2, mus=("tropical", 2), tono
 beat("Y de noche, esto.", id="p2", mus=("synthwave", 2), tono="animada", hold=0.5, shots=[N(RJ, 100.0)],
      sb=dict(accion="Carreras entre neones", sonido="Synthwave", transicion="Corte a ritmo"))
 beat("Pero si manejas hacia el norte, lejos de las luces, el juego cambia de género.", id="p3", mus=("none", 0), tono="intriga", hold=0.4,
-     shots=[N(LL, 22.5, z=(1.0, 1.08))],
+     shots=[N(LL, 21.45, z=(1.0, 1.08))],
      sb=dict(accion="Un auto solo en una carretera oscura, entre árboles", sonido="La música se corta en seco: solo el motor",
              objetivo="Entrar en el territorio del miedo"))
 
@@ -108,35 +108,36 @@ beat("", id="h1h", dur=9.8, mus=("none", 0),
              sonido="Original: llanto, risa en la radio y el alarido; nada de música", transicion="Negro breve", objetivo="El susto, sin explicación"))
 beat("", id="h1h2", dur=0.7, mus=("none", 0), shots=[Gx(None, "black")])
 beat("¿Y el premio? Que se sepa, ninguno. El auto queda intacto. Ella no te hace nada. Solo asusta.", id="h1i", mus=("storm", 1), tono="calma",
-     shots=[N(LL, 105.0), NA("El auto queda", LL, 109.2)],
+     shots=[N(LL, 104.9), NA("El auto queda", LL, 107.6)],
      sb=dict(accion="El auto en la niebla, intacto", objetivo="Remate con humor: cierre del escalón 1"))
 beat("La siguiente historia no tiene fantasmas. Tiene a una persona. Y esa persona tiene reglas.", id="h1j", mus=("tension", 1), tono="intriga", hold=0.5,
-     shots=[N(LL, 113.0, z=(1.0, 1.06))],
+     shots=[N(LL, 112.6, freeze=6.05, z=(1.0, 1.06))],
      sb=dict(accion="El auto arranca y se pierde en la oscuridad", sonido="Entra un pulso de tensión", objetivo="Puente: el miedo se vuelve humano"))
 
 # ================================================================ 2 · EL JUEGO (reglas y un cazador)
 beat("La segunda historia empieza con un consejo que parece absurdo: antes de ir, deposita todo tu efectivo en el banco.",
      id="h2a", chapter=(2, "EL JUEGO"), mus=("mystery", 1), tono="calma",
-     shots=[N(SW, 49.15), NA("deposita", SW, 51.8, zoom=(0.5, 0.52, 1.3, 2.5), zoom_at=0.6)],
+     shots=[N(SW, 49.1), NA("consejo", SW, 51.75, zoom=(0.5, 0.52, 1.3, 2.5), zoom_at=1.4, freeze=2.65)],
      sb=dict(accion="Jason en una tienda, frente al cajero: deposita 19 955 dólares", plano="Medio + pantalla del cajero", camara="Acercamiento al depósito",
              objetivo="Siembra: un consejo sin explicación"))
 beat("Basta con pisar esta isla, también en el norte.", id="h2b", mus=("mystery", 1), tono="calma", hold=0.2,
-     shots=[N(SW, 35.6), NA("también en el norte", SW, 38.1, z=(1.0, 1.0))],
+     shots=[N(SW, 35.6), NA("también en el norte", SW, 38.1, freeze=2.5, z=(1.0, 1.0))],
      sb=dict(accion="Jason llega a Hyde Island; el mapa del condado del norte", objetivo="Situar la trampa"))
 beat("Un pinchazo en el cuello…", id="h2b2", mus=("tension", 1), tono="intriga", hold=0.0, min=5.9,
      shots=[N(SW, 41.6, z=(1.0, 1.05))],
      sb=dict(accion="Jason se toca el cuello, mira el dardo y se tambalea", sonido="Se oye la partida en la pausa"))
-beat("Y todo se apaga.", id="h2b3", mus=("none", 0), tono="intriga", hold=0.4, sb=dict(sonido="La música se corta"))
+beat("Y todo se apaga.", id="h2b3", mus=("none", 0), tono="intriga", hold=0.4, shots=[Gx("se apaga", "black")],
+     sb=dict(sonido="La música se corta", plano="La imagen se va a negro con la palabra"))
 beat("", id="h2c", dur=3.45, mus=("none", 0),
      shots=[N(SW, 56.0, z=(1.0, 1.0)), N(SW, 56.95, dt=0.95, ga="orig", z=(1.0, 1.02), dlg=[(57.0, 59.4, "UNA VOZ", "Arriba, dormilón.")])],
      sb=dict(accion="Una cámara de vigilancia: Jason en el piso de un contenedor rojo", sonido="Original: «Rise and shine»", objetivo="Desconcierto"))
 beat("Jason despierta encerrado en un contenedor. Sin armas, sin medicinas… y con un collar con una bomba.", id="h2d", mus=("tension", 1), tono="intriga",
-     shots=[N(SW, 59.4), NA("Sin armas", SW, 62.5), NA("y con un collar", SW, 65.9, zoom=(0.36, 0.42, 1.55, 2.2), zoom_at=0.2)],
+     shots=[N(SW, 59.5), NA("Sin armas", SW, 62.5), NA("y con un collar", SW, 65.9, zoom=(0.36, 0.42, 1.55, 2.2), zoom_at=0.2)],
      sb=dict(accion="Jason se levanta; un televisor al fondo; luz roja", plano="Medio → primer plano", camara="Lupa lenta",
              objetivo="Amenaza concreta"))
-beat("", id="h2e", dur=5.5, mus=("none", 0),
-     shots=[N(SW, 70.3, ga="orig", z=(1.0, 1.0),
-              dlg=[(70.4, 72.1, "LA VOZ", "El juego empieza en diez."), (72.1, 73.5, "LA VOZ", "Diez… nueve…"), (73.5, 75.9, "LA VOZ", "Vive o muere. Tú eliges.")])],
+beat("", id="h2e", dur=5.65, mus=("none", 0),
+     shots=[N(SW, 70.3, ga="orig", freeze=5.45, z=(1.0, 1.0),
+              dlg=[(70.4, 72.1, "LA VOZ", "El juego empieza en diez."), (72.1, 73.5, "LA VOZ", "Diez… nueve…"), (73.5, 75.85, "LA VOZ", "Vive o muere. Tú eliges.")])],
      sb=dict(accion="Cuenta atrás; Jason camina hacia la puerta («Survive»)", sonido="Original: la voz del contenedor", objetivo="Reconocimiento cultural"))
 beat("Si esa frase te suena, es de «El juego del miedo»: la saga de Saw. Afuera te espera un cazador… y su perro, Caesar.",
      id="h2f", mus=("tension", 2), tono="intriga",
@@ -188,21 +189,21 @@ beat("Lucía decide investigar. Sí, es Lucía: en esta partida, rubia.", id="h3
      shots=[N(AK, 14.6)],
      sb=dict(accion="Lucía camina por el motel", objetivo="Guiño para que nadie se confunda"))
 beat("La pista la lleva a un almacén abandonado. Para entrar, hay que arrastrarse por debajo.", id="h3c", mus=("mystery", 2), tono="intriga",
-     shots=[N(AK, 60.0), NA("Para entrar", AK, 79.6)],
+     shots=[N(AK, 60.0), NA("Para entrar", AK, 78.75)],
      sb=dict(accion="Almacén cubierto de enredaderas; la entrada a ras del suelo", objetivo="Descenso"))
 beat("Adentro hay un cuarto con un sillón, cabezas de maniquí… y fotos enmarcadas. Cada foto es una pista de dónde está uno de los turistas.",
      id="h3d", mus=("storm", 1), tono="intriga",
      shots=[N(AK, 95.0), NA("un cuarto", AK, 111.0), NA("y fotos", AK, 124.0, z=(1.0, 1.1)), NA("Cada foto", AK, 131.4, z=(1.0, 1.08)),
-            NA("uno de los turistas", AK, 138.6, z=(1.0, 1.06))],
+            NA("uno de los turistas", AK, 138.95, freeze=1.8, z=(1.0, 1.06))],
      sb=dict(accion="Luz roja, el cuarto, las fotos enmarcadas", plano="Medio / inserto", objetivo="La mecánica del caso, en una frase"))
 beat("Primera foto: un deshuesadero.", id="h3e", pre=0.3, mus=("mystery", 1), tono="calma", hold=0.4,
      shots=[N(AK, 213.0)],
      sb=dict(accion="El deshuesadero de Port Gellhorn, con un auto rosa", objetivo="Primer hallazgo"))
-beat("", id="h3f", dur=4.6, mus=("none", 0),
+beat("", id="h3f", dur=4.5, mus=("none", 0),
      shots=[N(AK, 225.6, z=(1.0, 1.04))], sfx=[(1.3, "impact", 0.25)],
      sb=dict(accion="Lucía abre la cajuela: un esqueleto", sonido="La partida; golpe grave al abrir"))
 beat("Primer turista. Lucía lo reporta a una línea de denuncias.", id="h3g", mus=("mystery", 1), tono="calma",
-     shots=[N(AK, 230.2), NA("Lucía lo reporta", AK, 234.6, z=(1.0, 1.02))])
+     shots=[N(AK, 230.15), NA("una línea", AK, 234.6, z=(1.0, 1.02))])
 beat("", id="h3h", dur=14.2, mus=("none", 0),
      shots=[N(AK, 237.3, z=(1.04, 1.05), dlg=[(237.5, 241.8, "LA LÍNEA", "Hola, bienvenido a la línea de denuncias de personas desaparecidas.")]),
             N(AK, 251.9, dt=4.6, **PUNCH,
@@ -222,7 +223,7 @@ beat("", id="h3j", dur=4.4, mus=("none", 0),
      sb=dict(accion="Lucía deja otro mensaje… y alguien contesta", sonido="Original; se detiene en seco"))
 beat("Esta vez, alguien contesta.", id="h3k", mus=("none", 0), tono="intriga", hold=0.2, sb=dict(objetivo="El personaje entra por la voz"))
 beat("", id="h3l", dur=6.4 + 3.5 + 9.3, mus=("none", 0),
-     shots=[N(AK, 344.9, z=(1.0, 1.0),
+     shots=[N(AK, 344.97, z=(1.0, 1.0),
               dlg=[(345.2, 349.75, "LA LÍNEA", "Eh… hola. ¿Tú eres la que ha estado encontrando los cuerpos de los turistas desaparecidos?"),
                    (349.85, 351.2, "LUCÍA", "Sí.")]),
             N(AK, 355.9, dt=6.4, **PUNCH, dlg=[(356.0, 359.35, "LA LÍNEA", "Nadie había avanzado en este caso en veinte años.")]),
@@ -263,7 +264,7 @@ beat("", id="h3t", dur=13.8, mus=("storm", 1),
                    (528.0, 531.4, "", "¡Aquí adentro!")])],
      sb=dict(sonido="Original: voces en la oscuridad", objetivo="Siembra: «¡Aquí adentro!»"))
 beat("", id="h3u", dur=23.8, mus=("none", 0),
-     shots=[N(AK, 536.6, z=(1.0, 1.03),
+     shots=[N(AK, 536.6, nocut=True, z=(1.0, 1.03),
               dlg=[(537.4, 538.2, "LUCÍA", "¿Hola?"), (539.7, 541.4, "LUCÍA", "¿Tú eres… Alvan?"),
                    (542.5, 545.7, "ALVAN", "Alvan West. Y tú debes de ser… Lucía."), (546.9, 549.4, "ALVAN", "Qué gusto conocerte por fin."),
                    (550.6, 551.4, "LUCÍA", "Igualmente."), (552.3, 554.7, "LUCÍA", "Reconozco tu voz, de la línea."),
@@ -274,7 +275,7 @@ beat("Según él, a la policía el caso dejó de importarle hace décadas, desde
      shots=[N(AK, 560.4, ga_db=-14.0, z=(1.0, 1.04))],
      sb=dict(sonido="La voz tapa la frase con tacos del original"))
 beat("", id="h3w", dur=26.0, mus=("none", 0),
-     shots=[N(AK, 568.9, freeze=26.0, z=(1.0, 1.0),
+     shots=[N(AK, 568.9, freeze=26.0, nocut=True, z=(1.0, 1.0),
               dlg=[(568.95, 573.5, "ALVAN", "Todos dicen que fue una tragedia… pero, de algún modo, yo fui el único al que le importó."),
                    (574.7, 575.4, "LUCÍA", "Ya."),
                    (576.4, 582.1, "LUCÍA", "Bueno, solo vine a ayudar. Dijiste que tenías algo… sobre otra víctima."),
@@ -297,12 +298,12 @@ beat("Rebobinemos. Por teléfono, Lucía dijo «en la cajuela de un auto viejo»
              plano="Gráfico + inserto", camara="Lupa sobre las cadenas", sonido="Tic de reloj, pulso grave",
              objetivo="Cosecha: el espectador comprueba la prueba"))
 beat("", id="h3y", dur=3.4 + 3.2 + 6.3, mus=("storm", 1),
-     shots=[N(AK, 595.4, z=(1.0, 1.03), dlg=[(595.5, 598.6, "ALVAN", "Mira el candado de allá al fondo.")]),
-            N(AK, 600.0, dt=3.4, z=(1.0, 1.05)),
+     shots=[N(AK, 595.4, nocut=True, z=(1.0, 1.03), dlg=[(595.5, 598.6, "ALVAN", "Mira el candado de allá al fondo.")]),
+            N(AK, 600.0, dt=3.4, nocut=True, z=(1.0, 1.05)),
             N(AK, 612.7, dt=3.4 + 3.2, z=(1.0, 1.06), dlg=[(612.75, 615.0, "LUCÍA", "¿Qu… qué demonios es esto?")])],
      sb=dict(accion="Alvan la distrae; Lucía abre un casillero y encuentra una foto enmarcada", sonido="Original; música oscura muy baja",
              objetivo="Calma tensa antes del golpe"))
-beat("", id="h3z", dur=3.2 + 10.6 + 7.7, mus=("none", 0),
+beat("", id="h3z", dur=3.2 + 10.6 + 7.2, mus=("none", 0),
      shots=[N(AK, 619.0, z=(1.0, 1.0), dlg=[]),
             N(AK, 629.6, dt=3.2, z=(1.0, 1.02), dlg=[(630.4, 633.8, "ALVAN", "No pudiste alejarte de mí."), (636.4, 639.8, "ALVAN", "No pudiste resistirte.")]),
             N(AK, 652.8, dt=3.2 + 10.6, z=(1.0, 1.03), dlg=[(652.9, 655.4, "ALVAN", "¡Arriba!")])],
@@ -315,7 +316,7 @@ beat("", id="h3aa", dur=18.7, mus=("none", 0),
              objetivo="El momento más perturbador del vídeo"))
 beat("", id="h3ab", dur=2.6, mus=("none", 0), shots=[Gx(None, "black")], sfx=[(0.2, "heartbeat", 0.5)])
 beat("Mientras tanto, Jason recibe un mensaje desde el teléfono de Lucía.", id="h3ac", mus=("tension", 1), tono="intriga",
-     shots=[N(AK, 726.0, z=(1.0, 1.05))],
+     shots=[N(AK, 726.0, nocut=True, z=(1.0, 1.05))],
      sb=dict(accion="Jason mira el teléfono", objetivo="Segunda pista: el espectador ya sabe mirar"))
 beat("Fíjate en la firma: el mensaje anterior de Lucía no tiene firma. Este sí. Y Jason contesta: «Eh… ¿okey? Voy para allá».",
      id="h3ad", mus=("tension", 1), tono="intriga",
@@ -324,7 +325,7 @@ beat("Fíjate en la firma: el mensaje anterior de Lucía no tiene firma. Este s�
      sb=dict(accion="El chat: el mensaje nuevo termina en «Lucia.»; el anterior, no", plano="Inserto", camara="Aros sobre la firma y el mensaje anterior"))
 beat("El objetivo del mapa cambia: investigar la mina abandonada y encontrar a tu pareja. Ahora, la persona desaparecida es ella.",
      id="h3ae", mus=("tension", 2), tono="intriga",
-     shots=[N(AK, 741.2), NA("investigar la mina", AK, 748.6, z=(1.0, 1.0))],
+     shots=[N(AK, 741.2), NA("investigar la mina", AK, 748.6, freeze=4.1, z=(1.0, 1.0))],
      sb=dict(accion="El atardecer; el objetivo en el mapa", objetivo="Se invierten los papeles"))
 beat("", id="h3af", dur=5.0 + 4.2 + 9.8, mus=("storm", 2),
      shots=[N(AK, 790.0, z=(1.0, 1.05)),
@@ -353,8 +354,8 @@ beat("Y vaya si lo es.", id="h3ak", mus=("seventies", 1), tono="sorpresa", hold=
      shots=[N(AK, 1090.6, z=(1.0, 1.04))])
 beat("Todo esto pasa si Lucía entra sola al almacén. En esta otra partida, entra con Jason… y la noche termina distinto.",
      id="h3al", mus=("seventies", 1), tono="calma",
-     shots=[N(AK, 1147.6), NA("y la noche", AK, 1259.5, z=(1.0, 1.0))],
-     sb=dict(accion="El mismo encuentro, con otra Lucía; Jason llega", objetivo="El otro final"))
+     shots=[N(AK, 1094.25, freeze=2.5), NA("En esta otra partida", AK, 1147.6), NA("y la noche", AK, 1258.8, z=(1.0, 1.0))],
+     sb=dict(accion="La salida de la mina; el mismo encuentro con otra Lucía; Jason llega", objetivo="El otro final"))
 beat("", id="h3am", dur=8.6 + 5.6 + 5.6, mus=("seventies", 1),
      shots=[S(None, f"x:{AK}@0", cont=True, z=(1.0, 1.0), dlg=[(1261.0, 1265.7, "JASON", "Oye, sí, soy yo. ¿Estás bien?"), (1266.4, 1267.05, "LUCÍA", "Sí.")]),
             N(AK, 1274.0, dt=8.6, **PUNCH, dlg=[(1274.8, 1276.0, "JASON", "Está muerto."), (1277.9, 1279.4, "LUCÍA", "Gracias a Dios.")]),
@@ -362,7 +363,7 @@ beat("", id="h3am", dur=8.6 + 5.6 + 5.6, mus=("seventies", 1),
               dlg=[(1285.2, 1288.4, "LUCÍA", "¿Entonces todo este tiempo… era solo él?"), (1288.6, 1290.4, "JASON", "Sí, eso parece.")])],
      sb=dict(accion="Jason la ayuda a levantarse", sonido="Original + música cálida"))
 beat("Y en pantalla aparece una opción: tomarse de la mano.", id="h3an", mus=("seventies", 1), tono="calma", hold=1.0,
-     shots=[N(AK, 1290.5, ga="off", card=True, card_zoom=(0.87, 0.9, 1.0, 0.99), zoom_at=1.0)],
+     shots=[N(AK, 1290.5, ga="off", freeze=1.4, card=True, card_zoom=(0.87, 0.9, 1.0, 0.99), zoom_at=1.0)],
      sb=dict(accion="La indicación «HOLD HANDS»", plano="Inserto", objetivo="Recompensa emocional real"))
 
 # ================================================================ EPÍLOGO
