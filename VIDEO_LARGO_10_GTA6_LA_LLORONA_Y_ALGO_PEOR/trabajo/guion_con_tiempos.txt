@@ -1,5 +1,5 @@
 GUION — GTA 6 esconde a La Llorona… y algo mucho peor
-Formato: Largo (16:9, 1920×1080, 30 fps) · partidas reales de GTA 6 con su sonido · Duración: 00:11:18 · Voz: narradora (Chatterbox Multilingual), español
+Formato: Largo (16:9, 1920×1080, 30 fps) · partidas reales de GTA 6 con su sonido · Duración: 00:11:15 · Voz: narradora (Chatterbox Multilingual), español
 ==============================================================================
 
 [00:00.25] (sin narración · 14.2 s)
@@ -98,37 +98,37 @@ Formato: Largo (16:9, 1920×1080, 30 fps) · partidas reales de GTA 6 con su son
 [07:39.92] NARRADORA: Y las cadenas estaban ahí.
 [07:41.68] NARRADORA: Eso solo podía saberlo quien los encadenó.
 [07:45.24] (sin narración · 12.9 s)
-[07:58.14] (sin narración · 21.0 s)
-[08:19.14] (sin narración · 18.7 s)
-[08:37.84] (sin narración · 2.6 s)
-[08:40.44] NARRADORA: Mientras tanto, Jason recibe un mensaje desde el teléfono de Lucía.
-[08:45.20] NARRADORA: Fíjate en la firma: el mensaje anterior de Lucía no tiene firma.
-[08:49.36] NARRADORA: Este sí.
-[08:50.48] NARRADORA: Y Jason contesta:
-[08:51.92] NARRADORA: «Eh…
-[08:52.34] NARRADORA: ¿okey?
-[08:52.80] NARRADORA: Voy para allá».
-[08:55.08] NARRADORA: El objetivo del mapa cambia: investigar la mina abandonada y encontrar a tu pareja.
-[08:59.88] NARRADORA: Ahora, la persona desaparecida es ella.
-[09:02.58] (sin narración · 19.0 s)
-[09:21.78] NARRADORA: Encadenada.
-[09:23.30] NARRADORA: Pero viva.
-[09:26.93] NARRADORA: Alvan se esconde en los túneles.
-[09:29.46] NARRADORA: Primero, solo se oye su voz.
-[09:32.02] (sin narración · 18.7 s)
-[09:50.72] (sin narración · 9.2 s)
-[09:59.92] NARRADORA: Y vaya si lo es.
-[10:03.44] NARRADORA: Todo esto pasa si Lucía entra sola al almacén.
-[10:06.48] NARRADORA: En esta otra partida, entra con Jason… y la noche termina distinto.
-[10:10.68] (sin narración · 19.8 s)
-[10:30.48] NARRADORA: Y en pantalla aparece una opción: tomarse de la mano.
-[10:36.34] NARRADORA: Tres historias.
-[10:37.38] NARRADORA: Un fantasma que solo quiere asustarte.
-[10:39.54] NARRADORA: Un juego con reglas.
-[10:41.10] NARRADORA: Y un señor muy amable que contesta el teléfono.
-[10:45.39] NARRADORA: Al final, lo que más miedo da en GTA 6 no está en la niebla.
-[10:48.83] NARRADORA: Está en la gente.
-[10:49.63] NARRADORA: Y lo único que te salva… también.
-[10:52.37] NARRADORA: ¿Cuál de las tres te dio más miedo?
-[10:54.21] NARRADORA: Te leo en los comentarios.
-[10:58.21] (sin narración · 20.0 s)
+[07:58.14] (sin narración · 18.2 s)
+[08:16.34] (sin narración · 18.7 s)
+[08:35.04] (sin narración · 2.6 s)
+[08:37.64] NARRADORA: Mientras tanto, Jason recibe un mensaje desde el teléfono de Lucía.
+[08:42.40] NARRADORA: Fíjate en la firma: el mensaje anterior de Lucía no tiene firma.
+[08:46.56] NARRADORA: Este sí.
+[08:47.68] NARRADORA: Y Jason contesta:
+[08:49.12] NARRADORA: «Eh…
+[08:49.54] NARRADORA: ¿okey?
+[08:50.00] NARRADORA: Voy para allá».
+[08:52.28] NARRADORA: El objetivo del mapa cambia: investigar la mina abandonada y encontrar a tu pareja.
+[08:57.08] NARRADORA: Ahora, la persona desaparecida es ella.
+[08:59.78] (sin narración · 19.0 s)
+[09:18.98] NARRADORA: Encadenada.
+[09:20.50] NARRADORA: Pero viva.
+[09:24.13] NARRADORA: Alvan se esconde en los túneles.
+[09:26.66] NARRADORA: Primero, solo se oye su voz.
+[09:29.22] (sin narración · 18.7 s)
+[09:47.92] (sin narración · 9.2 s)
+[09:57.12] NARRADORA: Y vaya si lo es.
+[10:00.64] NARRADORA: Todo esto pasa si Lucía entra sola al almacén.
+[10:03.68] NARRADORA: En esta otra partida, entra con Jason… y la noche termina distinto.
+[10:07.88] (sin narración · 19.8 s)
+[10:27.68] NARRADORA: Y en pantalla aparece una opción: tomarse de la mano.
+[10:33.54] NARRADORA: Tres historias.
+[10:34.58] NARRADORA: Un fantasma que solo quiere asustarte.
+[10:36.74] NARRADORA: Un juego con reglas.
+[10:38.30] NARRADORA: Y un señor muy amable que contesta el teléfono.
+[10:42.59] NARRADORA: Al final, lo que más miedo da en GTA 6 no está en la niebla.
+[10:46.03] NARRADORA: Está en la gente.
+[10:46.83] NARRADORA: Y lo único que te salva… también.
+[10:49.57] NARRADORA: ¿Cuál de las tres te dio más miedo?
+[10:51.41] NARRADORA: Te leo en los comentarios.
+[10:55.41] (sin narración · 20.0 s)

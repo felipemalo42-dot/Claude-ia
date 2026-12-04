@@ -303,7 +303,7 @@ beat("", id="h3y", dur=3.4 + 3.2 + 6.3, mus=("storm", 1),
             N(AK, 612.7, dt=3.4 + 3.2, z=(1.0, 1.06), dlg=[(612.75, 615.0, "LUCÍA", "¿Qu… qué demonios es esto?")])],
      sb=dict(accion="Alvan la distrae; Lucía abre un casillero y encuentra una foto enmarcada", sonido="Original; música oscura muy baja",
              objetivo="Calma tensa antes del golpe"))
-beat("", id="h3z", dur=3.2 + 10.6 + 7.2, mus=("none", 0),
+beat("", id="h3z", dur=3.2 + 10.6 + 4.4, mus=("none", 0),
      shots=[N(AK, 619.0, z=(1.0, 1.0), dlg=[]),
             N(AK, 629.6, dt=3.2, z=(1.0, 1.02), dlg=[(630.4, 633.8, "ALVAN", "No pudiste alejarte de mí."), (636.4, 639.8, "ALVAN", "No pudiste resistirte.")]),
             N(AK, 652.8, dt=3.2 + 10.6, z=(1.0, 1.03), dlg=[(652.9, 655.4, "ALVAN", "¡Arriba!")])],
