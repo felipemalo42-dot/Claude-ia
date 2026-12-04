@@ -55,6 +55,10 @@ def footage(c, sh, tau, d, ctx, slot="main"):
         # rótulos propios del recorte vertical (debajo de la cabecera): qué se ve y, si hace falta, el botón
         if sh.get("top"): G.chip(c, 40, 250, sh["top"], ease_out(prog(tau, 0.1, 0.4)), 30, th(ctx)["acc"])
         if sh.get("sub"): G.chip(c, 40, 316, sh["sub"], ease_out(prog(tau, 0.25, 0.55)), 26, "#FFFFFF")
+        if sh.get("step"):   # escalón de una historia por capítulos («1 · LA LLORONA»): rótulo grande, mismo sitio que «top»
+            q = ease_out(prog(tau, 0.05, 0.35)); fs = font("anton", 64); ws = text_w(sh["step"], fs, 2) + 64
+            rect(c, 40, 248, ws, 92, INK, 0.8 * q, r=14); rect(c, 40, 248, 8, 92, th(ctx)["acc"], q)
+            draw_text(c, sh["step"], 72, 318, "anton", 64, "#F3F0E9", q, tracking=2)
     else:
         bg = skia.Paint(); bg.setImageFilter(skia.ImageFilters.Blur(40, 40))
         bw = H * 16 / 9; c.drawImageRect(img, skia.Rect.MakeXYWH((W - bw) / 2, 0, bw, H), SO, bg); rect(c, 0, 0, W, H, "#05060A", 0.5)
@@ -68,7 +72,8 @@ def footage(c, sh, tau, d, ctx, slot="main"):
         rect(c, (W - cw2) / 2, y2, cw2, ch2, th(ctx)["acc"], 0.9, r=24, stroke=5)
         if sh.get("top"): G.chip(c, 40, y2 - 64, sh["top"], ease_out(prog(tau, 0.1, 0.4)), 28, th(ctx)["acc"])
     if sh.get("say"):
-        p = ease_out(prog(tau, 0.15, 0.45)) * (1 - prog(tau, d - 0.15, d))
+        # say_in / say_out = False: la misma frase sigue en el plano siguiente (sin fundido en el corte)
+        p = (ease_out(prog(tau, 0.15, 0.45)) if sh.get("say_in", True) else 1.0) * ((1 - prog(tau, d - 0.15, d)) if sh.get("say_out", True) else 1.0)
         if p > 0:
             lines = wrap(f"«{sh['say']}»", "dmserifi", 50, W - 160); hh = 40 + 62 * len(lines); y = sh.get("say_y", 330)
             rect(c, 60, y, W - 120, hh, INK, 0.82 * p, r=28); rect(c, 60, y, W - 120, hh, th(ctx)["acc"], p, r=28, stroke=4)

@@ -82,7 +82,13 @@ def main(vid):
     # subtítulos frente al guion
     srt = open(os.path.join(out, V["names"]["srt"]), encoding="utf-8").read()
     blocks = [b for b in srt.strip().split("\n\n") if b.strip()]
-    sub_txt = " ".join(" ".join(b.split("\n")[2:]) for b in blocks)
+    # frases del juego traducidas en pantalla (recuadro «say» de los Shorts): van en el SRT con el texto exacto del recuadro;
+    # no son narración, así que se comparan aparte (deben ser idénticas a su recuadro)
+    says = {s_["say"] for s_ in T["shots"] if s_.get("say")}
+    def _say(b_):
+        t_ = " ".join(b_.split("\n")[2:]).strip(); return t_.startswith("«") and t_.endswith("»") and t_[1:-1] in says
+    n_say = sum(1 for b_ in blocks if _say(b_))
+    sub_txt = " ".join(" ".join(b.split("\n")[2:]) for b in blocks if not _say(b))
     import voice_qa as Q
     script_txt = " ".join(s["text"] for b in tl["beats"] for s in b["sents"])
     sw = Q.wer(script_txt, sub_txt)
@@ -106,7 +112,7 @@ def main(vid):
          f"| Fotogramas repetidos o congelados por el montaje (el original se mueve y el vídeo no) | {froz} de {checked} comprobados | 0 |",
          f"| Fotogramas que ya vienen repetidos en la grabación original (tirones del propio juego o de la captura) | {src_rep} de {checked} | informativo |",
          f"| Tramos en negro (≥ 0,25 s) | {len(blacks)} {'(' + ', '.join(f'{float(a):.1f}-{float(b):.1f} s' for a, b in blacks) + ')' if blacks else ''} | solo fundidos intencionados |",
-         f"| Subtítulos frente al guion | {len(blocks)} subtítulos · diferencias de palabras {sw['err']} de {sw['n']} · solapes {overl} | 0 |",
+         f"| Subtítulos frente al guion | {len(blocks)} subtítulos{f' ({n_say} con frases del juego, idénticas a su recuadro en pantalla)' if n_say else ''} · diferencias de palabras {sw['err']} de {sw['n']} · solapes {overl} | 0 |",
          (f"| Sincronía corte ↔ palabra | {len(offs)} cortes anclados · desfase medio {np.mean(offs):+.3f} s · máximo {max(abs(o) for o in offs):.3f} s | −0,06 s (2 fotogramas antes) |" if offs else "| Sincronía corte ↔ palabra | sin cortes anclados | |"), ""]
     if worst: L += ["Planos con fotogramas repetidos:", ""] + [f"- {t} s · {src} · {n}" for t, src, n in worst]
     open(os.path.join(rep_dir, "CONTROL_DE_CALIDAD.md"), "w", encoding="utf-8").write("\n".join(L) + "\n")
