@@ -423,6 +423,10 @@ VIDEO = dict(id="ll", folder=FOLDER, file="VIDEO_FINAL", res_dir="trabajo", them
              topband={AK: [(14.5, 32.0, 17), (59.5, 66.8, 10), (94.5, 101.0, 25), (111.0, 141.0, 11), (200.5, 224.5, 25),
                            (283.5, 304.0, 33), (411.0, 431.5, 25), (519.9, 536.5, 67), (748.5, 753.0, 1), (785.5, 798.5, 25),
                            (845.5, 857.0, 25), (1147.5, 1153.0, 67)]},
+             # subtítulos del juego en inglés que asoman abajo (fila superior del texto en el intermedio; medidos con subband.py)
+             botband={AK: [(242.1, 246.4, 1063), (252.3, 256.9, 1013), (348.3, 351.9, 1062), (361.2, 368.1, 1063), (375.7, 378.9, 1067),
+                           (544.1, 546.0, 1064), (618.6, 620.0, 1052), (725.3, 731.0, 972), (746.0, 748.5, 1004), (853.6, 857.0, 1070),
+                           (867.8, 868.7, 1064), (1008.3, 1009.0, 1067)]},
              game_audio_stems={LL: (f"{_SCR}/sep/out/htdemucs/llo/no_vocals.wav", 16.0), SW: (f"{_SCR}/sep/out/htdemucs/saw/no_vocals.wav", 14.0)},
              src_names={LL: "IGN · La Llorona", SW: "IGN · la trampa de Saw", AK: "IGN · los turistas desaparecidos",
                         TG: "Testing Games · Vice City de día", RJ: "RajmanGaming HD · Vice City de noche"},
