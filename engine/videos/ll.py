@@ -418,7 +418,7 @@ VIDEO = dict(id="ll", folder=FOLDER, file="VIDEO_FINAL", res_dir="trabajo", them
              voice="host", beats=B, overlay=R.overlay, grade=None, music_gain=0.26, duck=0.22, duck_release=0.9, sfx_gain=0.5,
              expr_pick=dict(seeds=2, confs=[(0.6, 0.4), (0.7, 0.45)],
                             tonos={"calma": [(0.45, 0.5), (0.5, 0.45)], "intriga": [(0.5, 0.45), (0.55, 0.42)], "sorpresa": [(0.7, 0.4), (0.8, 0.38)]}),
-             game_audio={LL: 0.0, SW: 0.0, AK: 0.0, TG: -6.0, RJ: -6.0}, game_duck_db=-15.0,
+             game_audio={LL: 0.0, SW: 0.0, AK: 0.0, TG: -6.0, RJ: -6.0}, game_duck_db=-15.0, game_level=-16.0,
              game_audio_stems={LL: (f"{_SCR}/sep/out/htdemucs/llo/no_vocals.wav", 16.0), SW: (f"{_SCR}/sep/out/htdemucs/saw/no_vocals.wav", 14.0)},
              src_names={LL: "IGN · La Llorona", SW: "IGN · la trampa de Saw", AK: "IGN · los turistas desaparecidos",
                         TG: "Testing Games · Vice City de día", RJ: "RajmanGaming HD · Vice City de noche"},

@@ -67,6 +67,14 @@ def _shots(V, tl):
         out.append((s["t0"], s["t1"], vid, t, MZ.rate(vid) if vid in MZ.SRC else 1.0, s.get("beat"), s))
     return out
 
+def limit(x, ceil=0.891, la=0.005):
+    """Limitador de picos: ganancia mínima necesaria en una ventana de ±la s, suavizada con una media de la s (nunca supera el techo)."""
+    from scipy.ndimage import minimum_filter1d, uniform_filter1d
+    a = np.abs(x).max(axis=1); g = np.minimum(1.0, ceil / np.maximum(a, 1e-9)).astype(np.float32)
+    if g.min() >= 1.0: return x
+    w = max(1, int(la * SR)); g = minimum_filter1d(g, size=2 * w + 1); g = uniform_filter1d(g, size=w)
+    return (x * g[:, None]).astype(np.float32)
+
 def build(V, tl, outdir, rdir):
     gains = V.get("game_audio") or {}
     if not gains: return None
@@ -90,6 +98,26 @@ def build(V, tl, outdir, rdir):
         b = V["beats"][bi] if bi is not None and bi < len(V["beats"]) else {}
         g *= b.get("amb", 1.0)
         a = int(t0 * SR); stem[a:a + m] += x * g
+    # nivel de diálogo: en los beats sin narración (escenas que suenan solas) el juego se lleva a V["game_level"] LUFS,
+    # beat a beat (se conserva la dinámica dentro de cada escena); así una llamada grabada bajita no queda 12 dB por debajo
+    # de la narradora. Ganancia limitada a [−8, +15] dB.
+    lvl = V.get("game_level")
+    if lvl is not None:
+        import pyloudnorm as pyln
+        meter = pyln.Meter(SR)
+        for b0, bd in zip(V["beats"], tl["beats"]):
+            if b0.get("vo") or bd.get("sents"): continue
+            a0, a1 = int(bd["start"] * SR), min(n, int(bd["end"] * SR))
+            if a1 - a0 < int(0.5 * SR) or np.abs(stem[a0:a1]).max() < 1e-4: continue
+            lo = meter.integrated_loudness(stem[a0:a1].astype(np.float64))
+            if not np.isfinite(lo): continue
+            gdb = float(np.clip(lvl - lo, -8.0, 15.0)); g = 10 ** (gdb / 20)
+            f = min(int(0.05 * SR), (a1 - a0) // 4)   # rampas cortas en los bordes del beat
+            ramp = np.ones(a1 - a0, np.float32) * g
+            if f > 0:
+                ramp[:f] = np.linspace(1.0, g, f); ramp[-f:] = np.linspace(g, 1.0, f)
+            stem[a0:a1] *= ramp[:, None]
+            print(f"  nivel de diálogo: {bd.get('id', '?')} {lo:6.1f} → {lvl} LUFS ({gdb:+.1f} dB)", flush=True)
     # bajar el juego mientras habla la narradora (tiempos reales de cada frase)
     env = np.ones(n, np.float32)
     duck = 10 ** (V.get("game_duck_db", DUCK_DB) / 20)
@@ -107,12 +135,13 @@ def build(V, tl, outdir, rdir):
     L = min(len(mix), len(stem)); out = mix.copy(); out[:L] += stem[:L]
     # misma sonoridad que antes (−14 LUFS) y techo de −1 dBFS
     import pyloudnorm as pyln
-    meter = pyln.Meter(SR); lo = meter.integrated_loudness(out)
-    out *= 10 ** ((-14.0 - lo) / 20)
-    pk = np.abs(out).max()
-    if pk > 0.891: out = np.tanh(out / 0.891 * 1.0) * 0.891 if pk > 1.2 else out * (0.891 / pk)
+    meter = pyln.Meter(SR)
+    for _ in range(3):   # −14 LUFS con techo de −1 dBFS: limitador con anticipación de 5 ms en vez de bajar todo el volumen
+        lo = meter.integrated_loudness(out.astype(np.float64)); out *= 10 ** ((-14.0 - lo) / 20)
+        out = limit(out, 0.891)
+    lo = meter.integrated_loudness(out.astype(np.float64))
     path = os.path.join(outdir, rdir, "mezcla_final_juego.wav")
     sf.write(path, out, SR, subtype="PCM_16")
     on = np.mean(np.abs(stem).max(axis=1) > 1e-4) * 100
-    print(f"  sonido del juego: {on:.0f} % del vídeo con sonido de la partida · mezcla −14 LUFS", flush=True)
+    print(f"  sonido del juego: {on:.0f} % del vídeo con sonido de la partida · mezcla {lo:.1f} LUFS", flush=True)
     return path
