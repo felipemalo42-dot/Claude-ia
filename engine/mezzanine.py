@@ -73,6 +73,11 @@ SRC_CROP["Noj01-ScLv8"] = "crop=iw*0.82:ih*0.82:iw*0.09:ih*0.06"                
 SRC.update({"x2jygdevpBQ": (30.0, False), "nVkw6F1jPeg": (30.0, False), "9ghxq2sC1f0": (59.94, False),
             "Ple3DDA24Tw": (60.0, False), "q_3FF5FmfXo": (60.0, False)})
 for _v in ("9ghxq2sC1f0", "Ple3DDA24Tw", "q_3FF5FmfXo"): DEC[_v] = DECIMATE2
+# vídeo y Short virales («¿qué pasa si…?»): jmwFILMS (cuerpos, 60 fps con imágenes distintas → fps=30), MotiveGTA (gasolina)
+# y Frosher (salir del mapa) a 60 con imágenes repetidas → decimate; IGN (seis estrellas) a 29,97
+SRC.update({"KBJzcFvhkBo": (60.0, False), "jFHpHTjyQ8o": (60.0, False), "GlngSbUrT9c": (60.0, False), "JZmmq3CS5Jo": (29.97, False)})
+DEC["KBJzcFvhkBo"] = "fps=30"
+for _v in ("jFHpHTjyQ8o", "GlngSbUrT9c"): DEC[_v] = DECIMATE2
 def rate(vid):
     """Segundos del original por segundo del tramo: 1,001 si el original va a 29,97/59,94 fps; 1 si va a 30/60 fps exactos."""
     return 1.0 if abs(SRC[vid][0] - round(SRC[vid][0])) < 1e-3 else 1.001
@@ -137,7 +142,7 @@ def windows_for(vid): return [(float(w[0]), float(w[1])) for w in WINDOWS.get(vi
 
 # ---------------------------------------------------------------- recortes verticales 9:16 para el Short (desde la copia 4K)
 VWIN = {}
-for _f in ("gs_windows.json", "ps_windows.json", "js_windows.json", "zp_windows.json", "kjv_windows.json", "sh3v_windows.json", "sh4v_windows.json", "lpv_windows.json"):
+for _f in ("gs_windows.json", "ps_windows.json", "js_windows.json", "zp_windows.json", "kjv_windows.json", "sh3v_windows.json", "sh4v_windows.json", "lpv_windows.json", "cuv_windows.json"):
     if os.path.exists(os.path.join(_VD, _f)):
         for _k, _v in json.load(open(os.path.join(_VD, _f), encoding="utf-8")).items(): VWIN.setdefault(_k, []).extend(_v)
 def vname(vid, a, b, cx): return f"{OUT}/{vid}_{a:07.2f}_{b:07.2f}_v{cx:.2f}.mp4"

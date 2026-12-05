@@ -182,6 +182,8 @@ def overlay(c, gt, ctx):
         for k in range(3): rect(c, 82, 170 + k * 9, 60, 4, TH["bg"] if "bg" in TH else "#0A0614", p)
     elif ctx.V.get("theme") == "tormenta":   # remolino
         for k in range(3): circle(c, 112, 168, 10 + k * 9, TH["acc"], p * (1 - k * 0.25), stroke=4)
+    elif ctx.V.get("theme") == "policia":   # lupa (experimento)
+        circle(c, 106, 162, 22, TH["acc"], p, stroke=6); line(c, 122, 178, 142, 198, TH["acc"], p, w=8)
     elif ctx.V.get("theme") == "racing":   # bandera a cuadros
         for i in range(4):
             for j in range(3): rect(c, 84 + i * 14, 148 + j * 14, 14, 14, TH["acc"] if (i + j) % 2 == 0 else "#FFFFFF", p)
