@@ -208,7 +208,7 @@ beat("Última pregunta: ¿qué pasa si intentas salir del mapa? Primer intento: 
 beat("Hasta se cruzó con una ballena.", id="f1b", mus=("synthwave", 1), tono="sorpresa", hold=0.1, shots=[N(FR, 21.0, z=(1.0, 1.0))])
 beat("Hasta que el motor se dañó.", id="f2", mus=("synthwave", 1), tono="sorpresa", hold=0.2, shots=[N(FR, 36.4)])
 beat("", id="f3", dur=4.0, mus=("none", 0), shots=[N(FR, 40.0)], sb=dict(accion="La lancha se hunde", sonido="El juego"))
-beat("Nadó. Y no llegó muy lejos.", id="f4", mus=("none", 0), tono="calma", hold=0.4, shots=[N(FR, 48.5, freeze=3.3)])
+beat("Nadó. Y no llegó muy lejos.", id="f4", mus=("none", 0), tono="calma", hold=0.4, shots=[N(FR, 48.5, freeze=2.9)])
 beat("Segundo intento: un hidroavión. Esta vez, con paracaídas… o eso creía.", id="f5", mus=("synthwave", 2), tono="animada",
      shots=[N(FR, 58.0), NA("Esta vez", FR, 63.5, z=(1.0, 1.0))])
 beat("Saltó.", id="f6", mus=("synthwave", 2), tono="animada", hold=0.0, min=2.6, shots=[N(FR, 86.0)])
