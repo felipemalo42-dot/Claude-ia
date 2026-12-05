@@ -84,7 +84,7 @@ def rate(vid):
 # tramos (segundos del original) que usa el montaje; se amplían 1 s por cada lado para poder ajustar los planos
 _VD = os.path.join(os.path.dirname(os.path.abspath(__file__)), "videos")
 WINDOWS = {}
-for _f in ("gx_windows.json", "pv_windows.json", "jz_windows.json", "cv_windows.json", "shx_windows.json", "sh2_windows.json", "fn_windows.json", "pl_windows.json", "vc_windows.json", "kj_windows.json", "sh3_windows.json", "an_windows.json", "md_windows.json", "pr_windows.json", "sh4_windows.json", "ll_windows.json"):   # un archivo por vídeo; se suman las ventanas de cada fuente
+for _f in ("gx_windows.json", "pv_windows.json", "jz_windows.json", "cv_windows.json", "shx_windows.json", "sh2_windows.json", "fn_windows.json", "pl_windows.json", "vc_windows.json", "kj_windows.json", "sh3_windows.json", "an_windows.json", "md_windows.json", "pr_windows.json", "sh4_windows.json", "ll_windows.json", "qp_windows.json"):   # un archivo por vídeo; se suman las ventanas de cada fuente
     if os.path.exists(os.path.join(_VD, _f)):
         for _k, _v in json.load(open(os.path.join(_VD, _f), encoding="utf-8")).items(): WINDOWS.setdefault(_k, []).extend(_v)
 # encuadre propio de un tramo, en la resolución del original (antes de escalar a 1080p): [a, b, z, fx, fy] recorta 1/z del
