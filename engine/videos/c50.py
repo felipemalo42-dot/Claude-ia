@@ -57,24 +57,68 @@ def _cuts(v, wa, wb):
     return [wa + c * MZ.rate(v) for c in R.mez_cuts(p, v, wa)]
 
 def SEQ(*segs, dt0=0.0, **k):
-    """Tramos seguidos (fuente, desde, hasta) en segundos del original, uno detrás de otro desde el inicio del beat.
-    Cada tramo se parte en los cortes del montaje original y donde termina un tramo extraído (un plano nunca cruza un corte)."""
-    out = []; t = dt0
-    for v, a, b in segs:
-        x = a; ws = MZ.windows_for(v)
-        for _ in range(20):
-            w = _win(v, x)
-            if w is None: raise ValueError(f"c50: no hay tramo extraído de {v} en {x}")
-            end = min(b, w[1] - 0.13)
-            pts = [x] + [c for c in _cuts(v, *w) if x + 0.15 < c < end - 0.15] + [end]
-            for x0, x1 in zip(pts, pts[1:]):
-                out.append(N(v, round(x0 + (0.04 if x0 != a else 0.0), 3), dt=round(t, 3), **k)); t += (x1 - x0) / MZ.rate(v)
-            if end >= b - 0.1: break
-            if any(ww != w and ww[0] <= end < ww[1] and ww[1] > w[1] for ww in ws): x = end
-            else:
-                nxt = [ww[0] for ww in ws if end < ww[0] < b]
-                if not nxt: break
-                x = min(nxt)
+    """Tramos seguidos (fuente, desde, hasta[, opciones]) en segundos del original, uno detrás de otro desde el inicio del beat.
+    Se resuelven al final del guion (_resolve), cuando se conocen los tramos vecinos."""
+    return [dict(_seq=list(segs), dt0=dt0, k=k)]
+
+def _expand(v, a, b, t, k, first):
+    """Tramo → planos: se parte en los cortes del montaje original y donde termina un tramo extraído."""
+    out = []; x = a; ws = MZ.windows_for(v)
+    for _ in range(20):
+        w = _win(v, x)
+        if w is None: raise ValueError(f"c50: no hay tramo extraído de {v} en {x}")
+        end = min(b, w[1] - 0.13); cw = _cuts(v, *w)
+        near = [c for c in cw if x - 0.01 < c <= x + 0.15]            # corte pegado al inicio: se empieza después
+        if near: x = near[-1] + 0.04; first = x
+        tail = [c for c in cw if end - 0.15 <= c < end]               # corte pegado al final: se termina antes
+        if tail: end = tail[0] - 0.02
+        pts = [x] + [c for c in cw if x + 0.15 < c < end - 0.15] + [end]
+        for x0, x1 in zip(pts, pts[1:]):
+            out.append(N(v, round(x0 + (0.04 if x0 != first else 0.0), 3), dt=round(t, 3), **k)); t += (x1 - x0) / MZ.rate(v)
+        if end >= b - 0.2: break
+        if any(ww != w and ww[0] <= end < ww[1] and ww[1] > w[1] for ww in ws): x = end
+        else:
+            nxt = [ww[0] for ww in ws if end < ww[0] < b]
+            if not nxt: break
+            x = min(nxt)
+    return out, t
+
+TRIM = []   # registro de recortes (para el informe de montaje)
+def _resolve():
+    """Quita el trocito del plano vecino del original que asoma al principio o al final de un tramo (los tramos se eligieron
+    con medio segundo de margen): si hay un corte en el primer 1,5 s o en el último 1,2 s y el tramo no continúa el plano
+    del tramo anterior/siguiente, se empieza/termina en ese corte. «h»/«t» en las opciones conservan cabeza/cola."""
+    flat = []
+    for bi, b in enumerate(B):
+        if b["shots"] and "_seq" in b["shots"][0]:
+            for sg in b["shots"][0]["_seq"]: flat.append((bi, sg))
+    res = {}
+    for i, (bi, sg) in enumerate(flat):
+        v, a, b_ = sg[:3]; op = sg[3] if len(sg) > 3 else ""
+        pv = flat[i - 1][1] if i > 0 else None; nx = flat[i + 1][1] if i + 1 < len(flat) else None
+        cont_p = pv is not None and pv[0] == v and abs(pv[2] - a) < 0.05
+        cont_n = nx is not None and nx[0] == v and abs(nx[1] - b_) < 0.05
+        w = _win(v, a); cs = _cuts(v, *w) if w else []
+        a2, b2 = a, b_
+        if not cont_p and "h" not in op:
+            h = [c for c in cs if a < c < min(b_, a + 1.5)]
+            if h: a2 = h[-1] + 0.1
+        if not cont_n and "t" not in op:
+            wb = _win(v, max(a2, b_ - 0.2)); cb = _cuts(v, *wb) if wb else cs
+            tl = [c for c in cb if max(a2 + 0.5, b_ - 1.2) < c < b_]
+            if tl: b2 = tl[0] - 0.06
+        if (a2, b2) != (a, b_): TRIM.append(f"{B[bi].get('id')}: {v} {a:.2f}-{b_:.2f} → {a2:.2f}-{b2:.2f}")
+        res.setdefault(bi, []).append((v, a2, b2, a))
+    for bi, lst in res.items():
+        b = B[bi]; m = b["shots"][0]
+        b["_segs"] = [(v, a2, b2) for v, a2, b2, a in lst]; b["_dt0"] = m["dt0"]; b["_k"] = m["k"]
+        b["_decl"] = [(sg[0], sg[1], sg[2]) for _, sg in flat if _ == bi]
+        b["shots"] = _shots_of(b)
+
+def _shots_of(b, segs=None):
+    t = b["_dt0"]; out = []
+    for v, a2, b2 in (segs or b["_segs"]):
+        sh, t = _expand(v, a2, b2, t, b["_k"], first=a2); out += sh
     return out
 
 ITEM = {}   # nº → (rótulo, nivel)
@@ -133,8 +177,8 @@ it(3, "La carretilla elevadora ya levanta autos", 1, [
 it(4, "El scooter que sobrevive a la montaña", 1, [
     ("Y sí, hasta los {scooters|escúters} de movilidad. Son lentísimos…", [(Q, 417.0, 427.0)], "Scooter de movilidad junto a un camión"),
     ("pero {LazarBeam|Lázar Bim} quiso comprobar si uno aguantaba una caída desde la montaña más alta del mapa. Sin paracaídas.",
-     [(L, 41.5, 58.0)], "El scooter en la cima, entre nubes, y el salto", dict(plano="Partida de LazarBeam sin su cámara")),
-    ("Aguantó.", [(L, 58.0, 66.5)], "Aterriza y sigue rodando montaña abajo", dict(hold=1.2, tono="sorpresa")),
+     [(L, 41.5, 58.0)], "El scooter en la cima, entre nubes, y el salto", dict(plano="Partida de LazarBeam sin su cámara", align_end=True)),
+    ("Aguantó.", [(L, 58.0, 66.5)], "En el aire… aterriza y sigue rodando montaña abajo", dict(pre=2.6, hold=2.6, tono="sorpresa")),
 ])
 it(5, "Para robar un avión, camina hasta la cabina", 1, [
     ("Los aviones de pasajeros tienen tamaño real, y para robar uno hay que subir la escalera, recorrer el pasillo y sentarse a los mandos.",
@@ -142,9 +186,9 @@ it(5, "Para robar un avión, camina hasta la cabina", 1, [
 ])
 it(6, "El control del aeropuerto", 1, [
     ("La terminal del aeropuerto se puede recorrer libremente, pero el control de seguridad va en serio.", [(Q, 512.5, 524.0)],
-     "Jason entra en el control de seguridad"),
-    ("Intenta cruzar el arco con el arsenal de Jason encima… y mira cómo termina.", [(Q, 524.0, 536.0)],
-     "El arco pita, un guardia lo derriba, huye y cae", dict(hold=2.6, tono="sorpresa")),
+     "Jason entra en el control de seguridad", dict(align_end=True)),
+    ("Intenta cruzar el arco con el arsenal de Jason encima… y mira cómo termina.", [(Q, 524.0, 536.0, "t")],
+     "El arco pita, un guardia lo derriba, huye y cae", dict(hold=6.5, tono="sorpresa", nocont=True)),
 ])
 it(7, "Ride Me puede vetarte", 1, [
     ("Los conductores de {Ride Me|Ráid Mi}, la aplicación de viajes, odian que no les cierres la puerta.", [(Q, 884.5, 888.8), (Q, 888.8, 893.0)],
@@ -255,7 +299,7 @@ it(27, "Cuanto más alto lo lanzas, más salpica", 3, [
     ("El agua es otra liga. La lluvia hace ondas que se cruzan entre sí…", [(Q, 771.5, 776.8)], "Lluvia sobre el agua"),
     ("si tiras a alguien al mar, se forma una ola que se expande… y al volver nadando deja su estela.", [(Q, 776.8, 789.5)],
      "Lucía lanza a un hombre al agua; la ola; él nada de vuelta"),
-    ("Y cuanto más alto lo lanzas, más grande es el chapuzón.", [(Q, 789.5, 796.0)], "Lanzado desde un muelle alto: gran salpicadura"),
+    ("Y cuanto más alto lo lanzas, más grande es el chapuzón.", [(Q, 790.37, 796.0)], "Lanzado desde un muelle alto: gran salpicadura"),
 ])
 it(28, "Sirenas de mentira", 3, [
     ("Con sirenas en un vehículo que no es de la policía, Tomo consiguió que los autos le abrieran paso… "
@@ -279,9 +323,9 @@ it(31, "La moto regresa por ti", 3, [
 ])
 it(32, "Tu pareja es invencible fuera de misión", 3, [
     ("Y para cerrar el nivel, la prueba más extrema. Fuera de las misiones, tu pareja es invencible.", [(I, 433.5, 446.0)],
-     "Jason en una tienda; Lucía a su lado durante el tiroteo"),
+     "Lucía junto a Jason en pleno tiroteo con la policía", dict(align_end=True)),
     ("IGN lo comprobó: dejaron a Lucía en medio de un tiroteo con la policía durante una hora entera… y ni un rasguño.",
-     [(I, 446.0, 458.0), (I, 465.0, 480.0)], "La policía dispara; Lucía sigue en pie junto a los agentes", dict(hold=1.5, tono="sorpresa")),
+     [(I, 446.0, 481.0)], "La policía dispara; Lucía sigue en pie junto a los agentes", dict(hold=1.5, tono="sorpresa")),
 ])
 beat("Si llegaste hasta aquí, ya sabes más de GTA 6 que mucha gente. Dale like y suscríbete, que lo que viene es para obsesivos.",
      id="cta", cta=True, mus=("tropical", 1), tono="animada", hold=0.6, shots=SEQ(("vpRoof", 22.0, 36.0)),
@@ -371,9 +415,9 @@ it(50, "Dolores sigue en casa", 5, [
     ("Al empezar el capítulo dos, la casa de Jason está quemada y el juego te pide que no vuelvas. Nada te lo impide.",
      [(I, 315.5, 330.0)], "Mapa con la zona vigilada; Jason se acerca a escondidas", dict(mus=("tension", 1), tono="intriga")),
     ("Si esquivas a la policía que vigila, puedes recuperar tu dinero escondido y tus fotos…", [(I, 330.0, 340.0)],
-     "Jason bajo la casa quemada recupera el alijo", dict(mus=("tension", 1), tono="intriga")),
+     "Jason bajo la casa quemada recupera el alijo", dict(mus=("tension", 1), tono="intriga", align_end=True)),
     ("y en un nido, junto a la escalera de atrás, sigue Dolores, la serpiente de Jason. Cuidando sus huevos.", [(I, 340.0, 353.0)],
-     "Escalera trasera; Dolores enroscada sobre sus huevos", dict(mus=("tension", 2), tono="calma", hold=1.6)),
+     "Escalera trasera; Dolores enroscada sobre sus huevos", dict(mus=("tension", 2), tono="calma", hold=4.0)),
 ])
 
 # ================================================================ CIERRE
@@ -384,31 +428,65 @@ beat("", dur=20.0, mus=("tropical", 1), id="end",
      shots=[Gx(None, "end", title="SIGUIENTE OBSESIÓN", sub="Más GTA 6, contado de otra forma")], trans="fade",
      sb=dict(accion="Pantalla final con vídeos sugeridos", plano="Gráfico propio", objetivo="Siguiente vídeo"))
 
+_resolve()
+
 # todos los planos sin el rótulo de capítulo arriba (lo sustituye el medidor) ni créditos en pantalla
 for _b in B:
     for _s in _b["shots"]: _s.setdefault("clean", True)
 
 # ================================================================ ajuste a la narración grabada
-# Con timeline.json ya creado: se quitan los planos que empiezan después del final de su beat y se avisa (montaje_c50.txt)
-# de los beats con menos imagen que voz, para corregirlos antes del render.
+# Con timeline.json ya creado, beat a beat y en orden:
+#  · align_end: el beat termina justo donde termina su tramo (se recorta por delante), p. ej. el salto antes de «Aguantó».
+#  · continuidad: si el primer tramo de un beat sigue el mismo plano donde lo dejó el beat anterior, empieza donde de verdad
+#    terminó la imagen del anterior (sin salto adelante dentro de un plano), salvo que entre medias haya un corte del original.
+#  · se quitan los planos que empiezan después del final del beat y se anotan en montaje_c50.txt los beats con menos imagen
+#    que voz, para corregirlos antes del render.
 _TL = os.path.join(_ROOT, FOLDER, "trabajo", "timeline.json")
+def _mat_end(b, d):
+    """(fuente, segundo del original) donde termina la imagen del beat si dura d segundos."""
+    xs = [s_ for s_ in b["shots"] if s_["src"].startswith("x:")]
+    if not xs: return None
+    s_ = xs[-1]; v, t = s_["src"][2:].split("@")
+    return v, float(t) + (d - s_.get("dt", 0.0)) * MZ.rate(v)
+
+def _avail(v, t):
+    w = _win(v, t)
+    if not w: return 0.0
+    cs = [c for c in _cuts(v, *w) if c > t + 0.05]
+    return (min([w[1] - 0.13] + cs) - t) / MZ.rate(v)
+
 if os.path.exists(_TL):
     try:
         _tl = json.load(open(_TL)); _rep = []
+        assert len(_tl["beats"]) == len(B), "timeline.json no corresponde a este guion"
+        _prev = None
         for _b, _bd in zip(B, _tl["beats"]):
             _d = _bd["end"] - _bd["start"]
-            _b["shots"] = [s for k, s in enumerate(_b["shots"]) if k == 0 or s.get("anchor") or s.get("dt", 0) < _d - 0.25]
-            _xs = [s for s in _b["shots"] if s["src"].startswith("x:")]
-            if _xs and not any(s.get("anchor") for s in _xs):
-                _s = _xs[-1]; _v, _t = _s["src"][2:].split("@")
-                _avail = None
-                for _wa, _wb in MZ.windows_for(_v):
-                    if _wa <= float(_t) < _wb: _avail = (_wb - float(_t)) / MZ.rate(_v)
-                if _avail is not None and _s["dt"] + _avail < _d - 0.05:
-                    _rep.append(f"{_b.get('id')}: dura {_d:.2f} s, imagen hasta {_s['dt'] + _avail:.2f} s (faltan {_d - _s['dt'] - _avail:.2f} s)")
-        open(os.path.join(_ROOT, FOLDER, "trabajo", "montaje_c50.txt"), "w").write("\n".join(_rep) + "\n")
+            if "_segs" in _b:
+                segs = list(_b["_segs"])
+                if _b.get("align_end") and len(segs) == 1:
+                    v, a2, b2 = segs[0]; tot = (b2 - a2) / MZ.rate(v)
+                    if _d < tot - 0.05: segs = [(v, b2 - _d * MZ.rate(v), b2)]
+                if _prev is not None and "_segs" in _prev[0]:
+                    pv, pa, pb = _prev[0]["_decl"][-1]; v, a2, b2 = _b["_decl"][0]
+                    me = _mat_end(_prev[0], _prev[1])
+                    if pv == v and abs(pb - a2) < 0.05 and me and me[0] == v:
+                        E = me[1]; w = _win(v, E)
+                        if E < segs[0][1] - 0.1 and w and not [c for c in _cuts(v, *w) if E - 0.05 < c < segs[0][1] + 0.2]:
+                            if segs[0][1] - E <= 2.0 and not _b.get("nocont"):
+                                segs[0] = (v, E + 0.0, segs[0][2]); _rep.append(f"{_b.get('id')}: continúa el plano desde {E:.2f} (en vez de {a2:.2f})")
+                            else: _rep.append(f"SALTO {_b.get('id')}: el plano salta de {E:.2f} a {segs[0][1]:.2f} dentro de la misma toma")
+                _b["shots"] = _shots_of(_b, segs)
+            _b["shots"] = [s_ for k_, s_ in enumerate(_b["shots"]) if k_ == 0 or s_.get("anchor") or s_.get("dt", 0) < _d - 0.25]
+            _xs = [s_ for s_ in _b["shots"] if s_["src"].startswith("x:")]
+            if _xs and not any(s_.get("anchor") for s_ in _xs) and not any(s_.get("end_at") for s_ in _xs):
+                _s = _xs[-1]; _v, _t = _s["src"][2:].split("@"); _av = _avail(_v, float(_t))
+                if _s.get("dt", 0) + _av < _d - 0.05:
+                    _rep.append(f"FALTA IMAGEN {_b.get('id')}: dura {_d:.2f} s, imagen hasta {_s.get('dt', 0) + _av:.2f} s (faltan {_d - _s.get('dt', 0) - _av:.2f} s)")
+            _prev = (_b, _d)
+        open(os.path.join(_ROOT, FOLDER, "trabajo", "montaje_c50.txt"), "w").write("\n".join(TRIM + _rep) + "\n")
     except Exception as _e:
-        print("ajuste de planos:", _e)
+        import traceback; traceback.print_exc()
 
 # ================================================================ gráficos propios
 LV_COL = {1: MAR, 2: MAR, 3: AMA, 4: AMA, 5: ROJO}
@@ -534,31 +612,32 @@ def _frame(v, t, out):
             return out
 
 def thumbnail(c, variant="A"):
-    """A (principal): Jason en forma frente a Jason con sobrepeso (fotogramas reales de la prueba de IGN), «55.780 KCAL» y el
-    medidor. B: el puente partido con la policía encima y «50». C: la tele reflejada en el cuadro, «¿LO VISTE?»."""
+    """A (principal): Jason en forma frente a Jason con sobrepeso (fotogramas reales de la prueba de IGN), «55.780 KCAL».
+    B: Lucía en el puente levadizo que se abre con la policía encima, «50» y el medidor al máximo. C: la tele reflejada en el
+    vidrio del cuadro, con un círculo y «¿LO VISTE?»."""
     Wt, Ht = 1280, 720; base = os.path.join(_ROOT, FOLDER, "trabajo")
     rect(c, 0, 0, Wt, Ht, ASF, 1)
     if variant == "A":
-        fa = _frame(C, 3.0, f"{base}/mini_fit.png"); fb = _frame(C, 704.0, f"{base}/mini_gordo.png")
+        fa = _frame(C, 3.0, f"{base}/mini_fit.png"); fb = _frame(C, 702.5, f"{base}/mini_gordo.png")
         R._bg(c, fa, 0, 0, Wt // 2, Ht, crop=TH_CROP["fit"]); R._bg(c, fb, Wt // 2, 0, Wt // 2, Ht, crop=TH_CROP["gordo"])
         rect(c, Wt // 2 - 5, 0, 10, Ht, AMA, 1)
-        for x, lab in ((Wt // 4, "DÍA 1"), (3 * Wt // 4, "DÍA 21")):
-            rect(c, x - 130, Ht - 120, 260, 92, ASF, 0.9, r=16); draw_text(c, lab, x, Ht - 46, "anton", 72, SAL, 1, align="center", tracking=3)
-        rect(c, Wt // 2 - 300, 30, 600, 128, AMA, 1, r=20)
-        draw_text(c, "55.780 KCAL", Wt / 2, 132, "anton", 104, ASF, 1, align="center", tracking=2)
+        rect(c, 22, 22, 210, 76, ASF, 0.9, r=14); draw_text(c, "DÍA 1", 127, 82, "anton", 58, SAL, 1, align="center", tracking=3)
+        rect(c, Wt - 252, 22, 230, 76, ASF, 0.9, r=14); draw_text(c, "DÍA 21", Wt - 137, 82, "anton", 58, SAL, 1, align="center", tracking=3)
+        rect(c, Wt // 2 - 330, Ht - 158, 660, 128, AMA, 1, r=20)
+        draw_text(c, "55.780 KCAL", Wt / 2, Ht - 56, "anton", 108, ASF, 1, align="center", tracking=2)
     elif variant == "B":
-        fb = _frame(I, 100.0, f"{base}/mini_puente.png"); R._bg(c, fb, 0, 0, Wt, Ht, crop=TH_CROP["puente"])
-        rect(c, 0, 0, 470, Ht, ASF, 0.55)
-        draw_text(c, "50", 235, 400, "anton", 360, AMA, 1, align="center", tracking=2)
-        rect(c, 40, 470, 390, 80, ROJO, 1, r=14); draw_text(c, "NIVEL OBSESIVO", 235, 528, "anton", 52, SAL, 1, align="center", tracking=2)
-        gauge(c, 52, 600, 5, 1.0, big=True)
+        fb = _frame(I, 97.5, f"{base}/mini_puente.png"); R._bg(c, fb, 0, 0, Wt, Ht, crop=TH_CROP["puente"])
+        rect(c, 0, 0, 430, Ht, ASF, 0.62)
+        draw_text(c, "50", 215, 380, "anton", 340, AMA, 1, align="center", tracking=2)
+        rect(c, 30, 440, 370, 78, ROJO, 1, r=14); draw_text(c, "NIVEL OBSESIVO", 215, 497, "anton", 50, SAL, 1, align="center", tracking=2)
+        gauge(c, 38, 570, 5, 1.0, big=True)
     else:
-        fc = _frame(Q, 869.0, f"{base}/mini_reflejo.png"); R._bg(c, fc, 0, 0, Wt, Ht, crop=TH_CROP["reflejo"])
+        fc = _frame(Q, 866.7, f"{base}/mini_reflejo.png"); R._bg(c, fc, 0, 0, Wt, Ht, crop=TH_CROP["reflejo"])
         cx, cy, rr = TH_CROP["circulo"]
         p = gfx.skia.Paint(Color=gfx.skia.Color(255, 199, 44), Style=gfx.skia.Paint.kStroke_Style, StrokeWidth=14, AntiAlias=True)
         c.drawCircle(cx, cy, rr, p)
-        rect(c, 60, Ht - 170, 560, 130, ASF, 0.92, r=20); draw_text(c, "¿LO VISTE?", 340, Ht - 66, "anton", 110, AMA, 1, align="center", tracking=3)
+        rect(c, 40, Ht - 170, 560, 130, ASF, 0.92, r=20); draw_text(c, "¿LO VISTE?", 320, Ht - 66, "anton", 110, AMA, 1, align="center", tracking=3)
 
 # encuadres de la miniatura (x0, y0, x1, y1 en fracción del fotograma); se ajustan mirando los fotogramas
-TH_CROP = {"fit": (0.25, 0.0, 0.75, 1.0), "gordo": (0.25, 0.0, 0.75, 1.0), "puente": (0.0, 0.0, 1.0, 1.0), "reflejo": (0.0, 0.0, 1.0, 1.0),
-           "circulo": (900, 300, 150)}
+TH_CROP = {"fit": (0.25, 0.0, 0.75, 1.0), "gordo": (0.40, 0.0, 0.90, 1.0), "puente": (0.0, 0.0, 1.0, 1.0),
+           "reflejo": (0.45, 0.05, 1.0, 0.60), "circulo": (1000, 360, 150)}
