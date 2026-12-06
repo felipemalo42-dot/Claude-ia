@@ -100,3 +100,6 @@ VIDEO_LARGO_11_*/trabajo/NARRACION.mp3
 50_CURIOSIDADES_GTA6/VIDEO_PRINCIPAL/trabajo/mini_*.png
 50_CURIOSIDADES_GTA6/VIDEO_PRINCIPAL/trabajo/montaje_c50.txt
 50_CURIOSIDADES_GTA6/*/trabajo/**/*.wav
+50_CURIOSIDADES_GTA6/*/trabajo/fotogramas/
+50_CURIOSIDADES_GTA6/*/trabajo/_*
+50_CURIOSIDADES_GTA6/*/trabajo/preview_*
