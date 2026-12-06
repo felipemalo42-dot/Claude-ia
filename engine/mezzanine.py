@@ -78,13 +78,35 @@ for _v in ("9ghxq2sC1f0", "Ple3DDA24Tw", "q_3FF5FmfXo"): DEC[_v] = DECIMATE2
 SRC.update({"KBJzcFvhkBo": (60.0, False), "jFHpHTjyQ8o": (60.0, False), "GlngSbUrT9c": (60.0, False), "JZmmq3CS5Jo": (29.97, False)})
 DEC["KBJzcFvhkBo"] = "fps=30"
 for _v in ("jFHpHTjyQ8o", "GlngSbUrT9c"): DEC[_v] = DECIMATE2
+# 50 curiosidades (c50): IGN «11 cosas» y «55.780 calorías» en 4K a 59,94 (se toma una imagen de cada dos); Shorts verticales
+# de IGN, Video Pump y Vice City Clips como franjas 16:9 limpias (sin títulos, subtítulos, cara del creador ni créditos quemados)
+SRC.update({"I7mNZv36mrQ": (59.94, False), "nm8R4rk1-HM": (59.94, False)})
+for _v in ("I7mNZv36mrQ", "nm8R4rk1-HM"): DEC[_v] = "fps=30000/1001"
+_A = "https://archive.org/download/"
+for _k, (_u, _fps, _crop) in {
+        "igHouseS": (_A + "youtube-AtEFWFI5VmQ/AtEFWFI5VmQ.webm", 59.94, "crop=1080:608:0:560"),
+        "igRdrS": (_A + "youtube-ZCYBVSVEgo0/ZCYBVSVEgo0.webm", 59.94, "crop=1080:608:0:560"),
+        "igFixS": (_A + "youtube-X2bhTfWp5VM/X2bhTfWp5VM.webm", 30.0, "crop=1080:608:0:620"),
+        "igFocusS": (_A + "youtube-JHRVSzM2O2M/JHRVSzM2O2M.webm", 30.0, "crop=1080:608:0:620"),
+        "vpUnder": (_A + "videopump-2026-11-20-under-the-house/21-crawled-under-the-house.mp4", 30.0, "crop=1080:608:0:656"),
+        "vpLoading": (_A + "videopump-2026-11-20-loading-art-vs-real/28-loading-screen-art-vs-real.mp4", 30.0, "crop=1080:608:0:656"),
+        "vpRoof": (_A + "videopump-2026-11-20-roofeaze/19-roofeaze-house-repairs.mp4", 30.0, "crop=996:560:42:680"),
+        "vcTomoSir": (_A + "vcc-tomo-ig-sirens-20261120/vcc_tomo_ig_sirens.mp4", 30.0, "crop=1080:608:0:800"),
+        "vcTomoPho": (_A + "vcc-tomo-yt-photos-20261120/vcc_tomo_yt_photos.mp4", 30.0, "crop=1080:608:0:800"),
+        "vcKreekPoop": (_A + "vcc-kreek-tiktok-poop-20261119/vcc_kreek_tiktok_poop.mp4", 30.0, "crop=1080:608:0:790"),
+        # retrato completo: la zona de la partida (sin el rótulo ni el crédito de arriba) centrada sobre su copia desenfocada
+        "vcCohhBike": (_A + "vcc-cohh-bike-b-20261126/vcc_cohh_bike_b.mp4", 30.0,
+                       "crop=1080:1200:0:490,split[c50a][c50b];[c50b]scale=1920:1080,boxblur=40:2[c50bg];[c50a]scale=-2:1080[c50fg];[c50bg][c50fg]overlay=(W-w)/2:0"),
+        }.items():
+    SRC[_k] = (_fps, False); SRC_URL[_k] = _u; SRC_CROP[_k] = _crop
+    if _fps > 50: DEC[_k] = "fps=30000/1001"
 def rate(vid):
     """Segundos del original por segundo del tramo: 1,001 si el original va a 29,97/59,94 fps; 1 si va a 30/60 fps exactos."""
     return 1.0 if abs(SRC[vid][0] - round(SRC[vid][0])) < 1e-3 else 1.001
 # tramos (segundos del original) que usa el montaje; se amplían 1 s por cada lado para poder ajustar los planos
 _VD = os.path.join(os.path.dirname(os.path.abspath(__file__)), "videos")
 WINDOWS = {}
-for _f in ("gx_windows.json", "pv_windows.json", "jz_windows.json", "cv_windows.json", "shx_windows.json", "sh2_windows.json", "fn_windows.json", "pl_windows.json", "vc_windows.json", "kj_windows.json", "sh3_windows.json", "an_windows.json", "md_windows.json", "pr_windows.json", "sh4_windows.json", "ll_windows.json", "qp_windows.json"):   # un archivo por vídeo; se suman las ventanas de cada fuente
+for _f in ("gx_windows.json", "pv_windows.json", "jz_windows.json", "cv_windows.json", "shx_windows.json", "sh2_windows.json", "fn_windows.json", "pl_windows.json", "vc_windows.json", "kj_windows.json", "sh3_windows.json", "an_windows.json", "md_windows.json", "pr_windows.json", "sh4_windows.json", "ll_windows.json", "qp_windows.json", "c50_windows.json"):   # un archivo por vídeo; se suman las ventanas de cada fuente
     if os.path.exists(os.path.join(_VD, _f)):
         for _k, _v in json.load(open(os.path.join(_VD, _f), encoding="utf-8")).items(): WINDOWS.setdefault(_k, []).extend(_v)
 # encuadre propio de un tramo, en la resolución del original (antes de escalar a 1080p): [a, b, z, fx, fy] recorta 1/z del
