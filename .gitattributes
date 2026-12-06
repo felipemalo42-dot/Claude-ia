@@ -5,3 +5,4 @@ VIDEO_LARGO_8_GTA6_EL_CASO_MANDY/VIDEO_FINAL.mp4 filter=lfs diff=lfs merge=lfs -
 VIDEO_LARGO_9_GTA6_EL_PROLOGO/VIDEO_FINAL.mp4 filter=lfs diff=lfs merge=lfs -text
 VIDEO_LARGO_10_GTA6_LA_LLORONA_Y_ALGO_PEOR/VIDEO_FINAL.mp4 filter=lfs diff=lfs merge=lfs -text
 VIDEO_LARGO_11_GTA6_QUE_PASA_SI/VIDEO_FINAL.mp4 filter=lfs diff=lfs merge=lfs -text
+50_CURIOSIDADES_GTA6/VIDEO_PRINCIPAL/VIDEO_FINAL.mp4 filter=lfs diff=lfs merge=lfs -text

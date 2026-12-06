@@ -122,10 +122,12 @@ def build(V, tl, outdir, rdir):
     # bajar el juego mientras habla la narradora (tiempos reales de cada frase)
     env = np.ones(n, np.float32)
     duck = 10 ** (V.get("game_duck_db", DUCK_DB) / 20)
+    # el suavizado es una media centrada de REL s: un escalón en x empieza a moverse en x − REL/2 y termina en x + REL/2.
+    # Por eso los bordes se desplazan medio núcleo: la bajada está completa ATT s antes de la voz y la subida empieza
+    # 50 ms después de la última palabra (antes empezaba ~0,18 s antes y el juego tapaba la última sílaba al apagarse).
     for bd in tl["beats"]:
         for s_ in bd["sents"]:
-            a = max(0, int((s_["start"] - ATT) * SR)); b_ = min(n, int((s_["end"] + 0.05) * SR)); env[a:b_] = duck
-    # suavizado: subidas lentas, bajadas algo más rápidas
+            a = max(0, int((s_["start"] - ATT - REL / 2) * SR)); b_ = min(n, int((s_["end"] + 0.05 + REL / 2) * SR)); env[a:b_] = duck
     k = int(REL * SR); kern = np.ones(k, np.float32) / k
     env = np.convolve(env, kern, mode="same").astype(np.float32)
     stem *= env[:, None]
