@@ -141,8 +141,8 @@ MUS = {1: ("synthpop", 1), 2: ("tropical", 1), 3: ("dembow", 1), 4: ("noir", 1),
 
 # ================================================================ GANCHO (0-3 s) Y PROMESA (3-15 s)
 beat("Esto es lo que le pasa a Jason después de comer cincuenta y cinco mil setecientas ochenta calorías.", id="o1", pre=0.05,
-     mus=("tension", 1), tono="sorpresa", hold=0.25, shots=SEQ((C, 728.6, 735.0)), sfx=[(0.0, "impact", 0.35)],
-     sb=dict(accion="Jason en forma y Jason con sobrepeso, lado a lado (prueba de IGN)", plano="Pantalla partida del original",
+     mus=("tension", 1), tono="sorpresa", hold=0.25, shots=SEQ((C, 729.3, 734.45), (C, 702.0, 706.0)), sfx=[(0.0, "impact", 0.35)],
+     sb=dict(accion="Jason en forma y Jason con sobrepeso, lado a lado (prueba de IGN); después, Jason se mira la barriga", plano="Pantalla partida del original",
              camara="Acercamiento lento", sonido="Golpe + voz", transicion="Entrada en seco", objetivo="Gancho: transformación real en 3 s"))
 beat("Es una de las cincuenta cosas de GTA 6 que vas a ver hoy, de la más obvia a la que solo encuentra un obsesivo.", id="o2",
      mus=("tension", 2), tono="animada", hold=0.1, shots=SEQ((I, 93.5, 97.5), ("vcKreekPoop", 3.0, 6.5), (Q, 1148.0, 1153.0)),
