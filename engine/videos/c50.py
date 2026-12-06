@@ -61,20 +61,22 @@ def SEQ(*segs, dt0=0.0, **k):
     Se resuelven al final del guion (_resolve), cuando se conocen los tramos vecinos."""
     return [dict(_seq=list(segs), dt0=dt0, k=k)]
 
-def _expand(v, a, b, t, k, first):
-    """Tramo → planos: se parte en los cortes del montaje original y donde termina un tramo extraído."""
+def _expand(v, a, b, t, k, first=None):
+    """Tramo → planos: se parte en los cortes del montaje original y donde termina un tramo extraído.
+    Cada plano termina 0,05 s antes de un corte del original y el siguiente empieza 0,04 s después (el render no muestra
+    material a menos de 0,05 s de un corte): el corte se adelanta esos 0,09 s en vez de congelar 2-3 fotogramas."""
     out = []; x = a; ws = MZ.windows_for(v)
     for _ in range(20):
         w = _win(v, x)
         if w is None: raise ValueError(f"c50: no hay tramo extraído de {v} en {x}")
         end = min(b, w[1] - 0.13); cw = _cuts(v, *w)
         near = [c for c in cw if x - 0.01 < c <= x + 0.15]            # corte pegado al inicio: se empieza después
-        if near: x = near[-1] + 0.04; first = x
-        tail = [c for c in cw if end - 0.15 <= c < end]               # corte pegado al final: se termina antes
-        if tail: end = tail[0] - 0.02
-        pts = [x] + [c for c in cw if x + 0.15 < c < end - 0.15] + [end]
-        for x0, x1 in zip(pts, pts[1:]):
-            out.append(N(v, round(x0 + (0.04 if x0 != first else 0.0), 3), dt=round(t, 3), **k)); t += (x1 - x0) / MZ.rate(v)
+        if near: x = near[-1] + 0.04
+        tail = [c for c in cw if end - 0.15 <= c < end + 0.05]        # corte pegado al final: se termina antes
+        if tail: end = tail[0] - 0.05
+        inner = [c for c in cw if x + 0.15 < c < end - 0.15]
+        for s0, e0 in zip([x] + [c + 0.04 for c in inner], [c - 0.05 for c in inner] + [end]):
+            out.append(N(v, round(s0, 3), dt=round(t, 3), **k)); t += (e0 - s0) / MZ.rate(v)
         if end >= b - 0.2: break
         if any(ww != w and ww[0] <= end < ww[1] and ww[1] > w[1] for ww in ws): x = end
         else:
@@ -140,12 +142,12 @@ def it(n, rot, lvl, parts, **k):
 MUS = {1: ("synthpop", 1), 2: ("tropical", 1), 3: ("dembow", 1), 4: ("noir", 1), 5: ("mystery", 1)}
 
 # ================================================================ GANCHO (0-3 s) Y PROMESA (3-15 s)
-beat("Esto es lo que le pasa a Jason después de comer cincuenta y cinco mil setecientas ochenta calorías.", id="o1", pre=0.05,
-     mus=("tension", 1), tono="sorpresa", hold=0.25, shots=SEQ((C, 729.3, 734.45), (C, 702.0, 706.0)), sfx=[(0.0, "impact", 0.35)],
+beat("Esto es lo que le pasa a Jason después de comer casi cincuenta y seis mil calorías.", id="o1", pre=0.05,
+     mus=("tension", 1), tono="sorpresa", hold=0.25, shots=SEQ((C, 729.6, 734.45), (C, 702.0, 706.0)), sfx=[(0.0, "impact", 0.35)],
      sb=dict(accion="Jason en forma y Jason con sobrepeso, lado a lado (prueba de IGN); después, Jason se mira la barriga", plano="Pantalla partida del original",
              camara="Acercamiento lento", sonido="Golpe + voz", transicion="Entrada en seco", objetivo="Gancho: transformación real en 3 s"))
 beat("Es una de las cincuenta cosas de GTA 6 que vas a ver hoy, de la más obvia a la que solo encuentra un obsesivo.", id="o2",
-     mus=("tension", 2), tono="animada", hold=0.1, shots=SEQ((I, 93.5, 97.5), ("vcKreekPoop", 3.0, 6.5), (Q, 1148.0, 1153.0)),
+     mus=("tension", 2), tono="animada", hold=0.1, shots=SEQ((I, 93.5, 97.5), ("vcKreekPoop", 4.14, 6.28), (Q, 1148.0, 1153.0)),
      sfx=[(0.0, "whoosh", 0.3)],
      sb=dict(accion="El puente levadizo se abre con la policía encima; un perro y su bolsa; el nido en lo alto de la torre",
              plano="Tres planos rápidos", sonido="Voz + juego + música en subida", objetivo="Promesa: 50 cosas en escalera de obsesión"))
@@ -188,7 +190,7 @@ it(6, "El control del aeropuerto", 1, [
     ("La terminal del aeropuerto se puede recorrer libremente, pero el control de seguridad va en serio.", [(Q, 512.5, 524.0)],
      "Jason entra en el control de seguridad", dict(align_end=True)),
     ("Intenta cruzar el arco con el arsenal de Jason encima… y mira cómo termina.", [(Q, 524.0, 536.0, "t")],
-     "El arco pita, un guardia lo derriba, huye y cae", dict(hold=6.5, tono="sorpresa", nocont=True)),
+     "El arco pita, un guardia lo derriba, huye y cae", dict(hold=5.45, tono="sorpresa", nocont=True)),
 ])
 it(7, "Ride Me puede vetarte", 1, [
     ("Los conductores de {Ride Me|Ráid Mi}, la aplicación de viajes, odian que no les cierres la puerta.", [(Q, 884.5, 888.8), (Q, 888.8, 893.0)],
@@ -201,24 +203,24 @@ it(8, "Puedes meterte atrás en la camioneta", 1, [
     ("Por primera vez en la saga, puedes subirte por detrás a casi cualquier vehículo grande.", [(I, 117.5, 129.5)],
      "Lucía abre las puertas traseras de una van; una casa rodante"),
     ("¿Te disparan y no llegas a la puerta del conductor? Abres atrás, te metes y arrancas.", [(I, 129.5, 139.5)],
-     "Tiroteo: Lucía se mete por detrás en la van y arranca"),
+     "Tiroteo: Lucía se mete por detrás en la van y arranca", dict(hold=0.0)),
     ("¿Y si te busca la policía? Te escondes dentro de una casa rodante.", [(I, 139.5, 146.8)], "Lucía entra en la casa rodante"),
 ])
 it(9, "Autobuses con horario y boleto de 3 dólares", 1, [
-    ("Los autobuses también funcionan: cada parada tiene su horario y su ruta.", [(I, 160.5, 171.0)], "Autobús, cartel de la parada, Lucía sube"),
+    ("Los autobuses también funcionan: cada parada tiene su horario y su ruta.", [(I, 160.7, 171.0)], "Autobús, cartel de la parada, Lucía sube"),
     ("El boleto cuesta tres dólares y, ya adentro, puedes sentarte, platicar con alguien o agarrarte de la barra.", [(I, 171.0, 181.5)],
      "Interior del autobús en marcha"),
     ("Eso sí: algunos choferes tienen tanta prisa por cumplir el horario que no frenan por nadie.", [(I, 181.5, 190.0)],
-     "El autobús arrolla a Lucía", dict(hold=1.0, tono="sorpresa")),
+     "El autobús arrolla a Lucía", dict(hold=0.72, tono="sorpresa")),
 ])
 it(10, "Viajar gratis en el enganche del tren", 1, [
     ("En tren puedes pagar boleto… o viajar gratis, colgado del enganche de un vagón en marcha.", [(I, 229.5, 240.0)],
      "Lucía salta al enganche trasero del tren"),
     ("Las vistas valen la pena.", [(I, 240.0, 252.5)], "El tren cruza un puente sobre el agua", dict(hold=2.2, tono="calma")),
-    ("Eso sí, si calculas mal el salto, el viaje se termina antes de empezar.", [(I, 253.0, 261.5)], "Salta al enganche delantero… y cae"),
+    ("Eso sí, si calculas mal el salto, el viaje se termina antes de empezar.", [(I, 252.6, 258.2)], "Salta al enganche delantero… y cae"),
 ])
 it(11, "Gatear bajo las casas", 1, [
-    ("Algunas casas tampoco son decorado por debajo: puedes meterte… a gatas.", [("vpUnder", 1.5, 20.0)],
+    ("Algunas casas tampoco son decorado por debajo: puedes meterte… a gatas.", [("vpUnder", 2.5, 7.9)],
      "Jason se mete a gatas bajo una casa de madera", dict(plano="Clip de Video Pump (franja 16:9)")),
 ])
 it(12, "El puente levadizo es tuyo", 1, [
@@ -249,15 +251,15 @@ it(17, "El modo Focus tiene código de colores", 2, [
      "rojo para enemigos y explosivos, morado para la droga que se puede vender.", [("igFocusS", 0.0, 16.5)],
      "Objetos resaltados en blanco, rojo y morado", dict(plano="Short de IGN (franja 16:9)")),
     ("Al volante, la policía sale en azul. Y al apuntar, marca en amarillo dónde herir o desarmar, y en rojo los puntos letales.",
-     [("igFocusS", 16.5, 34.0)], "Patrulla en azul; puntos amarillos y rojos sobre un enemigo"),
+     [("igFocusS", 16.85, 34.0)], "Patrulla en azul; puntos amarillos y rojos sobre un enemigo"),
 ])
 it(18, "La pantalla de carga existe de verdad", 2, [
     ("Y esta ilustración de la pantalla de carga no es inventada: ese lugar existe en el mapa.", [("vpLoading", 12.0, 20.7)],
      "Ilustración de carga y, después, el mismo sitio en el juego", dict(plano="Clip de Video Pump (franja 16:9)")),
 ])
 it(19, "El pelo tiene vida propia", 2, [
-    ("Y el pelo tiene vida propia: se mueve con cada paso, vuela con el viento y flota bajo el agua.", [(Q, 732.0, 740.0)],
-     "Lucía camina con el pelo al viento; buceando, el pelo flota"),
+    ("Y el pelo tiene vida propia: se mueve con cada paso, vuela con el viento y flota bajo el agua.", [(Q, 731.97, 738.95)],
+     "Lucía camina con el pelo al viento; buceando, el pelo flota", dict(hold=-0.2)),
 ])
 it(20, "Arreglar la casa enamora a Lucía", 2, [
     ("La primera casa de Jason está hecha un desastre, y arreglarla tiene premio.", [("igFixS", 0.0, 6.0)], "La casa de Jason, destartalada"),
@@ -267,33 +269,33 @@ it(20, "Arreglar la casa enamora a Lucía", 2, [
 ])
 it(21, "Cada uno tiene su lado de la cama", 2, [
     ("Y al dormir, Jason y Lucía tienen cada uno su lado de la cama. Siempre el mismo, estén donde estén.",
-     [(Q, 705.5, 710.2), (Q, 711.8, 715.0)], "Jason y Lucía en la cama; otra cama, mismos lados", dict(tono="calma")),
+     [(Q, 705.85, 714.68)], "Jason y Lucía en la cama; otra cama, mismos lados", dict(tono="calma")),
 ])
 
 # ================================================================ NIVEL 3 · LO VES SI HACES EL TONTO
 it(22, "55.780 calorías después", 3, [
-    ("Te lo prometí. IGN quiso ver qué pasaba si Jason comía sin parar. Así empezó.", [(C, 0.0, 7.0)], "Jason en forma, sin camiseta",
+    ("Te lo prometí. IGN quiso ver qué pasaba si Jason comía sin parar. Así empezó.", [(C, 0.3, 6.87), (C, 66.42, 68.95)], "Jason en forma, sin camiseta; el carrito de perros calientes",
      dict(chapter=(3, "LO VES SI HACES EL TONTO"))),
-    ("Veintiún días de juego y unas cincuenta y cinco mil setecientas ochenta calorías después, la aplicación de salud lo dice sin rodeos: "
-     "sobrepeso, poco músculo, grasa al máximo.", [(C, 686.5, 692.5), (C, 701.5, 707.0)], "La app: «Overweight · Muscle Low · Body Fat Max»; Jason de frente"),
-    ("Y el cuerpo cambia de verdad. Para celebrarlo, volvió en traje de baño al puesto de perros calientes donde empezó todo.", [(C, 707.0, 716.0)], "Jason con sobrepeso, en traje de baño, camino del puesto de perros calientes"),
+    ("Veintiún días de juego y casi cincuenta y seis mil calorías después, la aplicación de salud lo dice sin rodeos: "
+     "sobrepeso, poco músculo, grasa al máximo.", [(C, 672.62, 678.5), (C, 702.02, 704.1), (C, 688.08, 691.89)], "Jason con sobrepeso en la cocina; de frente en el lago; la app: «Overweight · Muscle Low · Body Fat Max»"),
+    ("Y el cuerpo cambia de verdad. Para celebrarlo, volvió en traje de baño al puesto de perros calientes donde empezó todo.", [(C, 708.48, 720.8)], "Jason con sobrepeso, en traje de baño, camino del puesto de perros calientes"),
     ("Antes… y después.", [(C, 728.6, 735.0)], "Antes y después, lado a lado", dict(hold=1.2, tono="sorpresa")),
 ])
 it(23, "La canasta que rompe tu propio parabrisas", 3, [
-    ("Ojo si estacionas junto al aro de la primera casa de Jason: un buen tiro puede romperte el parabrisas.", [(Q, 156.5, 166.0)],
+    ("Ojo si estacionas junto al aro de la primera casa de Jason: un buen tiro te puede romper el parabrisas.", [(Q, 156.5, 166.0)],
      "Tiro a canasta bajo la casa; el balón revienta el parabrisas"),
 ])
 it(24, "Puedes recoger la caca de tu perro (y lanzarla)", 3, [
     ("Cuando tu perro hace sus necesidades, puedes recogerlas con una bolsa… o lanzárselas a una bañista, como hizo {KreekCraft|Krík Kraft}.",
-     [("vcKreekPoop", 0.0, 15.9)], "Perro en la playa; la bolsa vuela hacia una bañista", dict(plano="Clip de KreekCraft sin su cámara")),
+     [("vcKreekPoop", 4.14, 6.28), ("vcKreekPoop", 6.37, 8.75), ("vcKreekPoop", 10.01, 13.72)], "Perro en la playa; la bolsa vuela hacia una bañista", dict(plano="Clip de KreekCraft sin su cámara", hold=-0.05)),
 ])
 it(25, "Un cuchillo lanzado abre una puerta", 3, [
     ("Lanza un cuchillo a una puerta y se queda clavado… o la abre de golpe.", [(Q, 916.5, 922.5)], "Lucía lanza un cuchillo y la puerta se abre"),
 ])
 it(26, "Hazle una foto a un desconocido…", 3, [
     ("A algunos no les gusta salir en tus fotos. Tomo fotografió a este señor, que le tiró el cigarro… "
-     "y en la siguiente foto lo captó a punto de soltarle un puñetazo.", [("vcTomoPho", 0.0, 15.7)],
-     "Foto a un desconocido; le lanza el cigarro; segunda foto con el puño en alto", dict(plano="Clip de Tomo sin su cámara")),
+     "y en la siguiente foto lo captó a punto de soltarle un puñetazo.", [("vcTomoPho", 3.15, 12.85)],
+     "Foto a un desconocido; le lanza el cigarro; segunda foto con el puño en alto", dict(plano="Clip de Tomo sin su cámara", hold=0.0)),
 ])
 it(27, "Cuanto más alto lo lanzas, más salpica", 3, [
     ("El agua es otra liga. La lluvia hace ondas que se cruzan entre sí…", [(Q, 771.5, 776.8)], "Lluvia sobre el agua"),
@@ -303,7 +305,7 @@ it(27, "Cuanto más alto lo lanzas, más salpica", 3, [
 ])
 it(28, "Sirenas de mentira", 3, [
     ("Con sirenas en un vehículo que no es de la policía, Tomo consiguió que los autos le abrieran paso… "
-     "hasta que la policía de verdad se dio cuenta.", [("vcTomoSir", 0.0, 15.2)], "De noche, los autos se apartan; una patrulla reacciona",
+     "hasta que la policía de verdad se dio cuenta.", [("vcTomoSir", 2.21, 12.0)], "De noche, los autos se apartan; una patrulla reacciona",
      dict(plano="Clip de Tomo sin su cámara")),
 ])
 it(29, "El disco de freno al rojo", 3, [
@@ -319,7 +321,7 @@ it(30, "El volquete descarga de verdad", 3, [
 it(31, "La moto regresa por ti", 3, [
     ("", [("vcCohhBike", 0.0, 2.2)], "La moto cae encima de Lucía", dict(dur=2.2, mus=("dembow", 2))),
     ("Lo que acabas de ver es la partida de {CohhCarnage|Kóu Kárnach}: Lucía se cayó de la moto… y la moto, que siguió sola, volvió por ella.",
-     [("vcCohhBike", 2.2, 11.2)], "Lucía tendida en la calle junto a la moto", dict(plano="Clip de CohhCarnage (retrato centrado)")),
+     [("vcCohhBike", 2.2, 11.2)], "Lucía tendida en la calle junto a la moto", dict(plano="Clip de CohhCarnage (retrato centrado)", hold=0.1)),
 ])
 it(32, "Tu pareja es invencible fuera de misión", 3, [
     ("Y para cerrar el nivel, la prueba más extrema. Fuera de las misiones, tu pareja es invencible.", [(I, 433.5, 446.0)],
@@ -334,37 +336,37 @@ beat("Si llegaste hasta aquí, ya sabes más de GTA 6 que mucha gente. Dale like
 
 # ================================================================ NIVEL 4 · LA LETRA PEQUEÑA
 it(33, "Testículos de camión", 4, [
-    ("Las camionetas pueden llevar colgando… testículos de camión. Así, sin más.", [(Q, 279.5, 284.0)],
-     "Pickup con banderas; detalle del enganche", dict(chapter=(4, "LA LETRA PEQUEÑA"))),
+    ("Las camionetas pueden llevar colgando… testículos de camión. Así, sin más.", [(Q, 276.4, 284.0)],
+     "Autopista; pickup con banderas; detalle del enganche", dict(chapter=(4, "LA LETRA PEQUEÑA"))),
 ])
 it(34, "La letra pequeña del lubricante", 4, [
     ("Muchos objetos tienen letra diminuta que casi nadie va a leer. Como esta lata de lubricante, que promete «mejor penetración».",
      [(Q, 555.5, 574.0)], "Lata de lubricante en una mesa; acercamiento a la etiqueta"),
 ])
 it(35, "Una novela con apodos de ciudades de GTA", 4, [
-    ("En casa de Jason hay una novela de la Segunda Guerra Mundial cuyos soldados se apodan como ciudades de GTA: {Liberty|Líberti}, Alderney…", [(Q, 904.5, 913.0)],
-     "«Ashes of Glory»: Jason abre el libro"),
+    ("En casa de Jason hay una novela de la Segunda Guerra Mundial cuyos soldados se apodan como ciudades de GTA: {Liberty|Líberti}, Alderney…", [(Q, 903.6, 904.6), (Q, 905.0, 913.0, "h")],
+     "Jason junto a la mesita; «Ashes of Glory»: abre el libro", dict(hold=0.15)),
 ])
 it(36, "«Key Lento», el DVD", 4, [
     ("En una tienda de segunda mano está «Key Lento», guiño a «Cayo Largo», el clásico de {Humphrey Bogart|Jámfri Bógart} de mil novecientos cuarenta y ocho.",
-     [(Q, 995.5, 1006.0)], "Póster y DVD de «Key Lento» en la tienda"),
+     [(Q, 995.95, 1006.0)], "Póster y DVD de «Key Lento» en la tienda"),
 ])
 it(37, "McClane Ventilation", 4, [
-    ("En la tienda de segunda mano de Hamlet venden la gorra de {McClane Ventilation|Mak Kléin Ventiléishon}… y a unas calles está su almacén. "
+    ("En la tienda de segunda mano de Hamlet se vende la gorra de {McClane Ventilation|Mak Kléin Ventiléishon}… y a unas calles está su almacén. "
      "Todo apunta a {John McClane|Yon Mak Kléin}, el de Duro de matar, y sus famosos conductos de ventilación.", [(Q, 1060.5, 1074.8)],
      "Jason con la gorra McClane; el almacén con el letrero"),
 ])
 it(38, "Un libro sobre un pistolero de RDR2", 4, [
     ("En {Brian's Marina|Bráians Marina} hay un libro sobre Flaco Hernández, un pistolero de Red Dead Redemption 2. "
      "Su autor dice que encontró el cadáver en la nieve… justo donde lo dejó Arthur Morgan.", [("igRdrS", 0.0, 8.0), ("igRdrS", 17.5, 23.0)],
-     "El libro abierto en el puerto deportivo", dict(plano="Short de IGN (franja 16:9)")),
+     "El libro abierto en el puerto deportivo", dict(plano="Short de IGN (franja 16:9)", hold=0.2)),
 ])
 it(39, "Love Fist, gira de 1986", 4, [
     ("En un bar cuelga el póster de la gira de {Love Fist|Lov Fist} de mil novecientos ochenta y seis: la banda y el año de GTA Vice City.",
      [(Q, 1100.5, 1111.0)], "Póster de Love Fist en la pared de un bar"),
 ])
 it(40, "El anuncio de Phil Cassidy", 4, [
-    ("Y {Phil Cassidy|Fil Kásidi}, de Vice City, ahora tiene armería y anuncio propio en la tele.", [(Q, 1119.5, 1126.0)], "El anuncio de Phil's Ammunition en la tele"),
+    ("Y {Phil Cassidy|Fil Kásidi}, de Vice City, ahora tiene armería y anuncio propio en la tele.", [(Q, 1119.82, 1126.0)], "El anuncio de Phil's Ammunition en la tele"),
 ])
 it(41, "El huevo de Pascua literal", 4, [
     ("En lo alto de la torre que hay junto a Hamlet espera un huevo de Pascua. Literal: un huevo en un nido.", [(Q, 1147.5, 1161.0)],
@@ -377,26 +379,26 @@ it(42, "La casa de la foto filtrada en 2021", 4, [
      "Jardín y garaje de la casa"),
     ("En el garaje hay un tablero de alguien convencido de que vive en un videojuego: anota que los desconocidos repiten cara, "
      "que la gente atraviesa paredes, que todo gira alrededor del número seis… y que no existen los niños.", [("igHouseS", 22.0, 44.0)],
-     "El tablero de la conspiración, nota a nota", dict(hold=0.8, tono="intriga")),
+     "El tablero de la conspiración, nota a nota", dict(hold=0.25, tono="intriga")),
 ])
 
 # ================================================================ NIVEL 5 · SOLO LO VE UN OBSESIVO
 it(43, "Pintura barata con piel de naranja", 5, [
     ("Hay talleres profesionales… y talleres baratos. En los baratos, la pintura queda con «piel de naranja»: rugosa, como la cáscara.",
-     [(Q, 197.5, 207.5)], "Taller profesional; el auto azul con la pintura rugosa", dict(chapter=(5, "SOLO LO VE UN OBSESIVO"))),
+     [(Q, 197.5, 207.5)], "Taller profesional; el auto azul con la pintura rugosa", dict(chapter=(5, "SOLO LO VE UN OBSESIVO"), hold=-0.1)),
 ])
 it(44, "Rayones en el vidrio y vetas del limpiaparabrisas", 5, [
-    ("Los vidrios tampoco son perfectos: con buena luz se ven rayones. Y si llueve, el limpiaparabrisas deja vetas… "
+    ("Los vidrios tampoco son perfectos: con buena luz se ven rayones. Y si llueve, los limpiadores dejan vetas… "
      "algo que solo notarás mirando el celular en primera persona.", [(Q, 207.5, 223.0)], "Parabrisas al sol; el celular en mano bajo la lluvia"),
 ])
 it(45, "Tiza en las bolas de billar", 5, [
-    ("Las bolas de billar se manchan de tiza.", [(Q, 939.5, 942.6)], "Bola blanca con puntos de tiza"),
+    ("Las bolas de billar se manchan de tiza.", [(Q, 939.75, 942.45)], "Bola blanca con puntos de tiza", dict(hold=0.0)),
 ])
 it(46, "La ropa se moja hasta donde tocó el agua", 5, [
-    ("La ropa se moja hasta donde tocó el agua.", [(Q, 942.6, 946.0)], "Lucía sale del mar con la ropa mojada solo abajo"),
+    ("La ropa se moja hasta donde tocó el agua.", [(Q, 942.6, 946.0)], "Lucía sale del mar con la ropa mojada solo abajo", dict(hold=0.2)),
 ])
 it(47, "La tele se refleja en el vidrio del cuadro", 5, [
-    ("Esta tele se refleja en el vidrio de los cuadros que hay detrás del sillón.", [(Q, 864.5, 867.4), (Q, 867.6, 871.0)],
+    ("Esta tele se refleja en el vidrio de los cuadros que hay detrás del sillón.", [(Q, 864.5, 866.95), (Q, 867.6, 871.0)],
      "Sala de estar; el cuadro con el reflejo de la tele"),
 ])
 it(48, "El reloj de pie marca la hora real", 5, [
@@ -412,7 +414,7 @@ beat("Y llegamos al número cincuenta. Aviso: es un spoiler del final del capít
      sb=dict(accion="Aviso de spoiler a pantalla completa", plano="Gráfico propio", sonido="Voz + pulso grave", transicion="Corte",
              objetivo="Avisar antes del spoiler (el nº 50)"))
 it(50, "Dolores sigue en casa", 5, [
-    ("Al empezar el capítulo dos, la casa de Jason está quemada y el juego te pide que no vuelvas. Nada te lo impide.",
+    ("Al empezar el capítulo dos, la casa de Jason está quemada y el juego te pide que no vuelvas. Pero no está prohibido.",
      [(I, 315.5, 330.0)], "Mapa con la zona vigilada; Jason se acerca a escondidas", dict(mus=("tension", 1), tono="intriga")),
     ("Si esquivas a la policía que vigila, puedes recuperar tu dinero escondido y tus fotos…", [(I, 330.0, 340.0)],
      "Jason bajo la casa quemada recupera el alijo", dict(mus=("tension", 1), tono="intriga", align_end=True)),

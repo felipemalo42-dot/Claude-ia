@@ -109,6 +109,23 @@ def load_take(path, tempo=None):
         g = gcd(TSR, sr); x = _sg.resample_poly(x, TSR // g, sr // g).astype(np.float32)
     return level(trim(stretch(x, tempo)))
 
+def fix_last_end(x, times, sr=None):
+    """El alineador a veces da a la última palabra de la toma una duración imposible (30 ms a «Aguantó.» como toma suelta):
+    entonces el recorte de cola (tail_trim/tail_clean) se comería la palabra y el subtítulo duraría un instante.
+    Si la última palabra dura menos de 0,15 s, su final es el primer silencio de 120 ms (38 dB bajo la voz) tras su
+    comienzo, como mucho 1,2 s después."""
+    if not times or times[-1][1] - times[-1][0] >= 0.15: return times
+    sr = sr or TSR; hop = int(0.01 * sr); n = len(x) // hop
+    if n < 10: return times
+    rms = np.sqrt(np.mean(x[: n * hop].reshape(n, hop) ** 2, axis=1) + 1e-12)
+    thr = np.percentile(rms, 95) * 10 ** (-38 / 20); s0, e0 = times[-1][0], times[-1][1]; run = 0; end = n * 0.01
+    for i in range(int((s0 + 0.15) / 0.01), n):
+        run = run + 1 if rms[i] < thr else 0
+        if run >= 12: end = (i - run + 1) * 0.01; break
+    end = min(end, s0 + 1.2)
+    if end <= e0: return times
+    return list(times[:-1]) + [type(times[-1])((s0, round(end, 3)))]
+
 def tail_trim(x, t_end, sr=None):
     """Quita el balbuceo que la síntesis añade a veces tras la última palabra, sin tocar la palabra:
     busca, desde el fin reconocido de la última palabra, el primer silencio de 120 ms (energía 38 dB por debajo del
@@ -166,6 +183,7 @@ def build_audio(V, outdir, narr=None, aligner=None):
         tk["exp"] = " ".join(it["plain"] for it in tk["take"]); tk["best"] = None; tk["tries"] = 0
     # 2) sintetizar + verificar (rondas con otra semilla para las tomas que no pasan el control)
     thr = V.get("qa_thr", QA_THR); metric = V.get("qa_metric", "tokens"); W2 = {}
+    import voice_qa as _vq; _vq.set_markup([b.get("vo", "") for b in V["beats"]])   # {escrito|hablado} = misma palabra en el control
     def evaluate(tk, x):
         """→ (tiempos por palabra, coincidencia, texto reconocido, detalle). Métrica «fonetica»: ver voice_qa.py."""
         times, score, hyp = aligner.align(x, TSR, tk["flat"], tk["exp"])
@@ -292,6 +310,7 @@ def build_audio(V, outdir, narr=None, aligner=None):
         bstart = t + b.get("pre", 0.0); cur = bstart; sents = []; pmul = b.get("pause_mul", V.get("pause_mul", 1.0))
         for tk in plan[bi]:
             score, x, times, hyp, det = tk["best"]
+            times = fix_last_end(x, times)
             tt_ = V.get("trim_tail"); tthr = tt_ if isinstance(tt_, float) else 0.6
             if tt_ == "energia" and times: x = tail_clean(tail_trim(x, times[-1][1]), times[-1][1])
             if V.get("drone_clean"):
@@ -539,7 +558,7 @@ def render_video(V, tl, outdir, master=False, preview=None, frames_dir=None, seg
     if preview: a, b = preview; f0, f1 = int(a * FPS), min(nfr, int(b * FPS))
     if segment: k, n = segment; f0, f1 = nfr * k // n, nfr * (k + 1) // n
     mp4 = f"{outdir}/{V['file']}.mp4" if not preview else f"{outdir}/{rdir(V)}/preview_{int(f0 / FPS)}.mp4"
-    if segment: mp4 = f"{outdir}/{rdir(V)}/_seg_{segment[0]:02d}.h264"   # H.264 en bruto: se une con cat sin perder fotogramas
+    if segment: mp4 = f"{_segdir(outdir, V)}/_seg_{segment[0]:02d}.h264"   # H.264 en bruto: se une con cat sin perder fotogramas
     dur = (f1 - f0) / FPS
     if master: vargs = ["-crf", "17", "-maxrate", "12M", "-bufsize", "24M"]
     elif segment: vargs = ["-crf", "17" if V.get("final_codec") else "15"]   # intermedio de alta calidad; la compresión final va aparte
@@ -585,6 +604,10 @@ def render_video(V, tl, outdir, master=False, preview=None, frames_dir=None, seg
     proc.stdin.close(); proc.wait()
     return mp4
 
+def _segdir(outdir, V):
+    """Carpeta de los intermedios H.264 (varios GB). SEG_DIR (p. ej. /dev/shm/x) los saca del disco cuando falta espacio."""
+    d = os.environ.get("SEG_DIR") or f"{outdir}/{rdir(V)}"; os.makedirs(d, exist_ok=True); return d
+
 def render_parallel(V, tl, outdir, vid, jobs, master=False):
     """Renderiza en `jobs` procesos (cada uno una parte del vídeo) y une las partes con el audio final."""
     procs = []
@@ -594,11 +617,11 @@ def render_parallel(V, tl, outdir, vid, jobs, master=False):
     codes = [p.wait() for p in procs]
     if any(codes): raise RuntimeError(f"falló algún segmento: {codes}")
     # unir los segmentos H.264 en bruto (cat) conserva todos los fotogramas; el contenedor se genera al final
-    allv = f"{outdir}/{rdir(V)}/_video.h264"
+    allv = f"{_segdir(outdir, V)}/_video.h264"
     with open(allv, "wb") as fo:
         for k in range(jobs):
-            with open(f"{outdir}/{rdir(V)}/_seg_{k:02d}.h264", "rb") as fi: shutil.copyfileobj(fi, fo, 1 << 24)
-            os.remove(f"{outdir}/{rdir(V)}/_seg_{k:02d}.h264")
+            with open(f"{_segdir(outdir, V)}/_seg_{k:02d}.h264", "rb") as fi: shutil.copyfileobj(fi, fo, 1 << 24)
+            os.remove(f"{_segdir(outdir, V)}/_seg_{k:02d}.h264")
     mp4 = f"{outdir}/{V['file']}.mp4"; wav = f"{outdir}/{rdir(V)}/mezcla_final.wav"
     if V.get("game_audio"):   # sonido de la partida (fuentes sin comentarista) bajo la narración: ver gameaudio.py
         import gameaudio; wav = gameaudio.build(V, tl, outdir, rdir(V)) or wav

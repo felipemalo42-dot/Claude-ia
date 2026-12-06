@@ -29,6 +29,7 @@ KEY = {"gta", "vice", "city", "jason", "lucia", "rockstar", "focus", "psicopata"
 def main(vid):
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "videos"))
     V = importlib.import_module(f"videos.{vid}").VIDEO
+    Q.set_markup([b.get("vo", "") for b in V["beats"]])   # {escrito|hablado}: la forma hablada se lee como la escrita
     # BUILD_OUT: comprobar un audio reconstruido aparte antes de instalarlo en la carpeta de entrega
     out = os.environ.get("BUILD_OUT") or os.path.join(ROOT, V["folder"]); res = os.path.join(out, V.get("res_dir", "recursos"))
     tl = json.load(open(os.path.join(res, "timeline.json")))

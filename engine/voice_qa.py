@@ -130,11 +130,45 @@ WER_ALIAS = [
     (r"\b(?:equis|x)[ -]?box\b", "Xbox"), (r"\bs[ií]ries\b", "Series"), (r"\bNor[tzs]h?\b", "North"),
     (r"\bRed[ -]?D[eé]d\b", "Red Dead"), (r"\bR[ei]d[eé]mp?(?:sh|ch|s)[ie]?[oó]n\b", "Redemption"),
     (r"\bP[aá]r+o[td]\b", "Parrot"), (r"\bP[aá]r[aá]d[aá][iy]s[e]?\b", "Paradise"),
+    # 50 curiosidades: nombres en inglés tal como los escriben los reconocedores → como en el guion escrito
+    (r"\b[Ll][aá]zar[ -]?[Bb](?:ea|ee|i|í)m\b", "LazarBeam"),
+    (r"\b(?:[CcKk][oó](?:u|w|h+)?)[ -]?[CcKk][aá]r[nm](?:age|ach|atch|ech|ash)\b", "CohhCarnage"),
+    (r"\b[AaOoÁáÓó]l?d[eé]rn[aeé]?[iy]\b", "Alderney"), (r"\b[OoAaÓó]ld[eé]r[ -]?n(?:ame|ate|ay|ey|ei|ai)\b", "Alderney"),
+    (r"\b[HhJj][uúaá]m?ph?f?r[eé]?[iy]\b", "Humphrey"),
+    (r"\bM[aá]?c?k?,?[ -]?[CcKk]l[aeé][iy]?ne?\b", "McClane"), (r"\bM[ae]?c[ -]?L[eé]a?[iy]?ne?\b", "McClane"),
+    (r"\b[VvBb]ent[iy]l[aeé]i?(?:tion|shon|chon)\b", "Ventilation"),
+    (r"\b[Bb]r[aá]?[iy]a?nt?'?s\b", "Brian's"), (r"\b[Bb]ell?e?vill?e?\b", "Belleville"), (r"\b[Ll]o[vbf]?e? ?[Ff]is(?:t)?\b", "Love Fist"),
+    (r"\b[Rr][aá][iy]d[ -]?m[eií]\b", "Ride Me"), (r"\b(?:ge|g)[ .-]?(?:te|t)[ .-]?(?:a|á)[lr]\b", "GTA"),
     # vídeo especial (historias de terror)
     (r"(?<=saga de )(?:s[oóa]u?w?|saw|sou|sol)\b", "Saw"), (r"\b(?:c[eé]sar|caesar|s[ií]i?s[ae]r|c[ií]sar|seaser|ceaser)\b", "Caesar"),
     (r"\b[aá]l[vb][aáeií]n\b", "Alvan"), (r"\b(?:ok|okay|okei|oquei|okey)\b", "okey"),
 ]
 _WALIAS = [(re.compile(a, re.I), b) for a, b in WER_ALIAS]
+
+# Pares {escrito|hablado} del guion (tts.split_markup): la voz dice la forma hablada («Lázar Bim») y el subtítulo muestra
+# la escrita («LazarBeam»). En la comparación las dos son la misma palabra, en el guion y en la transcripción: se
+# sustituye la secuencia de palabras normalizadas de la forma hablada por la de la escrita (y, si tienen el mismo número
+# de palabras, también cada palabra suelta de 4 letras o más: «Jámfri» = «Humphrey»). Lo rellenan build.py y wer_final.py con set_markup.
+_MKEQ = []
+def set_markup(texts):
+    from tts import canon
+    pairs = set()
+    for t in texts:
+        for d, sp in re.findall(r"\{([^|}]*)\|([^}]*)\}", t or ""):
+            cd, cs = tuple(canon(_pre(d))), tuple(canon(_pre(sp)))
+            if cd and cs and cd != cs:
+                pairs.add((cs, cd))
+                if len(cd) == len(cs): pairs.update(((a,), (b,)) for a, b in zip(cs, cd) if a != b and len(a) >= 4)   # «mi» suelto es otra palabra
+    _MKEQ[:] = sorted(pairs, key=lambda p: -len(p[0]))
+
+def _mk_sub(ws):
+    for sp, dp in _MKEQ:
+        k, out = len(sp), []; i = 0
+        while i < len(ws):
+            if tuple(ws[i:i + k]) == sp: out += list(dp); i += k
+            else: out.append(ws[i]); i += 1
+        ws = out
+    return ws
 
 def wer_tokens(text, hyp=False):
     from tts import canon
@@ -151,7 +185,8 @@ def wer_tokens(text, hyp=False):
     t = re.sub(r"[«»“”\"¿?¡!.,;:()…—–]", " ", t)
     # apócope de los numerales («veintiún enemigos», «noventa y un dólares»): misma palabra que el número escrito con cifras
     ws = ["veintiuno" if w == "veintiun" else w for w in canon(t)]
-    return ["uno" if w == "un" and i and ws[i - 1] == "y" else w for i, w in enumerate(ws)]
+    ws = _mk_sub(["uno" if w == "un" and i and ws[i - 1] == "y" else w for i, w in enumerate(ws)])
+    return ws
 
 def _pk(w):
     """Clave fonética de una palabra (seseo, yeísmo, b = v, h muda): dos palabras con la misma clave suenan igual."""
@@ -167,10 +202,16 @@ def wer(expected, hyp):
     Igualdades que no son errores (se listan aparte en el informe):
       - homófonos del español latinoamericano (seseo, yeísmo, b/v, h muda): «caza» = «casa», «a» = «ha»;
       - unión o separación de palabras: la separación entre palabras no se oye; «escapares» = «escapar es»
-        solo si las letras (o su pronunciación) coinciden exactamente."""
+        (y dos palabras partidas por otro sitio: «deja vetas» = «de javetas») solo si las letras (o su pronunciación)
+        coinciden exactamente."""
     E = wer_tokens(expected); Hh = wer_tokens(hyp, True); n, m = len(E), len(Hh)
     kE = [_pk(w) for w in E]; kH = [_pk(w) for w in Hh]
     def eq(i, j): return E[i] == Hh[j] or (kE[i] and kE[i] == kH[j])
+    def reseg_eq(i, j):
+        # la misma secuencia de letras (o de sonidos) partida por otro sitio: «deja vetas» = «de javetas»
+        if eq(i - 2, j - 2) or eq(i - 1, j - 1): return False
+        return E[i - 2] + E[i - 1] == Hh[j - 2] + Hh[j - 1] or (bool(kE[i - 2] and kE[i - 1]) and
+                                                             joined(kE[i - 2] + kE[i - 1]) == joined(kH[j - 2] + kH[j - 1]))
     INF = 10 ** 9
     D = np.full((n + 1, m + 1), INF, np.int64); D[0, :] = np.arange(m + 1); D[:, 0] = np.arange(n + 1)
     for i in range(1, n + 1):
@@ -178,6 +219,7 @@ def wer(expected, hyp):
             best = min(D[i - 1, j] + 1, D[i, j - 1] + 1, D[i - 1, j - 1] + (0 if eq(i - 1, j - 1) else 1))
             if i >= 2 and join_eq(E[i - 2], E[i - 1], kE[i - 2], kE[i - 1], Hh[j - 1], kH[j - 1]): best = min(best, D[i - 2, j - 1])
             if j >= 2 and join_eq(Hh[j - 2], Hh[j - 1], kH[j - 2], kH[j - 1], E[i - 1], kE[i - 1]): best = min(best, D[i - 1, j - 2])
+            if i >= 2 and j >= 2 and reseg_eq(i, j): best = min(best, D[i - 2, j - 2])
             D[i, j] = best
     i, j = n, m; ops = []; homof = []; un = []; ref_err = [None] * n; ins_at = [[] for _ in range(n + 1)]
     while i > 0 or j > 0:
@@ -189,6 +231,8 @@ def wer(expected, hyp):
             un.append((E[i - 2] + " " + E[i - 1], Hh[j - 1])); i -= 2; j -= 1
         elif j >= 2 and i >= 1 and D[i, j] == D[i - 1, j - 2] and join_eq(Hh[j - 2], Hh[j - 1], kH[j - 2], kH[j - 1], E[i - 1], kE[i - 1]):
             un.append((E[i - 1], Hh[j - 2] + " " + Hh[j - 1])); i -= 1; j -= 2
+        elif i >= 2 and j >= 2 and D[i, j] == D[i - 2, j - 2] and reseg_eq(i, j):
+            un.append((E[i - 2] + " " + E[i - 1], Hh[j - 2] + " " + Hh[j - 1])); i -= 2; j -= 2
         elif i > 0 and D[i, j] == D[i - 1, j] + 1: ops.append(("omisión", E[i - 1], "")); ref_err[i - 1] = ""; i -= 1
         else: ops.append(("inserción", "", Hh[j - 1])); ins_at[i].append(Hh[j - 1]); j -= 1
     ops.reverse()
