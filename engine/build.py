@@ -610,18 +610,22 @@ def _segdir(outdir, V):
 
 def render_parallel(V, tl, outdir, vid, jobs, master=False):
     """Renderiza en `jobs` procesos (cada uno una parte del vídeo) y une las partes con el audio final."""
-    procs = []
-    for k in range(jobs):
-        cmd = [sys.executable, os.path.abspath(__file__), vid, "--stage", "video", "--segment", str(k), str(jobs)] + (["--master"] if master else [])
-        procs.append(subprocess.Popen(cmd))
-    codes = [p.wait() for p in procs]
-    if any(codes): raise RuntimeError(f"falló algún segmento: {codes}")
-    # unir los segmentos H.264 en bruto (cat) conserva todos los fotogramas; el contenedor se genera al final
     allv = f"{_segdir(outdir, V)}/_video.h264"
-    with open(allv, "wb") as fo:
+    if os.environ.get("MUX_ONLY") and os.path.exists(allv):
+        # los fotogramas ya están renderizados y unidos (falló un paso posterior): solo sonido de la partida + contenedor final
+        print(f"  {vid}: se reutiliza {allv}", flush=True)
+    else:
+        procs = []
         for k in range(jobs):
-            with open(f"{_segdir(outdir, V)}/_seg_{k:02d}.h264", "rb") as fi: shutil.copyfileobj(fi, fo, 1 << 24)
-            os.remove(f"{_segdir(outdir, V)}/_seg_{k:02d}.h264")
+            cmd = [sys.executable, os.path.abspath(__file__), vid, "--stage", "video", "--segment", str(k), str(jobs)] + (["--master"] if master else [])
+            procs.append(subprocess.Popen(cmd))
+        codes = [p.wait() for p in procs]
+        if any(codes): raise RuntimeError(f"falló algún segmento: {codes}")
+        # unir los segmentos H.264 en bruto (cat) conserva todos los fotogramas; el contenedor se genera al final
+        with open(allv, "wb") as fo:
+            for k in range(jobs):
+                with open(f"{_segdir(outdir, V)}/_seg_{k:02d}.h264", "rb") as fi: shutil.copyfileobj(fi, fo, 1 << 24)
+                os.remove(f"{_segdir(outdir, V)}/_seg_{k:02d}.h264")
     mp4 = f"{outdir}/{V['file']}.mp4"; wav = f"{outdir}/{rdir(V)}/mezcla_final.wav"
     if V.get("game_audio"):   # sonido de la partida (fuentes sin comentarista) bajo la narración: ver gameaudio.py
         import gameaudio; wav = gameaudio.build(V, tl, outdir, rdir(V)) or wav

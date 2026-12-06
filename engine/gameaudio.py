@@ -55,6 +55,7 @@ def _shots(V, tl):
     """Planos de la tabla de montaje: (t0, t1, id de fuente, segundo T del original, velocidad)."""
     import importlib
     R = sys.modules[V["overlay"].__module__]
+    if not hasattr(R, "table"): R = R.R   # módulo del vídeo que delega el montaje en dc_render (p. ej. c50)
     import mezzanine as MZ
     class C: pass
     c = C(); c.V = V; c.tl = tl; c.W, c.H = (V.get("size") or (1920, 1080)); c.total = tl["total"]
