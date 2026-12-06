@@ -1,0 +1,124 @@
+# Auditoría — «50 detalles de GTA 6, del más obvio al más obsesivo»
+
+Vídeo: `VIDEO_FINAL.mp4` (10:52). Auditoría del punto 19 del documento maestro: contenido, entretenimiento y técnica. La auditoría de Shorts no aplica todavía: los cinco Shorts están **en espera** por indicación del propietario.
+
+## Por qué esta idea
+
+Las listas de detalles son el formato más visto tras el lanzamiento (`INVESTIGACION/MATRIZ_COMPETENCIA.xlsx`):
+
+- En inglés, «50 INSANE Details» (T5G) tiene 5,0 M de vistas; «Full of Things You'd Never Notice» (Any Austin), 5,2 M.
+- En español, el más visto es «+60 DETALLES REALISTAS» (Guffi), con 3,2 M.
+
+Las listas también están saturadas, y sus miniaturas usan afirmaciones que no se ven en ninguna partida: cadáveres que se descomponen o barbas que crecen. Las descartamos (`FUENTES_Y_EVIDENCIAS.xlsx`, hoja «Descartes»).
+
+Lo que nos diferencia:
+
+1. **El Obsesiómetro.** Las 50 van en una escalera de cinco niveles, de «lo ves en tu primera hora» a «solo lo ve un obsesivo». El espectador sabe en qué punto está y cada nivel sube la apuesta. No es una lista plana.
+2. **Si no se ve, no entra.** Cada curiosidad se ve en una partida real publicada después del lanzamiento. Hay 48 con evidencia directa (A) y 2 corroboradas por varias fuentes (B).
+3. **Un bucle abierto.** El vídeo empieza con Jason tras 55.780 calorías y lo resuelve completo en el nº 22.
+4. **Mini experimentos** dentro de la lista: el scooter, el volquete, el tiroteo de una hora. Son de LazarBeam e IGN. «Testing Everything In GTA 6» (11,7 M) demuestra que las pruebas venden más que las listas.
+5. **Lo que en español casi nadie contó.** Por ejemplo, los guiños del final de la lista de IGN (Love Fist, Phil Cassidy, McClane) y el origen de la casa conspiranoica (la foto de 2021).
+
+## Prueba de aburrimiento
+
+| Tramo | Qué pasa | ¿Se cae el interés? | Qué lo sostiene |
+|---|---|---|---|
+| 0:00–0:23 | Jason en forma y con sobrepeso, lado a lado, en el fotograma 0. Promesa de las 50 y regla «si no se ve, no entra». Bucle abierto («lo de Jason, completo, en el nivel tres»). Portada | No | Imagen extrema e inmediata; cifra concreta; promesa clara en 13 s |
+| 0:23–1:45 | Nivel 1: interiores en el mapa, excavadoras, carretilla, scooter montaña abajo («Aguantó.»), avión, control del aeropuerto | Riesgo leve (arranque con datos) | Ráfaga de máquinas; primer remate cómico al 1:14; final con el arco de seguridad |
+| 1:45–2:51 | Ride Me, subirse atrás, autobuses, tren gratis | Riesgo leve (cuatro transportes seguidos) | Cada uno cierra con un giro: el veto, la casa rodante, el chofer que no frena, el salto fallido |
+| 2:51–3:26 | Gatear bajo las casas; el puente levadizo con la policía encima; el salto que no llega | No | El plano más espectacular del nivel cierra el capítulo |
+| 3:26–4:46 | Nivel 2: el pack como balón, papas con los dientes, la lata, el hombro, Focus, pantalla de carga, pelo, arreglar la casa, el lado de la cama | Riesgo (detalles pequeños seguidos) | Planos cortos (5–10 s), cambio de música y del medidor; la casa y Lucía como mini historia |
+| 4:46–5:20 | Nivel 3 abre con el bucle: 21 días, la aplicación de salud, el traje de baño, antes y después | No | Recompensa prometida en el segundo 0 |
+| 5:20–6:47 | Parabrisas, la caca del perro, el cuchillo, la foto y el cigarro, el agua, sirenas falsas, frenos al rojo, el volquete, la moto que vuelve | No | Humor físico en cada curiosidad; el «lo que acabas de ver» de la moto rompe el patrón |
+| 6:47–7:13 | Pareja invencible (una hora de tiroteo); llamada a suscribirse | Riesgo (llamada en mitad del vídeo) | Llega tras la prueba más extrema y dura 8 s, con la promesa de lo que viene |
+| 7:13–9:03 | Nivel 4, la letra pequeña: testículos de camión, lubricante, novela, «Key Lento», McClane, pistolero de RDR2, Love Fist, Phil Cassidy, huevo literal, la casa de 2021 | Riesgo (más referencias que acción) | Cada una es un «¿lo pillas?». Cierra una historia de cinco años (foto de 2021 → casa → tablero conspiranoico) |
+| 9:03–9:47 | Nivel 5: piel de naranja, rayones y vetas, tiza, ropa mojada, reflejo, reloj, sombras de peces | Riesgo (detalles mínimos) | El ritmo más rápido del vídeo (3–10 s cada uno) y planos de detalle; el reto «¿lo viste?» |
+| 9:47–10:23 | Aviso de spoiler y nº 50: la casa quemada, el dinero, Dolores cuidando sus huevos | No | Final con carga emocional; el aviso dura 11 s y deja tiempo para saltar |
+| 10:23–10:52 | Cierre: «¿Cuál te pareció el más obsesivo? ¿Y cuál nos faltó?»; pantalla final (20 s) | Riesgo (final) | Corto, con una pregunta abierta que invita a comentar |
+
+## Puntuación (1–10)
+
+| Criterio | Nota | Comentario |
+|---|---|---|
+| Gancho (primeros 30 s) | 9 | El antes y después de Jason en el fotograma 0, cifra concreta y bucle abierto resuelto en el 4:46 |
+| Progresión / escalada | 8 | Cinco niveles con medidor propio. Los niveles 4 y 5 tienen menos acción, pero el concepto lo pide: el premio es «verlo» |
+| Renovación del interés (cada 30–60 s) | 9 | Una curiosidad nueva cada ~12 s de media; un remate o giro en casi todas |
+| Variedad (estructura, montaje, música, tono) | 8 | Una música por nivel (synthpop, tropical, dembow, noir, misterio) y el medidor cambia de color. Mezcla de experimento, detalle, historia y reto; duración desigual según el valor de cada una |
+| Humor | 8 | «Aguantó.», la caca del perro, las sirenas falsas, el volquete, los testículos de camión |
+| Imagen | 8 | Solo partidas reales posteriores al lanzamiento; quedan tres elementos ajenos menores (ver límites) |
+| Sonido | 9 | Sonido de la partida en el 91 % del vídeo; −14 LUFS |
+| Veracidad | 10 | 48 A + 2 B; redacción prudente donde hacía falta (tabla abajo) |
+| Final | 8 | El nº 50 es el único spoiler y cierra con emoción; no es relleno |
+
+## Auditoría de contenido (punto 19)
+
+| Requisito | Cumple | Cómo se comprobó |
+|---|---|---|
+| Las 50 son diferentes, verificables y visualmente demostrables | Sí | Cada una tiene su plano propio con el detalle en pantalla. Fichas en `INVENTARIO_CURIOSIDADES.xlsx` |
+| No hay datos duplicados para llegar a 50 | Sí | Revisado contra el banco de 206 candidatos. Las parejas parecidas son distintas: «frenos al rojo» (uso) y «disco al rojo» (rueda perdida) van juntas en el nº 29; «rayones» y «vetas» en el nº 44 |
+| Cada hallazgo tiene fuente y contexto | Sí | `FUENTES_Y_EVIDENCIAS.xlsx`, hoja «Evidencia de los 50»: autor, enlace y segundo exacto |
+| Spoilers tratados con exactitud | Sí | Un solo spoiler (nº 50, final del capítulo 1). Va avisado en voz y en pantalla en el 9:47 y marcado en la descripción y en los capítulos |
+
+## Veracidad: de dónde sale cada dato concreto
+
+Fuente completa de las 50 en `INVESTIGACION/FUENTES_Y_EVIDENCIAS.xlsx`. Aquí, las cifras y afirmaciones que podrían discutirse:
+
+| Dato del guion | Se ve / se atribuye |
+|---|---|
+| Más de 1.500 interiores; los edificios en azul oscuro tienen interior | IGN, «11 Things…» (0:25), con el mapa en pantalla |
+| La carretilla levanta un auto, «cosa que en GTA 5 no podía» | Comparación de IGN, «99 Details» (6:48) |
+| Boleto de autobús de 3 dólares | IGN, «11 Things…» (2:30) |
+| 55.780 calorías («casi cincuenta y seis mil») en 21 días de juego | Cifra de IGN en el título y el vídeo de su prueba; contada como su prueba |
+| Lucía, una hora bajo el fuego de la policía sin un rasguño | «IGN lo comprobó»; no se afirma para todas las misiones |
+| Sirenas falsas, foto al desconocido, volquete que entierra | Contadas como pruebas de Tomo y LazarBeam, no como reglas («algunos», «a uno») |
+| «Key Lento» parodia «Key Largo» (1948) de Humphrey Bogart | Portada del DVD en pantalla (IGN 16:40); año de la película |
+| Love Fist, gira de 1986 | Póster en pantalla (IGN 18:20); la banda de GTA Vice City |
+| Flaco Hernández, pistolero de RDR2 | Libro en pantalla (IGN Short); personaje de Red Dead Redemption 2 |
+| La foto de 2021 en el remaster de San Andreas | IGN Short; hallazgo atribuido a Jared (comunidad GTA mapping) en la descripción |
+| El reloj de pie marca la hora del juego | Reloj y hora del juego en el mismo plano (IGN 17:17) |
+| McClane Ventilation y el huevo literal (evidencia B) | Gorra y almacén en pantalla; el huevo, confirmado por dos grabaciones de IGN |
+
+## Auditoría de entretenimiento (punto 19)
+
+| Requisito | Cumple | Nota |
+|---|---|---|
+| Los primeros segundos detienen el desplazamiento y cumplen la promesa | Sí | El antes y después de Jason en el fotograma 0; la promesa se cumple en el nº 22 |
+| No parece una exposición ni una lista mecánica | Sí | Medidor por niveles, bucle abierto, mini historias (la casa de Lucía, la casa de 2021, Dolores), remates |
+| Variedad real de estructura, montaje, música y tono | Sí | Una música por nivel; curiosidades de 3 s a 33 s |
+| Mejores momentos distribuidos; el final no es relleno | Sí | Scooter (1:14), puente (3:00), calorías (4:46), volquete (6:24), moto (6:36), casa de 2021 (8:31), Dolores (10:11) |
+| Recompensas frecuentes y conclusión satisfactoria | Sí | Una curiosidad cada ~12 s; cierre con el nº 50 y pregunta abierta |
+
+## Auditoría técnica (punto 19)
+
+Detalle de la voz en `CONTROL_VOZ_WER.md`.
+
+| Requisito | Resultado |
+|---|---|
+| Voz y guion ≥ 99,8 % | WER final 0,000 % en 1.557 palabras (coincidencia 100 %). La misma voz femenina latinoamericana del canal |
+| Subtítulos sincronizados con el audio final | 166 subtítulos generados de la narración final. Texto idéntico al guion (0 diferencias en 1.556 palabras); máximo 42 caracteres por línea |
+| Sin congelados, tirones, saltos atrás ni duplicados involuntarios | **Planos:** 158 de partida, con 0 destellos y 0 planos más largos que su material (revisado sobre la tabla de montaje real). **Congelados:** en el MP4, `freezedetect` (≥ 0,5 s) solo encuentra los intencionados (ver límites). **Negros:** 0 (`blackdetect`). **Repetidos:** con `mpdecimate`, en la acción hay como mucho 1–2 fotogramas repetidos seguidos, siempre en planos casi quietos. Las rachas de 3 o más están solo en la foto fija de 2021 (nº 42) y en el Short de IGN del libro de RDR2 (nº 38), que ya viene así de origen: 149 fotogramas distintos en 8 s a 59,94 fps. **Saltos atrás:** dentro de un plano no hay ninguno. Los tres planos del gancho (Jason, el nido, los peces) se vuelven a ver en su curiosidad: es el avance |
+| 30 fps sin inventar fotogramas | 30 fps constantes: 19.569 fotogramas en 10:52,3. El material de 59,94 fps se pasó a 30 sin interpolar. No se generó ningún fotograma |
+| H.264, AAC, niveles de audio, exportación probada | **Vídeo:** 1920×1080, H.264 High, yuv420p, ~7,6 Mb/s. **Audio:** AAC LC, 48 kHz, estéreo, 201 kb/s. **Sonoridad:** −14,0 LUFS integrados, pico real −0,7 dBTP, LRA 5,8 LU. **Voz frente al resto mientras habla** (tramos de 0,1 s): mediana 24,5 dB y percentil 5 13,5 dB por encima de música + efectos + juego. El sonido de la partida queda 35,3 dB por debajo (mediana) y suena en el 91 % del vídeo. **Exportación:** el MP4 se decodificó entero sin errores (ffmpeg) |
+| Cero créditos visuales en el vídeo | Ningún rótulo «Clip: @…», cámara de creador ni título ajeno. Las cámaras de LazarBeam, Kreek y Tomo se recortaron o se evitaron. Los créditos están en la descripción y en el comentario fijado (`FUENTES_Y_CREDITOS.txt`) |
+
+## Límites conocidos (dicho con claridad)
+
+- **Tres elementos ajenos que se quedaron en la imagen.** No son créditos, pero tampoco son nuestros:
+  - El gancho (0:00–0:05) usa la comparación en pantalla partida de IGN, antes y después.
+  - En el nº 17 (4:03) se ve durante 1 s una flecha blanca de IGN que señala al policía en azul.
+  - En el nº 42 (8:33–8:38), la foto de 2021 aparece enmarcada por IGN.
+
+  Se mantuvieron porque son la prueba visual del dato.
+- **Congelados intencionados:** son tarjetas gráficas o imágenes fijas, no errores de render.
+  - La lista «Ride Me» (1:53–1:56).
+  - La foto de 2021 enmarcada (8:34–8:37).
+  - El aviso de spoiler (9:48–9:57).
+
+  La portada y la pantalla final llevan animación.
+- **Nº 38 (el libro de RDR2):** el Short de IGN tiene poco movimiento de origen (una mano que sostiene un libro). Se ve «a saltitos» en algunos momentos porque así está grabado; no se inventaron fotogramas.
+- **Nº 17:** la frase «al apuntar, marca en amarillo dónde herir» suena sobre el final del plano del auto; el plano del apuntado (con los puntos en rojo) llega en el 4:07.
+- **Nº 19 → nº 20:** solo 0,27 s de pausa entre las dos frases. Se nota rápido, pero se entiende.
+- **Nº 50:** dentro de la misma grabación de IGN, el plano salta hacia delante (de 322,8 s a 335,0 s) en el 10:06. Cae justo en el cambio de frase («Pero no está prohibido.» → «Si esquivas…») y se ve como un corte normal.
+- **Duración 10:52:** sin objetivo de duración por indicación del propietario. Cada curiosidad dura lo que necesita (de 3 s a 33 s).
+- **Shorts:** en espera por indicación del propietario. No se ha producido ninguno.
+- **Publicación:** no puedo subir el vídeo a YouTube. La subida, la miniatura, la prueba A/B y el comentario fijado son manuales (`TITULO_Y_DESCRIPCION.txt` y `PLAN_PUBLICACION_Y_MEDICION.md`).
