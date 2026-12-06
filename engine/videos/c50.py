@@ -147,7 +147,7 @@ beat("Esto es lo que le pasa a Jason después de comer casi cincuenta y seis mil
      sb=dict(accion="Jason en forma y Jason con sobrepeso, lado a lado (prueba de IGN); después, Jason se mira la barriga", plano="Pantalla partida del original",
              camara="Acercamiento lento", sonido="Golpe + voz", transicion="Entrada en seco", objetivo="Gancho: transformación real en 3 s"))
 beat("Es una de las cincuenta cosas de GTA 6 que vas a ver hoy, de la más obvia a la que solo encuentra un obsesivo.", id="o2",
-     mus=("tension", 2), tono="animada", hold=0.1, shots=SEQ((I, 93.5, 97.5), ("vcKreekPoop", 4.14, 6.28), (Q, 1148.0, 1153.0)),
+     mus=("tension", 2), tono="animada", hold=0.1, shots=SEQ((I, 93.5, 97.5), ("vcKreekPoop", 11.3, 13.45), (Q, 1148.0, 1153.0)),
      sfx=[(0.0, "whoosh", 0.3)],
      sb=dict(accion="El puente levadizo se abre con la policía encima; un perro y su bolsa; el nido en lo alto de la torre",
              plano="Tres planos rápidos", sonido="Voz + juego + música en subida", objetivo="Promesa: 50 cosas en escalera de obsesión"))
@@ -287,14 +287,14 @@ it(23, "La canasta que rompe tu propio parabrisas", 3, [
 ])
 it(24, "Puedes recoger la caca de tu perro (y lanzarla)", 3, [
     ("Cuando tu perro hace sus necesidades, puedes recogerlas con una bolsa… o lanzárselas a una bañista, como hizo {KreekCraft|Krík Kraft}.",
-     [("vcKreekPoop", 4.14, 6.28), ("vcKreekPoop", 6.37, 8.75), ("vcKreekPoop", 10.01, 13.72)], "Perro en la playa; la bolsa vuela hacia una bañista", dict(plano="Clip de KreekCraft sin su cámara", hold=-0.05)),
+     [("vcKreekPoop", 2.31, 3.38), ("vcKreekPoop", 6.37, 9.92), ("vcKreekPoop", 10.01, 13.5)], "Perro en la playa; la bolsa vuela hacia una bañista", dict(plano="Clip de KreekCraft sin su cámara", hold=-0.05)),
 ])
 it(25, "Un cuchillo lanzado abre una puerta", 3, [
     ("Lanza un cuchillo a una puerta y se queda clavado… o la abre de golpe.", [(Q, 916.5, 922.5)], "Lucía lanza un cuchillo y la puerta se abre"),
 ])
 it(26, "Hazle una foto a un desconocido…", 3, [
     ("A algunos no les gusta salir en tus fotos. Tomo fotografió a este señor, que le tiró el cigarro… "
-     "y en la siguiente foto lo captó a punto de soltarle un puñetazo.", [("vcTomoPho", 3.15, 12.85)],
+     "y en la siguiente foto lo captó a punto de soltarle un puñetazo.", [("vcTomoPho", 3.22, 12.85)],
      "Foto a un desconocido; le lanza el cigarro; segunda foto con el puño en alto", dict(plano="Clip de Tomo sin su cámara", hold=0.0)),
 ])
 it(27, "Cuanto más alto lo lanzas, más salpica", 3, [
@@ -305,7 +305,7 @@ it(27, "Cuanto más alto lo lanzas, más salpica", 3, [
 ])
 it(28, "Sirenas de mentira", 3, [
     ("Con sirenas en un vehículo que no es de la policía, Tomo consiguió que los autos le abrieran paso… "
-     "hasta que la policía de verdad se dio cuenta.", [("vcTomoSir", 2.21, 12.0)], "De noche, los autos se apartan; una patrulla reacciona",
+     "hasta que la policía de verdad se dio cuenta.", [("vcTomoSir", 2.21, 9.05), ("vcTomoSir", 10.9, 11.95), ("vcTomoSir", 12.15, 13.5)], "De noche, los autos se apartan; una patrulla reacciona",
      dict(plano="Clip de Tomo sin su cámara")),
 ])
 it(29, "El disco de freno al rojo", 3, [
