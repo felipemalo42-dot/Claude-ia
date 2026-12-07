@@ -4,16 +4,16 @@ Audio comprobado: `trabajo/narracion_original.wav` (narración final, la misma q
 
 | Medida | Resultado |
 |---|---|
-| Palabras del guion | 160 |
+| Palabras del guion | 159 |
 | Errores (por frase; una palabra es error si la fallan los dos reconocedores) | 0 |
 | **WER final** | **0.000%** (coincidencia 100.000%) |
-| WER solo con Parakeet TDT v3 | 0.625% (1 errores) |
-| WER solo con Whisper small | 4.375% (7 errores) |
-| WER en bloques de ~20 s (uniones entre tomas) | 0.000% (0 errores en 160 palabras, 4 bloques) |
+| WER solo con Parakeet TDT v3 | 0.629% (1 errores) |
+| WER solo con Whisper small | 5.031% (8 errores) |
+| WER en bloques de ~20 s (uniones entre tomas) | 0.000% (0 errores en 159 palabras, 4 bloques) |
 | Términos clave no reconocidos por ningún reconocedor | 0 |
 | Tomas solapadas | 0 |
 | Tomas que terminan de golpe con voz | 0 |
-| Voz frente a música y efectos | voz por encima de música + efectos mientras hay voz: mediana 22.5 dB · percentil 5 8.1 dB · mínimo 1.3 dB (122 ventanas de 0,5 s) |
+| Voz frente a música y efectos | voz por encima de música + efectos mientras hay voz: mediana 22.1 dB · percentil 5 8.4 dB · mínimo -3.9 dB (122 ventanas de 0,5 s) |
 
 Objetivo del encargo: WER ≤ 0,2 % (coincidencia ≥ 99,8 %). Resultado: **CUMPLE**.
 
@@ -24,11 +24,10 @@ Ninguna: las dos transcripciones coinciden con el guion en todas las frases o al
 ## Igualdades que no cuentan como error
 
 Homófonos del español latinoamericano (misma pronunciación, otra ortografía en la transcripción):
-- 14.52 s · «perros» = «peros»
+- 15.59 s · «perros» = «peros»
 
 Uniones o separaciones de palabras (la separación entre palabras no se oye):
-- 9.63 s · «si no» = «sino»
-- 55.22 s · «grasa al» = «grasal»
+- 56.28 s · «grasa al» = «grasal»
 
 ## Términos clave
 
@@ -38,7 +37,7 @@ Todos los nombres propios, cifras y términos de GTA del guion los reconoce al m
 
 | Desde | Hasta | Palabras | Errores Parakeet | Errores Whisper | Errores (mejor) | Detalle |
 |---|---|---|---|---|---|---|
-| 0.1 | 19.47 | 40 | 0 | 1 | 0 |  |
-| 19.15 | 38.39 | 45 | 1 | 0 | 0 |  |
-| 38.45 | 55.02 | 31 | 1 | 2 | 0 |  |
-| 55.02 | 72.55 | 44 | 0 | 0 | 0 |  |
+| 0.1 | 20.54 | 39 | 0 | 1 | 0 |  |
+| 20.21 | 39.45 | 45 | 1 | 0 | 0 |  |
+| 39.52 | 56.08 | 31 | 0 | 2 | 0 |  |
+| 56.08 | 73.62 | 44 | 0 | 0 | 0 |  |
