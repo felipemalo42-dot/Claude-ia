@@ -287,7 +287,7 @@ it(23, "La canasta que rompe tu propio parabrisas", 3, [
 ])
 it(24, "Puedes recoger la caca de tu perro (y lanzarla)", 3, [
     ("Cuando tu perro hace sus necesidades, puedes recogerlas con una bolsa… o lanzárselas a una bañista, como hicimos nosotros.",
-     [("vcKreekPoop", 2.31, 3.38), ("vcKreekPoop", 6.37, 9.92), ("vcKreekPoop", 10.01, 13.5)], "Perro en la playa; la bolsa vuela hacia una bañista", dict(plano="Clip de KreekCraft sin su cámara", hold=-0.05)),
+     [("vcKreekPoop", 2.28, 3.58), ("vcKreekPoop", 4.06, 5.33), ("vcKreekPoop", 7.3, 9.92), ("vcKreekPoop", 10.01, 13.5)], "Lucía se agacha junto al patinete; camino a la playa; la bolsa vuela hacia una bañista", dict(plano="Clip de KreekCraft sin su cámara", hold=-0.05)),
 ])
 it(25, "Un cuchillo lanzado abre una puerta", 3, [
     ("Lanza un cuchillo a una puerta y se queda clavado… o la abre de golpe.", [(Q, 916.5, 922.5)], "Lucía lanza un cuchillo y la puerta se abre"),
@@ -295,7 +295,7 @@ it(25, "Un cuchillo lanzado abre una puerta", 3, [
 it(26, "Hazle una foto a un desconocido…", 3, [
     ("A algunos no les gusta salir en tus fotos. Fotografiamos a este señor, que nos tiró el cigarro… "
      "y en la siguiente foto lo captamos a punto de soltarnos un puñetazo.", [("vcTomoPho", 3.22, 12.85)],
-     "Foto a un desconocido; le lanza el cigarro; segunda foto con el puño en alto", dict(plano="Clip de Tomo sin su cámara", hold=0.0)),
+     "Foto a un desconocido; le lanza el cigarro; segunda foto con el puño en alto (la imagen se congela: es «la foto»)", dict(plano="Clip de Tomo sin su cámara", hold=0.0, freeze_end=True)),
 ])
 it(27, "Cuanto más alto lo lanzas, más salpica", 3, [
     ("El agua es otra liga. La lluvia hace ondas que se cruzan entre sí…", [(Q, 771.5, 776.8)], "Lluvia sobre el agua"),
@@ -305,8 +305,8 @@ it(27, "Cuanto más alto lo lanzas, más salpica", 3, [
 ])
 it(28, "Sirenas de mentira", 3, [
     ("Con sirenas en un vehículo que no es de la policía, conseguimos que los autos nos abrieran paso… "
-     "hasta que la policía de verdad se dio cuenta.", [("vcTomoSir", 2.21, 9.05), ("vcTomoSir", 10.9, 11.95), ("vcTomoSir", 12.15, 13.5)], "De noche, los autos se apartan; una patrulla reacciona",
-     dict(plano="Clip de Tomo sin su cámara")),
+     "hasta que la policía de verdad se dio cuenta.", [("vcTomoSir", 2.21, 9.17), ("vcTomoSir", 10.72, 11.95), ("vcTomoSir", 12.15, 13.5)], "De noche, los autos se apartan; una patrulla reacciona",
+     dict(plano="Clip de Tomo sin su cámara", hold=0.15)),
 ])
 it(29, "El disco de freno al rojo", 3, [
     ("Los frenos se calientan y brillan si abusas de ellos.", [(Q, 256.5, 262.0)], "Auto azul frenando en la autopista"),
@@ -481,7 +481,10 @@ if os.path.exists(_TL):
                 _b["shots"] = _shots_of(_b, segs)
             _b["shots"] = [s_ for k_, s_ in enumerate(_b["shots"]) if k_ == 0 or s_.get("anchor") or s_.get("dt", 0) < _d - 0.25]
             _xs = [s_ for s_ in _b["shots"] if s_["src"].startswith("x:")]
-            if _xs and not any(s_.get("anchor") for s_ in _xs) and not any(s_.get("end_at") for s_ in _xs):
+            if _xs and _b.get("freeze_end"):   # congelado deliberado al final del beat («la foto»): el clip no da más material limpio
+                _s = _xs[-1]; _v, _t = _s["src"][2:].split("@"); _s["freeze"] = round(max(0.3, _avail(_v, float(_t)) - 0.2), 2)
+                _rep.append(f"CONGELADO {_b.get('id')}: el último plano se congela a los {_s['freeze']:.2f} s (deliberado)")
+            if _xs and not _b.get("freeze_end") and not any(s_.get("anchor") for s_ in _xs) and not any(s_.get("end_at") for s_ in _xs):
                 _s = _xs[-1]; _v, _t = _s["src"][2:].split("@"); _av = _avail(_v, float(_t))
                 if _s.get("dt", 0) + _av < _d - 0.05:
                     _rep.append(f"FALTA IMAGEN {_b.get('id')}: dura {_d:.2f} s, imagen hasta {_s.get('dt', 0) + _av:.2f} s (faltan {_d - _s.get('dt', 0) - _av:.2f} s)")
