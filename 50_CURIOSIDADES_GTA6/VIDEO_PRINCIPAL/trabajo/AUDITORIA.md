@@ -1,6 +1,6 @@
 # Auditoría — «50 detalles de GTA 6, del más obvio al más obsesivo»
 
-Vídeo: `VIDEO_FINAL.mp4` (10:52). Auditoría del punto 19 del documento maestro: contenido, entretenimiento y técnica. La auditoría de los cinco Shorts está al final de este documento.
+Vídeo: `VIDEO_FINAL.mp4` (10:50). Auditoría del punto 19 del documento maestro: contenido, entretenimiento y técnica. La auditoría de los cinco Shorts está al final de este documento.
 
 ## Por qué esta idea
 
@@ -95,10 +95,10 @@ Detalle de la voz en `CONTROL_VOZ_WER.md`.
 | Requisito | Resultado |
 |---|---|
 | Voz y guion ≥ 99,8 % | WER final 0,000 % en 1.557 palabras (coincidencia 100 %). La misma voz femenina latinoamericana del canal |
-| Subtítulos sincronizados con el audio final | 166 subtítulos generados de la narración final. Texto idéntico al guion (0 diferencias en 1.556 palabras); máximo 42 caracteres por línea |
+| Subtítulos sincronizados con el audio final | 166 subtítulos generados de la narración final. Texto idéntico al guion (0 diferencias en 1.549 palabras); máximo 42 caracteres por línea |
 | Sin congelados, tirones, saltos atrás ni duplicados involuntarios | **Planos:** 158 de partida, con 0 destellos y 0 planos más largos que su material (revisado sobre la tabla de montaje real). **Congelados:** en el MP4, `freezedetect` (≥ 0,5 s) solo encuentra los intencionados (ver límites). **Negros:** 0 (`blackdetect`). **Repetidos:** con `mpdecimate`, en la acción hay como mucho 1–2 fotogramas repetidos seguidos, siempre en planos casi quietos. Las rachas de 3 o más están solo en la foto fija de 2021 (nº 42) y en el Short de IGN del libro de RDR2 (nº 38), que ya viene así de origen: 149 fotogramas distintos en 8 s a 59,94 fps. **Saltos atrás:** dentro de un plano no hay ninguno. Los tres planos del gancho (Jason, el nido, los peces) se vuelven a ver en su curiosidad: es el avance |
-| 30 fps sin inventar fotogramas | 30 fps constantes: 19.569 fotogramas en 10:52,3. El material de 59,94 fps se pasó a 30 sin interpolar. No se generó ningún fotograma |
-| H.264, AAC, niveles de audio, exportación probada | **Vídeo:** 1920×1080, H.264 High, yuv420p, ~7,6 Mb/s. **Audio:** AAC LC, 48 kHz, estéreo, 201 kb/s. **Sonoridad:** −14,0 LUFS integrados, pico real −0,7 dBTP, LRA 5,8 LU. **Voz frente al resto mientras habla** (tramos de 0,1 s): mediana 24,5 dB y percentil 5 13,5 dB por encima de música + efectos + juego. El sonido de la partida queda 35,3 dB por debajo (mediana) y suena en el 91 % del vídeo. **Exportación:** el MP4 se decodificó entero sin errores (ffmpeg) |
+| 30 fps sin inventar fotogramas | 30 fps constantes: 19.527 fotogramas en 10:50,9. El material de 59,94 fps se pasó a 30 sin interpolar. No se generó ningún fotograma |
+| H.264, AAC, niveles de audio, exportación probada | **Vídeo:** 1920×1080, H.264 High, yuv420p, ~7,6 Mb/s. **Audio:** AAC LC, 48 kHz, estéreo, 201 kb/s. **Sonoridad:** −14,0 LUFS integrados, pico real −0,7 dBTP, LRA 6,0 LU. **Voz frente al resto mientras habla** (tramos de 0,1 s con voz): mediana 24,2 dB y percentil 5 10,5 dB por encima de música + efectos + juego. El sonido de la partida queda 34,7 dB por debajo (mediana) y suena en el 91 % del vídeo. **Exportación:** el MP4 se decodificó entero sin errores (ffmpeg) |
 | Cero créditos visuales en el vídeo | Ningún rótulo «Clip: @…», cámara de creador ni título ajeno. Las cámaras de LazarBeam, Kreek y Tomo se recortaron o se evitaron. Los créditos están en la descripción y en el comentario fijado (`FUENTES_Y_CREDITOS.txt`) |
 
 ## Límites conocidos (dicho con claridad)
@@ -110,15 +110,18 @@ Detalle de la voz en `CONTROL_VOZ_WER.md`.
 
   Se mantuvieron porque son la prueba visual del dato.
 - **Congelados intencionados:** son tarjetas gráficas o imágenes fijas, no errores de render.
-  - La lista «Ride Me» (1:53–1:56).
-  - La foto de 2021 enmarcada (8:34–8:37).
-  - El aviso de spoiler (9:48–9:57).
+  - La lista «Ride Me» (1:52–1:55).
+  - La foto de 2021 enmarcada (8:33–8:36).
+  - El aviso de spoiler (9:47–9:57).
+  - **Nº 26 (5:47–5:49), nuevo:** el último plano se queda quieto en el momento del puñetazo mientras sigue el acercamiento lento. Es «la foto» de la que habla la voz. Hacía falta porque la frase en primera persona es 1,8 s más larga y el clip no tiene más material limpio: después vienen el rótulo y el filtro rojo del creador. Como la imagen sigue acercándose, `freezedetect` no lo marca.
 
   La portada y la pantalla final llevan animación.
 - **Nº 38 (el libro de RDR2):** el Short de IGN tiene poco movimiento de origen (una mano que sostiene un libro). Se ve «a saltitos» en algunos momentos porque así está grabado; no se inventaron fotogramas.
 - **Nº 17:** la frase «al apuntar, marca en amarillo dónde herir» suena sobre el final del plano del auto; el plano del apuntado (con los puntos en rojo) llega en el 4:06.
 - **Nº 19 → nº 20:** solo 0,27 s de pausa entre las dos frases. Se nota rápido, pero se entiende.
 - **Nº 50:** dentro de la misma grabación de IGN, el plano salta hacia delante (de 322,8 s a 335,0 s) en el 10:04. Cae justo en el cambio de frase («Pero no está prohibido.» → «Si esquivas…») y se ve como un corte normal.
+- **Voz en primera persona (cambio de esta versión):** la narración ya no nombra a ningún creador. Donde antes decía «IGN lo comprobó» o «Tomo consiguió», ahora dice «lo comprobamos», «conseguimos», «fotografiamos» o «lo probamos». Los créditos de cada partida siguen en la descripción y en el comentario fijado. Al alargarse esas frases, los nº 24, 26 y 28 necesitaron más imagen. En el nº 24 entra un plano de Lucía agachándose junto al patinete, en el nº 28 las tomas llegan hasta justo antes de los fundidos a negro y el nº 26 se resolvió con el congelado de arriba.
+- **Nº 48 (9:32), corregido:** el plano empieza en el reloj de pie, sin los 2 s de calle que tenía antes.
 - **Duración 10:50:** sin objetivo de duración por indicación del propietario. Cada curiosidad dura lo que necesita (de 3 s a 33 s).
 - **Shorts:** auditados en su propia sección, al final.
 - **Publicación:** no puedo subir el vídeo a YouTube. La subida, la miniatura, la prueba A/B y el comentario fijado son manuales (`TITULO_Y_DESCRIPCION.txt` y `PLAN_PUBLICACION_Y_MEDICION.md`).

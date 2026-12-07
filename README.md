@@ -11,7 +11,7 @@ Cada carpeta lleva el vídeo, la miniatura (los largos), los subtítulos y `TITU
 | `VIDEO_LARGO_5_GTA6_FINALES` | Todos los finales de GTA 6 explicados (y cómo conseguir el bueno) ⚠️ SPOILERS | 10:15 |
 | `VIDEO_LARGO_6_GTA6_VIEJOS_PROTAGONISTAS` | Niko Bellic está en GTA 6… y no es el único ⚠️ SPOILERS | 10:00 |
 | `VIDEO_LARGO_7_GTA6_ANIMALES` | Los animales más raros de GTA 6 (y su historia real) 🐊 | 9:10 |
-| `50_CURIOSIDADES_GTA6/VIDEO_PRINCIPAL` | 50 detalles de GTA 6, del más obvio al más obsesivo (el nº 50 es spoiler del capítulo 1) | 10:52 |
+| `50_CURIOSIDADES_GTA6/VIDEO_PRINCIPAL` | 50 detalles de GTA 6, del más obvio al más obsesivo (el nº 50 es spoiler del capítulo 1) | 10:50 |
 
 Los `VIDEO_FINAL.mp4` de los vídeos largos están en Git LFS.
 
