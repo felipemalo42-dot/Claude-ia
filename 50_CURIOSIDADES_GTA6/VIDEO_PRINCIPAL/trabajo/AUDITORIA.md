@@ -1,6 +1,6 @@
 # Auditoría — «50 detalles de GTA 6, del más obvio al más obsesivo»
 
-Vídeo: `VIDEO_FINAL.mp4` (10:52). Auditoría del punto 19 del documento maestro: contenido, entretenimiento y técnica. La auditoría de Shorts no aplica todavía: los cinco Shorts están **en espera** por indicación del propietario.
+Vídeo: `VIDEO_FINAL.mp4` (10:52). Auditoría del punto 19 del documento maestro: contenido, entretenimiento y técnica. La auditoría de los cinco Shorts está al final de este documento.
 
 ## Por qué esta idea
 
@@ -120,5 +120,47 @@ Detalle de la voz en `CONTROL_VOZ_WER.md`.
 - **Nº 19 → nº 20:** solo 0,27 s de pausa entre las dos frases. Se nota rápido, pero se entiende.
 - **Nº 50:** dentro de la misma grabación de IGN, el plano salta hacia delante (de 322,8 s a 335,0 s) en el 10:06. Cae justo en el cambio de frase («Pero no está prohibido.» → «Si esquivas…») y se ve como un corte normal.
 - **Duración 10:52:** sin objetivo de duración por indicación del propietario. Cada curiosidad dura lo que necesita (de 3 s a 33 s).
-- **Shorts:** en espera por indicación del propietario. No se ha producido ninguno.
+- **Shorts:** auditados en su propia sección, al final.
 - **Publicación:** no puedo subir el vídeo a YouTube. La subida, la miniatura, la prueba A/B y el comentario fijado son manuales (`TITULO_Y_DESCRIPCION.txt` y `PLAN_PUBLICACION_Y_MEDICION.md`).
+
+## Auditoría de los Shorts (punto 19)
+
+Cinco Shorts en `SHORT_01` a `SHORT_05`. Cada carpeta tiene `SHORT_FINAL.mp4`, `PORTADA.png`, `SUBTITULOS.srt`, `TITULO_Y_DESCRIPCION.txt` (título, descripción con créditos y comentario fijado) y `trabajo/` (narración, guion con tiempos y control de voz).
+
+### Contenido: cada uno es una pieza propia, no un recorte
+
+| Short | Curiosidad | Función | Gancho (primer segundo) | Por qué no es un recorte del largo | Promesa del final → dónde la cumple el largo |
+|---|---|---|---|---|---|
+| SHORT_01 | nº 22 (calorías) | Antes y después con giro | Jason con sobrepeso se mira la barriga | El largo resume el experimento en cuatro frases; el Short cuenta los 21 días con lo que el largo no tiene: el atracón del día 1, el giro (sin querer hacía cardio), el escúter por la autopista y los batidos | «El antes y el después, lado a lado, abren el video relacionado» → es literalmente la apertura del largo |
+| SHORT_02 | nº 4 (el escúter en la montaña) | Mini experimento | Al borde de la cima, la pregunta: ¿se sobrevive? | El largo lo cuenta en tres frases; el Short es el experimento entero: hipótesis, subida entre nubes, cuenta atrás, caída solo con el sonido del juego y veredicto | «Esto es el nivel uno… y llegan hasta lo que solo ve un obsesivo» → el largo sube del nivel 1 al 5 |
+| SHORT_03 | nº 42 (la casa de la foto de 2021) | Microhistoria / misterio | El tablero «IT'S A SIMULATION» | Misma casa y mismo tablero que el nº 42, pero con las notas traducidas en pantalla, planos de apoyo propios (el autobús, el tren, la policía) y un remate que el largo no tiene: el crimen sube… ¿será porque tú empezaste a jugar? | «¿Y si el del tablero tiene razón?» → el nº 42 y el resto del nivel 4 («la letra pequeña») |
+| SHORT_04 | nº 49 (la sombra de los peces) | Reto «¿lo ves?» | Agua clara y la pregunta «¿lo encuentras?» | El largo da la respuesta en una frase; el Short la convierte en reto: pregunta, dos pistas fáciles, segunda mirada con cuenta atrás y respuesta | «Nivel cinco: solo lo ve un obsesivo. ¿Lo viste?» → el nivel 5 del largo, con más detalles de ese tipo |
+| SHORT_05 | nº 12 (el puente levadizo) | Sorpresa visual y truco | Lucía sube por el tablero inclinado y cruza el hueco sobre el agua | Mismo puente que el nº 12 y parte del mismo material, montado de otra forma: gancho propio (la subida por el hueco), orden cómo se hace / para qué sirve / para qué lo usan otros, y el salto en superdeportivo, un clip que el largo no usa | «El puente se abre con las patrullas encima» → el largo lo enseña en 16:9, con las patrullas a la vista, en su apertura y en el nº 12 (más un segundo salto, de noche, que no llega) |
+
+Ninguna curiosidad se repite entre Shorts. Ningún Short nombra en la voz a los autores del gameplay: la voz habla en primera persona («lo probamos», «quisimos ver», «nuestro veredicto»). Los créditos van solo en la descripción y en el comentario fijado. En pantalla no hay ningún crédito, cámara de creador ni rótulo ajeno.
+
+### Técnica
+
+| Short | Duración | Formato | Sonoridad | Voz (WER final) | Congelados ≥ 0,5 s | Negros |
+|---|---|---|---|---|---|---|
+| SHORT_01 | 1:16 (75,8 s) | 1080×1920, 30 fps, H.264 + AAC 48 kHz | −14,0 LUFS, pico −1,3 dBFS | 0,000 % | Solo en la tarjeta final (desde 73,5 s) | 0 |
+| SHORT_02 | 0:57 (57,0 s) | igual | −14,0 LUFS, pico −0,9 dBFS | 0,000 % | Solo en la tarjeta final (desde 48,2 s) | 0 |
+| SHORT_03 | 0:58 (57,5 s) | igual | −14,0 LUFS, pico −1,4 dBFS | 0,000 % | Solo en la tarjeta final (desde 54,3 s) | 0 |
+| SHORT_04 | 0:45 (45,5 s) | igual | −14,0 LUFS, pico −1,0 dBFS | 0,000 % | Solo en la tarjeta final (desde 35,0 s) | 0 |
+| SHORT_05 | 0:39 (39,5 s) | igual | −14,0 LUFS, pico −1,2 dBFS | 0,000 % | Solo en la tarjeta final (desde 32,1 s) | 0 |
+
+- **Voz:** la misma voz femenina del canal y del largo. WER final 0,000 % en los cinco (detalle en `trabajo/CONTROL_VOZ_WER.md` de cada uno). Voz por encima de música + efectos + juego mientras habla: mediana de 19,7 dB (SHORT_05) a 22,4 dB (SHORT_02).
+- **Subtítulos:** `SUBTITULOS.srt` sale de la narración final de cada Short.
+- **Planos:** el validador de montaje da 0 problemas en los cinco: ningún plano es más largo que su material continuo, ninguno cruza un corte detectado en el vídeo de origen y no hay material repetido sin querer. Además se revisaron a mano el primer y el último fotograma de cada plano (81 planos de partida) para buscar cámaras de creador o rótulos ajenos que el detector de cortes no ve en los fundidos.
+- **Congelados:** los que detecta `freezedetect` (≥ 0,5 s) están todos en la tarjeta final del «Vídeo relacionado», que es un gráfico. En la parte de partida no hay ninguno.
+
+### Límites de los Shorts (dicho con claridad)
+
+- **SHORT_01 dura 75,8 s.** Pasa de los 35–60 s pedidos a propósito: son 21 días con un giro en medio y un remate, y a 60 s se perdía uno de los dos. Está dentro del máximo de 90 s y YouTube acepta Shorts de hasta 3 minutos.
+- **SHORT_01, corregido antes de entregar:** en el render anterior se veían 0,3 s de la cámara del presentador al empezar el día 1 (un fundido que el detector de cortes no marcó). El plano empieza ahora después del fundido, y por eso se revisaron a mano los bordes de todos los planos de los cinco Shorts.
+- **SHORT_01, voz:** en una ventana de 0,5 s (56,0 s) la cola de una frase queda 3,9 dB por debajo del efecto que marca «Día veintiuno». Es el final de la palabra, no una palabra entera; la transcripción automática reconoce la frase completa.
+- **SHORT_03:** tres planos de apoyo (el autobús, el tren sobre el puente y la policía que entra en la casa) vienen de otra partida de IGN e ilustran las notas del tablero; no son de esa casa. El remate con la policía se ve entero, en una sola toma.
+- **SHORT_04:** el plano del gancho se repite una vez a propósito, con el rótulo «OTRA VEZ» y una cuenta atrás. Es el reto («vuelve a mirar el agua»), no un error. El validador solo admite esa repetición porque está marcada y rotulada.
+- **SHORT_05:** comparte parte del material con el nº 12 del largo (la caseta, el panel, el tablero que se levanta). Lo nuevo es el montaje, el gancho y el salto en superdeportivo. En una ventana de 0,5 s (29,0 s) la música de la tarjeta final entra sobre la cola de «canal» (−2,3 dB). La palabra se entiende y la transcripción automática la reconoce.
+- **Mismas partidas que el largo:** cada Short usa la misma fuente que su curiosidad en el largo, porque es la prueba visual del dato. Ninguno copia un tramo montado del largo: todos son recortes verticales nuevos con su propio orden y su propia voz.
+- **Publicación:** no puedo subir los Shorts ni elegir su «Vídeo relacionado» en YouTube Studio. Eso, y fijar el comentario, es manual. El calendario está en `PLAN_PUBLICACION_Y_MEDICION.md`.

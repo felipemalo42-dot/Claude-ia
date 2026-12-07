@@ -15,7 +15,15 @@ Cada carpeta lleva el vídeo, la miniatura (los largos), los subtítulos y `TITU
 
 Los `VIDEO_FINAL.mp4` de los vídeos largos están en Git LFS.
 
-`50_CURIOSIDADES_GTA6/` sigue la estructura del documento maestro: `VIDEO_PRINCIPAL/` (vídeo, miniatura, guion .docx, narración, subtítulos, título y descripción, fuentes y créditos; auditoría y controles en `trabajo/`) e `INVESTIGACION/` (inventario de curiosidades, fuentes y evidencias, matriz de competencia y storyboard). Sus cinco Shorts están en espera.
+`50_CURIOSIDADES_GTA6/` sigue la estructura del documento maestro: `VIDEO_PRINCIPAL/` (vídeo, miniatura, guion .docx, narración, subtítulos, título y descripción, fuentes y créditos; auditoría y controles en `trabajo/`) e `INVESTIGACION/` (inventario de curiosidades, fuentes y evidencias, matriz de competencia y storyboard). Sus cinco Shorts están en `SHORT_01` a `SHORT_05`. Cada uno es una pieza propia sobre una curiosidad distinta, con «Vídeo relacionado» hacia el largo:
+
+| Carpeta | Short | Duración |
+|---|---|---|
+| `50_CURIOSIDADES_GTA6/SHORT_01` | Así quedó Jason tras comer 55.780 calorías en GTA 6 🍔 | 1:16 |
+| `50_CURIOSIDADES_GTA6/SHORT_02` | ¿Sobrevives a la montaña más alta de GTA 6… en un escúter? 🏔️ | 0:57 |
+| `50_CURIOSIDADES_GTA6/SHORT_03` | En esta casa de GTA 6 vive alguien que sabe que está en un videojuego 👁️ | 0:58 |
+| `50_CURIOSIDADES_GTA6/SHORT_04` | Esta agua de GTA 6 esconde un detalle que casi nadie ve. ¿Lo encuentras? 🐟 | 0:45 |
+| `50_CURIOSIDADES_GTA6/SHORT_05` | Este puente de GTA 6 se parte en dos… y lo controlas tú 🌉 | 0:39 |
 
 ## Shorts (9:16, 1080×1920)
 
