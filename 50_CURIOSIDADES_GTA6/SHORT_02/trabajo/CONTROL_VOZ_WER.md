@@ -4,16 +4,16 @@ Audio comprobado: `trabajo/narracion_original.wav` (narración final, la misma q
 
 | Medida | Resultado |
 |---|---|
-| Palabras del guion | 109 |
+| Palabras del guion | 107 |
 | Errores (por frase; una palabra es error si la fallan los dos reconocedores) | 0 |
 | **WER final** | **0.000%** (coincidencia 100.000%) |
-| WER solo con Parakeet TDT v3 | 0.000% (0 errores) |
-| WER solo con Whisper small | 6.422% (7 errores) |
-| WER en bloques de ~20 s (uniones entre tomas) | 0.000% (0 errores en 109 palabras, 3 bloques) |
+| WER solo con Parakeet TDT v3 | 0.935% (1 errores) |
+| WER solo con Whisper small | 6.542% (7 errores) |
+| WER en bloques de ~20 s (uniones entre tomas) | 0.000% (0 errores en 107 palabras, 3 bloques) |
 | Términos clave no reconocidos por ningún reconocedor | 0 |
 | Tomas solapadas | 0 |
 | Tomas que terminan de golpe con voz | 0 |
-| Voz frente a música y efectos | voz por encima de música + efectos mientras hay voz: mediana 22.2 dB · percentil 5 8.8 dB · mínimo 6.5 dB (79 ventanas de 0,5 s) |
+| Voz frente a música y efectos | voz por encima de música + efectos mientras hay voz: mediana 22.4 dB · percentil 5 10.1 dB · mínimo 6.7 dB (77 ventanas de 0,5 s) |
 
 Objetivo del encargo: WER ≤ 0,2 % (coincidencia ≥ 99,8 %). Resultado: **CUMPLE**.
 
@@ -26,7 +26,7 @@ Ninguna: las dos transcripciones coinciden con el guion en todas las frases o al
 Homófonos del español latinoamericano (misma pronunciación, otra ortografía en la transcripción): ninguno.
 
 Uniones o separaciones de palabras (la separación entre palabras no se oye):
-- 20.31 s · «paracaidas» = «para caidas»
+- 17.38 s · «paracaidas» = «para caidas»
 
 ## Términos clave
 
@@ -36,6 +36,6 @@ Todos los nombres propios, cifras y términos de GTA del guion los reconoce al m
 
 | Desde | Hasta | Palabras | Errores Parakeet | Errores Whisper | Errores (mejor) | Detalle |
 |---|---|---|---|---|---|---|
-| 0.1 | 18.82 | 42 | 0 | 4 | 0 |  |
-| 20.11 | 40.06 | 26 | 0 | 2 | 0 |  |
-| 40.93 | 55.48 | 41 | 1 | 1 | 0 |  |
+| 0.1 | 18.91 | 44 | 0 | 2 | 0 |  |
+| 19.02 | 38.86 | 22 | 0 | 1 | 0 |  |
+| 39.73 | 54.98 | 41 | 0 | 2 | 0 |  |

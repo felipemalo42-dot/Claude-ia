@@ -32,9 +32,9 @@ beat("Pero no veníamos por la vista. Veníamos por esto.", id="b3", tono="intri
      sb=dict(accion="Mira el valle entre las nubes; camina hacia el scooter aparcado en la roca; en «esto», ya va montado en él",
              objetivo="Mini suspense"))
 beat("¿Y el paracaídas? No: los paracaídas son para cobardes.", id="b4", tono="animada", hold=0.15,
-     shots=[S(None, f"v:{L}@49.7@0.5", w=0.9), S("No:", f"v:{L}@44.17@0.47", dt=-0.34, w=2.1),
-            S("son", f"v:{L}@46.37@0.42", w=1.8)], sfx=[("w:cobardes", "pop", 0.3)],
-     sb=dict(accion="Junto a los conos del borde, una mochila verde en el suelo; él sube en el scooter por la ladera de la cima", objetivo="Humor: la regla del experimento"))
+     shots=[S(None, f"v:{L}@49.56@0.5", w=1.0), S("paracaídas", f"v:{L}@42.55@0.47", dt=0.6, w=3.6),
+            S("cobardes", f"v:{L}@46.3@0.42", dt=0.2, w=1.8)], sfx=[("w:cobardes", "pop", 0.3)],
+     sb=dict(accion="Junto a los conos del borde, una mochila verde en el suelo (el paracaídas); él sigue subiendo en el scooter por la ladera de la cima", objetivo="Humor: la regla del experimento"))
 beat("Al borde. Tres… dos… uno…", id="b5", tono="intriga", hold=0.1,
      shots=[S(None, f"v:{L}@55.45@0.5", z=(1.0, 1.06), w=3.3)], sfx=[("w:Tres", "tick", 0.3), ("w:dos", "tick", 0.3), ("w:uno", "tick", 0.35)],
      sb=dict(accion="El scooter en el filo; abajo, el valle", objetivo="Cuenta atrás"))
@@ -46,8 +46,8 @@ beat("Aguantó. Y el {scooter|escúter} siguió rodando montaña abajo, como si 
             S("nada", f"v:{L}@82.3@0.5", dt=0.75, w=1.6)], sfx=[(0.0, "ding", 0.35)],
      sb=dict(accion="Tirado junto al scooter al pie de la ladera; vuelve a montarse y sigue por un camino de tierra y luego por la carretera", objetivo="Resultado"))
 beat("Nuestro veredicto: los {scooters|escúters} de movilidad son los mejores vehículos del juego. Y bajamos… mirando el celular.", id="b8",
-     tono="animada", hold=0.3, shots=[S(None, f"v:{L}@84.15@0.62", w=3.6), S("vehículos", f"v:{L}@87.95@0.5", w=1.4),
-            S("Y bajamos", f"v:{L}@72.2@0.41", w=2.6)],
+     tono="animada", hold=0.3, shots=[S(None, f"v:{L}@84.09@0.62", w=3.6), S("vehículos", f"v:{L}@87.83@0.5", w=1.7),
+            S("Y bajamos", f"v:{L}@72.12@0.41", dt=0.4, w=2.8)],
      sb=dict(accion="En primera persona por la carretera, con el velocímetro casi a cero; de espaldas en el scooter; baja por el camino con el móvil en la mano", objetivo="Remate cómico"))
 beat("Esto es el nivel uno. En el video relacionado hay cincuenta cosas de GTA 6… y llegan hasta lo que solo ve un obsesivo.", id="b9",
      tono="intriga", hold=1.6,
