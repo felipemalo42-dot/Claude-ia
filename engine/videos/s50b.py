@@ -1,7 +1,7 @@
 """SHORT_02 — «¿Sobrevive un scooter a la montaña más alta de GTA 6?» (9:16). Función: mini experimento.
 
 Concepto: un mito puesto a prueba, con hipótesis, preparación, cuenta atrás, caída en silencio (solo suena el juego) y
-veredicto. Gancho: el scooter al borde de la cima, con el valle debajo, y la pregunta. Cierre: el veredicto de LazarBeam y su
+veredicto. Gancho: el scooter al borde de la cima, con el valle debajo, y la pregunta. Cierre: el veredicto (en primera persona: la voz no nombra a ningún creador) y su
 nivel en el Obsesiómetro (nivel 1, la nº 4 de las 50): el vídeo relacionado sube hasta el 5.
 
 Partida: LazarBeam, «Testing Everything In GTA 6» (NwQKirh2dxE, 1080p60 → 30 fps; transcrito): «GTA 6 myth. Can you jump

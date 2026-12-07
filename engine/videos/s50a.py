@@ -26,7 +26,7 @@ beat("Así quedó Jason después de comer {55.780|cincuenta y cinco mil setecien
      sb=dict(accion="Jason con sobrepeso, en bañador junto al agua, se mira la barriga", plano="Recorte vertical 4K", camara="Acercamiento lento",
              sonido="Golpe + voz + juego", transicion="Entrada en seco", objetivo="Gancho: el resultado primero"))
 beat("Y así empezó: puro músculo. Quisimos ver qué le pasa a su cuerpo si no para de comer.", id="a2", tono="animada", hold=0.1,
-     shots=[S(None, f"v:{C}@0.4@0.5", z=(1.0, 1.05), step="DÍA 0", w=6.4), S("si no para", f"v:{C}@65.1@0.45", z=(1.0, 1.06), w=2.6)],
+     shots=[S(None, f"v:{C}@0.4@0.5", z=(1.0, 1.05), step="DÍA 0", w=6.4), S("si no para", f"v:{C}@65.1@0.45", dt=0.33, z=(1.0, 1.06), w=2.6)],
      sb=dict(accion="Jason en forma, sin camiseta; el carrito de perros calientes Chihuahua", objetivo="Contraste: el punto de partida"))
 beat("Día uno: perros calientes, granizados, malteadas…", id="a3", tono="animada", hold=0.0,
      shots=[S(None, f"v:{C}@84.12@0.42", step="DÍA 1", w=2.3), S("granizados", f"v:{C}@164.6@0.4", w=1.2),

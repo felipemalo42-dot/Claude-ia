@@ -15,7 +15,7 @@ No puedo subir el vídeo a YouTube. La publicación es manual y los pasos están
 | Variante C | «Probamos tu ojo: 50 detalles de GTA 6 que se te pasaron» + `trabajo/MINIATURA_C.png` (la tele reflejada en el cuadro, círculo, «¿LO VISTE?») |
 | Prueba A/B | Probar y comparar de YouTube Studio con las 3 miniaturas. El título se prueba aparte: cambia a B solo si A no convence después de 7 días (no se cambian las dos cosas a la vez). |
 | Momentos que espero más vistos o repetidos | Ver tabla 1.1 |
-| Shorts conectados | Ninguno todavía. Los cinco Shorts están **en espera** por indicación del propietario. Cuando existan, cada uno apuntará a este vídeo con «Vídeo relacionado». |
+| Shorts conectados | Cinco, en `SHORT_01` a `SHORT_05`. Cada uno es una pieza propia (no un recorte del largo) sobre una curiosidad distinta: nº 22 (calorías), nº 4 (el escúter en la montaña), nº 42 (la casa de la foto de 2021), nº 49 (el reto «¿lo ves?» de los peces) y nº 12 (el puente levadizo). Todos apuntan a este vídeo con «Vídeo relacionado» y terminan con una promesa que este vídeo cumple. |
 
 ### 1.1 Momentos que espero más vistos (hipótesis para comparar con la curva real)
 
@@ -42,11 +42,16 @@ Las horas exactas deben salir del panel de YouTube Studio «Cuándo están conec
 | D0 | miércoles 9/12/2026, en el pico de audiencia del canal | Se publica el vídeo largo con la miniatura A y se activa Probar y comparar con A/B/C. Fijar el comentario en los primeros minutos. |
 | D0 + 2 h | — | Responder los primeros comentarios. Dar «corazón» a las respuestas sobre el nivel en el que se quedó cada uno. |
 | D+1 | jueves 10/12 | Primera lectura de 24 h (sección 4). |
-| D+2 | viernes 11/12 | Publicación de Comunidad n.º 2: reto de la miniatura C (texto en 3.1). Segunda lectura (48 h). |
-| D+7 | miércoles 16/12 | Revisión de una semana. Resultado de Probar y comparar. Decidir si el título cambia a B. |
-| Shorts | en espera | Cuando se produzcan, se publican **después** del largo, uno cada 2–3 días, y cada uno con su «Vídeo relacionado» hacia este. Así cada Short llega a un vídeo ya publicado. |
+| D+2 | viernes 11/12 | **SHORT_01** (nº 22, calorías): es la puerta de entrada natural, porque su final promete el antes y el después que abren el largo. Segunda lectura (48 h). |
+| D+3 | sábado 12/12 | Publicación de Comunidad n.º 2: reto de la miniatura C (texto en 3.1). |
+| D+4 | domingo 13/12 | **SHORT_05** (nº 12, el puente): sorpresa visual; su final promete el puente con las patrullas encima, que el largo enseña en su apertura y en el nº 12. |
+| D+7 | miércoles 16/12 | Revisión de una semana. Resultado de Probar y comparar. Decidir si el título cambia a B. **SHORT_03** (nº 42, la casa de la foto de 2021): misterio para sostener la conversación a mitad de semana. |
+| D+9 | viernes 18/12 | **SHORT_02** (nº 4, el escúter en la montaña): humor físico para el fin de semana. |
+| D+12 | lunes 21/12 | **SHORT_04** (nº 49, reto «¿lo ves?»): el reto va al final porque invita a repasar el nivel 5 cuando el largo ya tiene comentarios. Lectura de los cinco Shorts (sección 4). |
 
-Si los Shorts se producen más adelante, mi propuesta de puertas de entrada es: el nº 22 (calorías), el nº 31 (la moto que vuelve) y el nº 4 (el scooter) como primeros descubrimientos; el nº 47 («¿lo viste?») como reto; y el nº 24 (la caca del perro) para sostener la conversación. Es una propuesta, no un trabajo hecho.
+Todos los Shorts se publican **después** del largo, para que su «Vídeo relacionado» lleve a un vídeo ya publicado. El orden va de la promesa más directa (el gancho del largo) a la más profunda (el nivel 5). Si un Short despega, adelanta el siguiente; no publiques dos el mismo día.
+
+En cada Short: en YouTube Studio, «Vídeo relacionado» → «50 detalles de GTA 6, del más obvio al más obsesivo», y fijar el comentario que viene en su `TITULO_Y_DESCRIPCION.txt` (lleva también los créditos del gameplay). Esto se hace a mano: desde aquí no puedo subir vídeos ni tocar YouTube Studio.
 
 ## 3. Distribución adicional (punto 17.2)
 
@@ -59,9 +64,9 @@ Si los Shorts se producen más adelante, mi propuesta de puertas de entrada es: 
 
 No consta en el repositorio que el canal tenga perfiles activos en TikTok o Instagram. Si existen:
 
-- **TikTok:** necesita un clip vertical propio. Usar el Short del nº 22 cuando exista; el texto lleva la pregunta y no el título del largo: «¿Cuántas calorías crees que aguanta Jason? 🍔 (el vídeo completo, en YouTube: Sal y Asfalto)».
+- **TikTok:** usar `SHORT_01/SHORT_FINAL.mp4` (nº 22); el texto lleva la pregunta y no el título del largo: «¿Cuántas calorías crees que aguanta Jason? 🍔 (el vídeo completo, en YouTube: Sal y Asfalto)».
 - **Instagram Reels:** el mismo clip con un texto que invite a guardarlo: «Guarda esto para tu próxima partida: 1 de 50 detalles de GTA 6».
-- **Sin clip vertical** (los Shorts están en espera) solo tiene sentido una publicación con imagen. Recomiendo esperar a tener los Shorts antes que recortar el largo de cualquier manera.
+- **Créditos:** los mismos del Short en la descripción de cada red. Ningún Short lleva créditos en pantalla ni nombra a los autores en la voz.
 
 ## 4. Medición después de publicar (punto 18.2)
 
@@ -83,6 +88,20 @@ Rellenar con datos reales de YouTube Studio. Comparar solo con los últimos víd
 **Curva de retención:** marcar en la curva el inicio de cada nivel y del aviso de spoiler (los minutos están en los capítulos de `TITULO_Y_DESCRIPCION.txt`). Anotar las caídas y los picos y compararlos con la hipótesis de la tabla 1.1.
 
 **Comentarios:** contar cuántos responden la pregunta del comentario fijado (el nivel en el que se quedaron). Apuntar qué números se mencionan más y qué detalles proponen como «el que faltó»: es la materia prima del siguiente vídeo.
+
+### 4.1 Shorts
+
+Para cada Short, a las 48 h y a los 7 días. Lo que importa es si lleva gente al largo: en YouTube Studio, el clic en «Vídeo relacionado» aparece en las fuentes de tráfico del largo como «Shorts».
+
+| Short | Publicado | Visualizaciones (48 h / 7 d) | % que siguió viendo (frente a deslizar) | Duración media vista | Visitas al largo desde el Short | Suscriptores | Lectura |
+|---|---|---|---|---|---|---|---|
+| SHORT_01 · nº 22 calorías | D+2 | | | | | | |
+| SHORT_05 · nº 12 puente | D+4 | | | | | | |
+| SHORT_03 · nº 42 foto de 2021 | D+7 | | | | | | |
+| SHORT_02 · nº 4 escúter | D+9 | | | | | | |
+| SHORT_04 · nº 49 «¿lo ves?» | D+12 | | | | | | |
+
+Si un Short tiene muchas visualizaciones pero casi nadie pasa al largo, el problema está en el final: la promesa no despierta curiosidad suficiente o el largo tarda en cumplirla.
 
 ## 5. Diagnóstico, no excusas (punto 18.3)
 
