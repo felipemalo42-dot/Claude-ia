@@ -1,5 +1,5 @@
 {
- "ganancia_master": 0.8696745511530131,
- "lufs_entrada": -12.980459373239823,
+ "ganancia_master": 0.865456853145098,
+ "lufs_entrada": -12.935693333027745,
  "nota": "mezcla = (voz + musica + efectos) con limitador final a -14 LUFS"
 }
