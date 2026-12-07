@@ -29,7 +29,7 @@ beat("Y así empezó: puro músculo. IGN quiso ver qué le pasa a su cuerpo si n
      shots=[S(None, f"v:{C}@0.4@0.5", z=(1.0, 1.05), step="DÍA 0", w=6.4), S("IGN quiso", f"v:{C}@65.1@0.45", z=(1.0, 1.06), w=4.0)],
      sb=dict(accion="Jason en forma, sin camiseta; el carrito de perros calientes Chihuahua", objetivo="Contraste: el punto de partida"))
 beat("Día uno: perros calientes, granizados, malteadas…", id="a3", tono="animada", hold=0.0,
-     shots=[S(None, f"v:{C}@84.65@0.42", step="DÍA 1", w=1.8), S("granizados", f"v:{C}@164.95@0.4", w=1.9),
+     shots=[S(None, f"v:{C}@84.65@0.42", step="DÍA 1", w=1.8), S("granizados", f"v:{C}@164.6@0.4", w=1.8),
             S("malteadas", f"v:{C}@185.55@0.27", w=2.9)],
      sfx=[("w:granizados", "pop", 0.25), ("w:malteadas", "pop", 0.25)],
      sb=dict(accion="Jason come un perro caliente en el puesto, sorbe un granizado en una tienda y bebe una malteada", plano="Montaje rápido",
