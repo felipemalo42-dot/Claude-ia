@@ -1,0 +1,64 @@
+"""SHORT_04 — «Este agua de GTA 6 esconde un detalle que casi nadie ve» (9:16). Función: detalle visual difícil de ver (reto).
+
+Concepto: un reto con bucle abierto. Gancho: agua clara junto a un muelle y la pregunta («¿lo encuentras?»); la respuesta se
+promete para el final. Mientras, «dos fáciles» del agua (la ola en círculos al empujar a alguien y la estela al volver
+nadando; el chapuzón mayor desde más alto). Vuelta al agua con una cuenta atrás de 3 s (sobre la partida en movimiento, no
+es una imagen congelada) y la respuesta con acercamiento: los peces proyectan su sombra en el fondo. Cierre: es la nº 49 de
+las 50, nivel 5 («solo lo ve un obsesivo»).
+
+Partida: IGN, «99 Incredible Little Details» (QV9A1GYQ4Sc, 4K): agua clara con peces y sombras (799,5–811 s), el empujón al
+mar y las ondas (777–790 s), el lanzamiento desde un muelle alto (790,5–795,5 s). Recortes verticales del 4K; la ayuda del
+modo foto («ZOOM / EXIT», abajo a la derecha) queda fuera de cuadro.
+"""
+from videos import ds_render as R
+from videos.s50 import S, EX, Q, music, video, portada, frame_png, ROOT, BASE
+import os
+
+B = []
+def beat(vo="", **k): B.append(dict(vo=vo, scene=(R.scene if not B else None), **{**EX, **k}))
+
+beat("Este agua de GTA 6 esconde un detalle que casi nadie ve. ¿Lo encuentras?", id="d1", pre=0.05, tono="intriga", hold=0.2,
+     shots=[S(None, f"v:{Q}@799.75@0.45", z=(1.0, 1.06), step="¿LO VES?", w=3.6)], sfx=[(0.0, "whoosh", 0.3)],
+     sb=dict(accion="Agua clara y verde junto a un muelle de madera, con piedras en el fondo", plano="Recorte vertical 4K",
+             camara="Acercamiento lento", sonido="Agua + voz", objetivo="Gancho: el reto"))
+beat("Te lo digo al final. Antes, dos fáciles.", id="d2", tono="animada", hold=0.05,
+     shots=[S(None, f"v:{Q}@777.1@0.6", w=5.5)],
+     sb=dict(accion="Al atardecer, Jason y un desconocido al borde de un malecón", objetivo="Bucle abierto"))
+beat("Uno: empuja a alguien al mar y la ola se abre en círculos…", id="d3", tono="animada", hold=0.0,
+     shots=[S(None, f"v:{Q}@782.65@0.55", w=3.3)], sfx=[("w:círculos", "pop", 0.25)],
+     sb=dict(accion="Jason empuja al hombre, que cae al agua; las ondas se abren", objetivo="Detalle fácil 1"))
+beat("y al volver nadando, deja su estela.", id="d4", tono="animada", hold=0.1,
+     shots=[S(None, f"v:{Q}@786.05@0.5", w=4.3)],
+     sb=dict(accion="Desde arriba: el hombre nada de vuelta al malecón dejando estela", objetivo="Detalle fácil 1 (remate)"))
+beat("Dos: desde más alto, el chapuzón es mucho más grande.", id="d5", tono="sorpresa", hold=0.15,
+     shots=[S(None, f"v:{Q}@790.55@0.5", w=1.4), S("el chapuzón", f"v:{Q}@792.05@0.56", w=3.4)], sfx=[("w:el chapuzón", "impact", 0.25)],
+     sb=dict(accion="Jason lanza a alguien desde un muelle alto; desde arriba, la gran salpicadura", objetivo="Detalle fácil 2"))
+beat("¿Y el difícil? Vuelve a mirar el agua.", id="d6", tono="intriga", hold=0.0,
+     shots=[S(None, f"v:{Q}@803.4@0.45", w=2.6)],
+     sb=dict(accion="El agua clara del principio", objetivo="Vuelta al reto"))
+beat("", id="d7", dur=2.4, shots=[S(None, f"v:{Q}@806.05@0.42", timer=3, w=2.4)], sfx=[(0.0, "tick", 0.3), (0.8, "tick", 0.3), (1.6, "tick", 0.35)],
+     sb=dict(accion="El agua, en movimiento, con una cuenta atrás 3-2-1", plano="Recorte vertical + cuenta atrás propia",
+             sonido="Agua + tic tac", objetivo="Tiempo para buscar"))
+beat("Los peces… proyectan su sombra en el fondo.", id="d8", tono="sorpresa", hold=0.3,
+     shots=[S(None, f"v:{Q}@808.5@0.55", z=(1.45, 1.6), fy=0.95, step="SU SOMBRA", w=2.45)], sfx=[(0.0, "ding", 0.4)],
+     sb=dict(accion="Acercamiento a un pez claro y su sombra oscura sobre el fondo de piedras", camara="Acercamiento fuerte",
+             objetivo="Respuesta del reto"))
+beat("Es la número cuarenta y nueve de las cincuenta del video relacionado. Nivel cinco: solo lo ve un obsesivo. ¿Lo viste?", id="d9",
+     tono="intriga", hold=1.6,
+     shots=[S(None, "g:rel", num=49, nivel=5, lines=["Del más obvio al más obsesivo"], cues=["video relacionado"])],
+     sfx=[(0.0, "pop", 0.45), ("w:video relacionado", "ding", 0.4)],
+     sb=dict(accion="Miniatura del vídeo largo, «Nº 49 de 50», Obsesiómetro en el nivel 5, flecha al vídeo relacionado",
+             plano="Gráfico propio", objetivo="Reto cumplido y pregunta para comentarios"))
+
+FOLDER = f"{BASE}/SHORT_04"
+VIDEO = video("s50d", FOLDER, "Este agua de GTA 6 esconde un detalle que casi nadie ve", "GTA 6 · ¿LO VES?", B,
+              music("nature", 5041, marks=[(None, 1), ("d2", 2), ("d6", 1), ("d8", 2), ("d9", 1)], quiet=("d7",)),
+              [Q], 5,
+              {"Primeros 3 s": "Agua clara junto a un muelle y un reto: hay un detalle que casi nadie ve.",
+               "Mitad": "Bucle abierto («te lo digo al final») y dos detalles fáciles del agua.",
+               "Final": "Cuenta atrás, la respuesta con acercamiento (la sombra de los peces) y «¿lo viste?».",
+               "Experiencia": "Un reto visual con recompensa al final."})
+
+def thumbnail(c):
+    bg = frame_png(f"v:{Q}@808.5@0.55", os.path.join(ROOT, FOLDER, "trabajo", "portada_fondo.png"), t_off=2.0)
+    portada(c, bg, ["¿LO VES?", "CASI NADIE", "LO NOTA"], 5, crop=(0.08, 0.28, 0.92, 1.0), sizes=[180, 130, 130], hl=(0,))

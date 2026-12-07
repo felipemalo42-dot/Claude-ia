@@ -402,7 +402,7 @@ it(47, "La tele se refleja en el vidrio del cuadro", 5, [
      "Sala de estar; el cuadro con el reflejo de la tele"),
 ])
 it(48, "El reloj de pie marca la hora real", 5, [
-    ("Este reloj de pie funciona… y marca la misma hora que el juego.", [(Q, 1037.5, 1044.0)], "El reloj de pie y la hora en el celular"),
+    ("Este reloj de pie funciona… y marca la misma hora que el juego.", [(Q, 1038.3, 1044.0)], "El reloj de pie y la hora en el celular"),
 ])
 it(49, "Los peces proyectan sombra", 5, [
     ("Y bajo el agua, los peces proyectan su sombra en el fondo, mientras la superficie refleja lo de arriba y deforma lo de abajo.",

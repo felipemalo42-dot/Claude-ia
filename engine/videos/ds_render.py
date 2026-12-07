@@ -30,7 +30,12 @@ def window(sh):
     if k == "v":
         r = MZ.locate_v(vid, T, cx)
         if not r: raise ValueError(f"no hay recorte vertical para {sh['src']}")
-        sh["_w"] = (r[0], r[1], r[2], "v"); return sh["_w"]
+        avail = r[2]
+        if vid in D.EDITED and not sh.get("nocut"):   # vídeo montado por su autor: el plano no puede cruzar un corte del original
+            cs = D.mez_cuts(r[0], vid, T - r[1] * MZ.rate(vid))
+            nxt = next((x for x in cs if x > r[1] + 0.05), None)
+            if nxt is not None: avail = min(avail, nxt - r[1] - 0.05)
+        sh["_w"] = (r[0], r[1], avail, "v"); return sh["_w"]
     path, loc, avail, _ = D.x_window(dict(src=f"x:{vid}@{T}"))
     sh["_w"] = (path, loc, avail, "c"); return sh["_w"]
 
@@ -51,7 +56,8 @@ def footage(c, sh, tau, d, ctx, slot="main"):
     if kind == "v":
         z0, z1 = sh.get("z", (1.0, 1.05)); z = lerp(z0, z1, clamp(tau / max(d, 0.1))); dw, dh = W * z, H * z
         fy = sh.get("fy", 0.5)   # 0 = se ve la parte de arriba (deja fuera subtítulos incrustados en el original)
-        c.drawImageRect(img, skia.Rect.MakeXYWH((W - dw) / 2, (H - dh) * fy, dw, dh), SO_HQ if z > 1.2 else SO)
+        fx = sh.get("fx", 0.5)   # 0 = se ve el borde izquierdo al ampliar, 1 = el derecho
+        c.drawImageRect(img, skia.Rect.MakeXYWH((W - dw) * fx, (H - dh) * fy, dw, dh), SO_HQ if z > 1.2 else SO)
         # rótulos propios del recorte vertical (debajo de la cabecera): qué se ve y, si hace falta, el botón
         if sh.get("top"): G.chip(c, 40, 250, sh["top"], ease_out(prog(tau, 0.1, 0.4)), 30, th(ctx)["acc"])
         if sh.get("sub"): G.chip(c, 40, 316, sh["sub"], ease_out(prog(tau, 0.25, 0.55)), 26, "#FFFFFF")
@@ -71,6 +77,19 @@ def footage(c, sh, tau, d, ctx, slot="main"):
         c.drawImageRect(img, src, skia.Rect.MakeXYWH((W - cw2) / 2, y2, cw2, ch2), SO_HQ, skia.Paint()); c.restore()
         rect(c, (W - cw2) / 2, y2, cw2, ch2, th(ctx)["acc"], 0.9, r=24, stroke=5)
         if sh.get("top"): G.chip(c, 40, y2 - 64, sh["top"], ease_out(prog(tau, 0.1, 0.4)), 28, th(ctx)["acc"])
+        if sh.get("step"):
+            q = ease_out(prog(tau, 0.05, 0.35)); fs = font("anton", 64); ws = text_w(sh["step"], fs, 2) + 64
+            rect(c, 40, 248, ws, 92, INK, 0.8 * q, r=14); rect(c, 40, 248, 8, 92, th(ctx)["acc"], q)
+            draw_text(c, sh["step"], 72, 318, "anton", 64, "#F3F0E9", q, tracking=2)
+    if sh.get("timer"):   # cuenta atrás del reto («¿lo ves?»): 3, 2, 1 con un aro que se vacía
+        n = int(sh["timer"]); per = max(0.3, d / n); k = min(n - 1, int(tau / per)); f = (tau - k * per) / per
+        cx_, cy_ = W / 2, sh.get("timer_y", 470); pop = ease_out_back(prog(f, 0.0, 0.25))
+        circle(c, cx_, cy_, 108, INK, 0.72); circle(c, cx_, cy_, 100, "#3A3F47", 1, stroke=12)
+        arc = skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=12, Color=hexc(th(ctx)["acc"], 1.0))
+        arc.setStrokeCap(skia.Paint.kRound_Cap)
+        c.drawArc(skia.Rect.MakeLTRB(cx_ - 100, cy_ - 100, cx_ + 100, cy_ + 100), -90, 360 * (1 - f), False, arc)
+        c.save(); c.translate(cx_, cy_); c.scale(0.7 + 0.3 * pop, 0.7 + 0.3 * pop)
+        draw_text(c, str(n - k), 0, 46, "anton", 130, WHITE, 1, align="center"); c.restore()
     if sh.get("say"):
         # say_in / say_out = False: la misma frase sigue en el plano siguiente (sin fundido en el corte)
         p = (ease_out(prog(tau, 0.15, 0.45)) if sh.get("say_in", True) else 1.0) * ((1 - prog(tau, d - 0.15, d)) if sh.get("say_out", True) else 1.0)
@@ -184,6 +203,10 @@ def overlay(c, gt, ctx):
         for k in range(3): circle(c, 112, 168, 10 + k * 9, TH["acc"], p * (1 - k * 0.25), stroke=4)
     elif ctx.V.get("theme") == "policia":   # lupa (experimento)
         circle(c, 106, 162, 22, TH["acc"], p, stroke=6); line(c, 122, 178, 142, 198, TH["acc"], p, w=8)
+    elif ctx.V.get("theme") == "obsesion":   # obsesiómetro: cinco barras, encendidas hasta el nivel de la curiosidad
+        lv = int(ctx.V.get("nivel", 5)); cols = ["#13A8A0", "#13A8A0", "#FFC72C", "#FFC72C", "#E5484D"]
+        for k in range(5):
+            hh = 14 + 7 * k; rect(c, 76 + k * 16, 196 - hh, 11, hh, cols[k] if k < lv else "#3A3F47", p, r=3)
     elif ctx.V.get("theme") == "racing":   # bandera a cuadros
         for i in range(4):
             for j in range(3): rect(c, 84 + i * 14, 148 + j * 14, 14, 14, TH["acc"] if (i + j) % 2 == 0 else "#FFFFFF", p)

@@ -94,6 +94,8 @@ for _k, (_u, _fps, _crop) in {
         "vcTomoSir": (_A + "vcc-tomo-ig-sirens-20261120/vcc_tomo_ig_sirens.mp4", 30.0, "crop=1080:608:0:800"),
         "vcTomoPho": (_A + "vcc-tomo-yt-photos-20261120/vcc_tomo_yt_photos.mp4", 30.0, "crop=1080:608:0:800"),
         "vcKreekPoop": (_A + "vcc-kreek-tiktok-poop-20261119/vcc_kreek_tiktok_poop.mp4", 30.0, "crop=1080:608:0:790"),
+        # Shorts de las 50 curiosidades: el salto de Tomo por el puente levadizo (franja limpia bajo el título y sobre los subtítulos)
+        "vcTomoDb": (_A + "vcc-tomo-ig-drawbridge-v3-20261124/vcc_tomo_ig_drawbridge_v3.mp4", 30.0, "crop=1080:608:0:960"),
         # retrato completo: la zona de la partida (sin el rótulo ni el crédito de arriba) centrada sobre su copia desenfocada
         "vcCohhBike": (_A + "vcc-cohh-bike-b-20261126/vcc_cohh_bike_b.mp4", 30.0,
                        "crop=1080:1200:0:490,split[c50a][c50b];[c50b]scale=1920:1080,boxblur=40:2[c50bg];[c50a]scale=-2:1080[c50fg];[c50bg][c50fg]overlay=(W-w)/2:0"),
@@ -106,7 +108,7 @@ def rate(vid):
 # tramos (segundos del original) que usa el montaje; se amplían 1 s por cada lado para poder ajustar los planos
 _VD = os.path.join(os.path.dirname(os.path.abspath(__file__)), "videos")
 WINDOWS = {}
-for _f in ("gx_windows.json", "pv_windows.json", "jz_windows.json", "cv_windows.json", "shx_windows.json", "sh2_windows.json", "fn_windows.json", "pl_windows.json", "vc_windows.json", "kj_windows.json", "sh3_windows.json", "an_windows.json", "md_windows.json", "pr_windows.json", "sh4_windows.json", "ll_windows.json", "qp_windows.json", "c50_windows.json"):   # un archivo por vídeo; se suman las ventanas de cada fuente
+for _f in ("gx_windows.json", "pv_windows.json", "jz_windows.json", "cv_windows.json", "shx_windows.json", "sh2_windows.json", "fn_windows.json", "pl_windows.json", "vc_windows.json", "kj_windows.json", "sh3_windows.json", "an_windows.json", "md_windows.json", "pr_windows.json", "sh4_windows.json", "ll_windows.json", "qp_windows.json", "c50_windows.json", "s50_windows.json"):   # un archivo por vídeo; se suman las ventanas de cada fuente
     if os.path.exists(os.path.join(_VD, _f)):
         for _k, _v in json.load(open(os.path.join(_VD, _f), encoding="utf-8")).items(): WINDOWS.setdefault(_k, []).extend(_v)
 # encuadre propio de un tramo, en la resolución del original (antes de escalar a 1080p): [a, b, z, fx, fy] recorta 1/z del
@@ -164,7 +166,7 @@ def windows_for(vid): return [(float(w[0]), float(w[1])) for w in WINDOWS.get(vi
 
 # ---------------------------------------------------------------- recortes verticales 9:16 para el Short (desde la copia 4K)
 VWIN = {}
-for _f in ("gs_windows.json", "ps_windows.json", "js_windows.json", "zp_windows.json", "kjv_windows.json", "sh3v_windows.json", "sh4v_windows.json", "lpv_windows.json", "cuv_windows.json"):
+for _f in ("gs_windows.json", "ps_windows.json", "js_windows.json", "zp_windows.json", "kjv_windows.json", "sh3v_windows.json", "sh4v_windows.json", "lpv_windows.json", "cuv_windows.json", "s50v_windows.json"):
     if os.path.exists(os.path.join(_VD, _f)):
         for _k, _v in json.load(open(os.path.join(_VD, _f), encoding="utf-8")).items(): VWIN.setdefault(_k, []).extend(_v)
 def vname(vid, a, b, cx): return f"{OUT}/{vid}_{a:07.2f}_{b:07.2f}_v{cx:.2f}.mp4"

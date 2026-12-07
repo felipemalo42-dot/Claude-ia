@@ -1,0 +1,73 @@
+"""SHORT_03 — «La casa de GTA 6 donde alguien sabe que está en un videojuego» (9:16). Función: microhistoria / hallazgo.
+
+Concepto: una microhistoria con origen (una foto aparecida en 2021), confirmación (la casa existe en Belleville y se puede
+entrar) y descubrimiento (el tablero conspiranoico del garaje, nota a nota, traducido en pantalla con rótulos propios).
+Gancho: el tablero «IT'S A SIMULATION» y la frase. Remate: el crimen ha subido hace poco… ¿será porque tú empezaste a jugar?
+Cierre: es la nº 42 de las 50 (nivel 4, «la letra pequeña») y una pregunta abierta.
+
+Partida: Short de IGN (AtEFWFI5VmQ; transcrito): «the same house… seen in a photo that was found in the San Andreas remaster
+back in 2021… fans theorized that it was a GTA 6 teaser. Not only was that confirmed, but you can actually go inside…
+Shout out to Jared from the GTA mapping community for discovering this… in Belleville… break in through the garage…
+conspiracy board… same character models… obsession with the number six, cars disappearing… non-existence of children…
+unable to leave Leonida… crime has recently spiked». En el tablero se lee además «Why can't I leave Leonida?» y «There is
+nothing behind closed doors». Franja 16:9 limpia (sin el título ni los subtítulos de IGN) en tarjeta sobre su fondo.
+Crédito del hallazgo (Jared, comunidad GTA mapping) en la descripción.
+"""
+from videos import ds_render as R
+from videos.s50 import S, EX, music, video, portada, frame_png, ROOT, BASE
+import os
+
+H = "igHouseS"
+CR = dict(crop=(0.12, 0.0, 0.88, 1.0), cy=800)   # tarjeta más alta (recorte 4:3 del centro de la franja)
+B = []
+def beat(vo="", **k): B.append(dict(vo=vo, scene=(R.scene if not B else None), **{**EX, **k}))
+
+beat("En esta casa de GTA 6 vive alguien convencido de que está dentro de un videojuego.", id="c1", pre=0.05, tono="intriga", hold=0.2,
+     shots=[S(None, f"c:{H}@25.75", step="«ES UNA SIMULACIÓN»", **CR)], sfx=[(0.0, "impact", 0.3)],
+     sb=dict(accion="Tablero de corcho lleno de notas: «IT'S A SIMULATION»", plano="Franja 16:9 en tarjeta", camara="Acercamiento lento",
+             sonido="Golpe + voz", objetivo="Gancho: la idea más rara en la primera frase"))
+beat("Y la casa tiene historia. En dos mil veintiuno, su foto apareció dentro del remaster de San Andreas.", id="c2", tono="intriga", hold=0.15,
+     shots=[S(None, f"c:{H}@0.1", **CR), S("En dos mil veintiuno", f"c:{H}@1.85", step="2021", **CR)],
+     sb=dict(accion="Jason baja del auto frente a la casa; la foto enmarcada de la misma casa", objetivo="Origen del misterio"))
+beat("Los fans dijeron que era una pista de GTA 6. Acertaron: está en {Belleville|Bélvil}.", id="c3", tono="animada", hold=0.15,
+     shots=[S(None, f"c:{H}@7.05", **CR), S("Acertaron", f"c:{H}@20.7", step="BELLEVILLE")], sfx=[("w:Acertaron", "ding", 0.3)],
+     sb=dict(accion="Jason cruza el jardín de la casa; el mapa marca el destino", objetivo="Confirmación"))
+beat("Hay que entrar forzando el garaje. Y adentro, entre trastos…", id="c4", tono="intriga", hold=0.0,
+     shots=[S(None, f"c:{H}@22.3", **CR), S("Y adentro", f"c:{H}@10.8", **CR)],
+     sb=dict(accion="Jason levanta la puerta del garaje; dentro, bicicleta, cajas y estanterías", objetivo="Entrada al hallazgo"))
+beat("un tablero lleno de notas. Los desconocidos tienen la misma cara, todo gira alrededor del seis, los autos desaparecen… "
+     "y no hay niños por ningún lado.", id="c5", tono="intriga", hold=0.15,
+     shots=[S(None, f"c:{H}@32.35", **CR), S("Los desconocidos", f"c:{H}@30.0", step="MISMA CARA", **CR),
+            S("alrededor del seis", f"c:{H}@34.75", step="6 6 6", **CR), S("los autos desaparecen", f"c:{H}@36.0", step="AUTOS QUE SE ESFUMAN", **CR),
+            S("y no hay niños", f"c:{H}@38.25", step="¿Y LOS NIÑOS?", **CR)],
+     sb=dict(accion="El tablero nota a nota: «IDENTICAL PEOPLE», una hoja llena de seises, «CARS ARE DISAPPEARING», «WHERE ARE ALL THE CHILDREN»",
+             plano="Franja 16:9 en tarjeta con rótulo traducido", objetivo="Escalada: cada nota, más rara"))
+beat("Tampoco entiende por qué no puede salir de Leonida.", id="c6", tono="intriga", hold=0.05,
+     shots=[S(None, f"c:{H}@40.35", step="¿POR QUÉ NO PUEDO IRME?", **CR)],
+     sb=dict(accion="Nota verde: «WHY CAN'T I LEAVE?» y «Why can't I leave Leonida?»", objetivo="Escalada"))
+beat("Y jura que no hay nada detrás de las puertas cerradas.", id="c7", tono="intriga", hold=0.1,
+     shots=[S(None, f"c:{H}@43.05", step="NADA TRAS LAS PUERTAS", **CR)],
+     sb=dict(accion="Cartel: «THERE IS NOTHING BEHIND CLOSED DOORS»", objetivo="Escalada"))
+beat("Lo último que anotó: el crimen se disparó hace poco. ¿Será porque tú empezaste a jugar?", id="c8", tono="sorpresa", hold=0.3,
+     shots=[S(None, f"c:{H}@45.75", step="EL CRIMEN SUBE", **CR), S("Será porque", f"c:{H}@50.45", **CR)],
+     sfx=[("w:empezaste a jugar", "impact", 0.3)],
+     sb=dict(accion="Una gráfica que se dispara; Jason en el garaje bajo el letrero «SIMULANTS RISE»", objetivo="Remate: el jugador es la prueba"))
+beat("Es la número cuarenta y dos de las cincuenta cosas del video relacionado. ¿Y si el del tablero tiene razón?", id="c9",
+     tono="intriga", hold=1.6,
+     shots=[S(None, "g:rel", num=42, nivel=4, lines=["La casa de la foto de 2021"], cues=["video relacionado"])],
+     sfx=[(0.0, "pop", 0.45), ("w:video relacionado", "ding", 0.4)],
+     sb=dict(accion="Miniatura del vídeo largo, «Nº 42 de 50», Obsesiómetro en el nivel 4, flecha al vídeo relacionado",
+             plano="Gráfico propio", objetivo="Pregunta abierta y paso al vídeo largo"))
+
+FOLDER = f"{BASE}/SHORT_03"
+VIDEO = video("s50c", FOLDER, "La casa de GTA 6 donde alguien sabe que está en un videojuego", "GTA 6 · HALLAZGO", B,
+              music("mystery", 5031, marks=[(None, 1), ("c5", 2), ("c8", 3), ("c9", 1)]),
+              [H], 4,
+              {"Primeros 3 s": "Un tablero que dice «es una simulación» y la frase: alguien en GTA 6 sabe que vive en un videojuego.",
+               "Mitad": "El origen (la foto de 2021) y las notas del tablero, una más rara que otra.",
+               "Final": "El crimen subió hace poco… ¿por ti? Y una pregunta abierta hacia el vídeo relacionado.",
+               "Experiencia": "Una microhistoria de misterio con hallazgo real."})
+
+def thumbnail(c):
+    bg = frame_png(f"c:{H}@25.75", os.path.join(ROOT, FOLDER, "trabajo", "portada_fondo.png"), t_off=1.2)
+    portada(c, bg, ["ÉL SABE", "QUE ESTÁ EN", "UN JUEGO"], 4, card=(0.12, 0.0, 0.88, 1.0), sizes=[170, 130, 170], hl=(2,))

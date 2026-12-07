@@ -1,0 +1,61 @@
+"""SHORT_05 — «El puente de GTA 6 que se parte en dos… y lo controlas tú» (9:16). Función: sorpresa visual inmediata.
+
+Concepto: el puente levadizo abierto en el primer fotograma (Lucía en el borde, el agua debajo) → cómo se hace (la caseta y
+el panel: subir, bajar o partir en dos) → para qué sirve (quitarte de encima a la policía) → para qué lo usan otros (una
+rampa: Tomo lo salta con un superdeportivo… y acaba en el fondo del canal). Cierre: es la nº 12 de las 50; en el vídeo
+relacionado el puente se abre con las patrullas encima (lo que enseñan sus segundos 6–9).
+
+Partidas: IGN, «11 Things You Didn't Know You Could Do» (I7mNZv36mrQ, 4K; transcrito: «force your way inside the control
+room… lift, drop, or completely split the drawbridge open… avoid a police shootout during a multi-starred wanted level»),
+en recortes verticales; Tomo (Vice City Clips), «Tomo jumps a drawbridge in GTA 6» (Internet Archive), en franja 16:9
+limpia (sin su cámara, el título ni los subtítulos) sobre su fondo. Créditos en la descripción.
+"""
+from videos import ds_render as R
+from videos.s50 import S, EX, I, music, video, portada, frame_png, ROOT, BASE
+import os
+
+T = "vcTomoDb"
+B = []
+def beat(vo="", **k): B.append(dict(vo=vo, scene=(R.scene if not B else None), **{**EX, **k}))
+
+beat("Este puente de GTA 6 se parte en dos… y lo controlas tú.", id="e1", pre=0.05, tono="sorpresa", hold=0.2,
+     shots=[S(None, f"v:{I}@102.75@0.45", z=(1.0, 1.08), w=3.7)], sfx=[(0.0, "impact", 0.35)],
+     sb=dict(accion="Lucía en el borde del puente levadizo abierto; abajo, el agua", plano="Recorte vertical 4K", camara="Acercamiento lento",
+             sonido="Golpe + voz + juego", objetivo="Gancho: el puente partido en el primer fotograma"))
+beat("Llegas a la caseta de control…", id="e2", tono="animada", hold=0.0,
+     shots=[S(None, f"v:{I}@75.6@0.5", w=3.8), S("caseta", f"v:{I}@80.1@0.42", w=2.3)],
+     sb=dict(accion="Lucía llega en moto por el puente y entra en la caseta", objetivo="Cómo se hace"))
+beat("y desde este panel decides: subirlo, bajarlo o partirlo en dos.", id="e3", tono="animada", hold=0.15,
+     shots=[S(None, f"v:{I}@83.1@0.4", z=(1.0, 1.06), w=6.8)], sfx=[("w:partirlo en dos", "pop", 0.3)],
+     sb=dict(accion="Lucía ante el panel de control del puente", objetivo="Las tres opciones"))
+beat("Sirve, por ejemplo, para quitarte de encima a la policía: abres el puente… y que te sigan si pueden.", id="e4", tono="animada", hold=0.15,
+     shots=[S(None, f"v:{I}@96.1@0.5", w=2.9), S("abres el puente", f"v:{I}@99.1@0.5", w=3.5)],
+     sb=dict(accion="Lucía junto a una patrulla en la barrera; sube corriendo por el tablero inclinado", objetivo="Para qué sirve"))
+beat("Otros lo usan de rampa.", id="e5", tono="intriga", hold=0.05,
+     shots=[S(None, f"c:{T}@3.1")], sfx=[(0.0, "whoosh", 0.3)],
+     sb=dict(accion="Un superdeportivo verde acelera hacia el puente", plano="Clip de Tomo (franja 16:9)", objetivo="Giro: otro uso"))
+beat("Tomo lo intentó con un superdeportivo: despegó, voló entre los edificios…", id="e6", tono="sorpresa", hold=0.0,
+     shots=[S(None, f"c:{T}@5.6"), S("despegó", f"c:{T}@8.05"), S("voló", f"c:{T}@10.05")],
+     sb=dict(accion="El auto sube por la mitad levantada del puente y vuela entre las torres", objetivo="El salto"))
+beat("y terminó en el fondo del canal.", id="e7", tono="sorpresa", hold=0.5,
+     shots=[S(None, f"c:{T}@13.95")], sfx=[("w:fondo del canal", "impact", 0.3)],
+     sb=dict(accion="El auto cae al agua y se hunde", objetivo="Remate"))
+beat("Es la número doce de las cincuenta cosas del video relacionado. Y ahí, el puente se abre con las patrullas encima.", id="e8",
+     tono="intriga", hold=1.6,
+     shots=[S(None, "g:rel", num=12, nivel=1, lines=["El puente, con la policía encima"], cues=["video relacionado"])],
+     sfx=[(0.0, "pop", 0.45), ("w:video relacionado", "ding", 0.4)],
+     sb=dict(accion="Miniatura del vídeo largo, «Nº 12 de 50», Obsesiómetro en el nivel 1, flecha al vídeo relacionado",
+             plano="Gráfico propio", objetivo="Expectativa que cumplen los segundos 6–9 del vídeo largo"))
+
+FOLDER = f"{BASE}/SHORT_05"
+VIDEO = video("s50e", FOLDER, "El puente de GTA 6 que se parte en dos… y lo controlas tú", "GTA 6 · TRUCO", B,
+              music("synthpop", 5051, marks=[(None, 2), ("e5", 1), ("e6", 3), ("e8", 1)]),
+              [I, T], 1,
+              {"Primeros 3 s": "El puente levadizo partido en dos, con Lucía en el borde, y la frase: lo controlas tú.",
+               "Mitad": "La caseta y el panel; la huida de la policía por el tablero inclinado.",
+               "Final": "Tomo lo usa de rampa… y acaba en el fondo del canal; el vídeo relacionado enseña el puente con las patrullas encima.",
+               "Experiencia": "Sorpresa visual, truco útil y un salto absurdo."})
+
+def thumbnail(c):
+    bg = frame_png(f"v:{I}@102.75@0.45", os.path.join(ROOT, FOLDER, "trabajo", "portada_fondo.png"), t_off=2.2)
+    portada(c, bg, ["EL PUENTE", "LO ABRES", "TÚ"], 1, sizes=[150, 150, 210], hl=(2,))
