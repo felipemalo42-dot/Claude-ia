@@ -57,5 +57,5 @@ VIDEO = video("s50e", FOLDER, "El puente de GTA 6 que se parte en dos… y lo co
                "Experiencia": "Sorpresa visual, truco útil y un salto absurdo."})
 
 def thumbnail(c):
-    bg = frame_png(f"v:{I}@102.75@0.45", os.path.join(ROOT, FOLDER, "trabajo", "portada_fondo.png"), t_off=2.2)
+    bg = frame_png(f"v:{I}@102.75@0.45", os.path.join(ROOT, FOLDER, "trabajo", "portada_fondo.png"), t_off=0.1)
     portada(c, bg, ["EL PUENTE", "LO ABRES", "TÚ"], 1, sizes=[150, 150, 210], hl=(2,))
