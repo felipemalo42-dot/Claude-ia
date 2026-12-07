@@ -23,7 +23,7 @@ beat("Mito de GTA 6: ¿puedes tirarte de la montaña más alta del mapa en un {s
      sfx=[(0.0, "whoosh", 0.3)],
      sb=dict(accion="El scooter de movilidad en la cima, con el valle debajo; la camioneta por la autopista, rumbo a las montañas; otra vez el scooter, ya cerca del borde", plano="Recorte vertical",
              camara="Acercamiento lento", sonido="Viento del juego + voz", objetivo="Gancho: la pregunta del experimento"))
-beat("{LazarBeam|Lázar Bim} subió a comprobarlo. Arriba, nubes de verdad, que no dejan ver nada.", id="b2", tono="animada", hold=0.1,
+beat("Jason subió a comprobarlo. Arriba, nubes de verdad, que no dejan ver nada.", id="b2", tono="animada", hold=0.1,
      shots=[S(None, f"v:{L}@26.65@0.45", w=2.7), S("Arriba", f"v:{L}@29.6@0.42", z=(1.0, 1.04), w=2.9),
             S("ver nada", f"v:{L}@35.1@0.42", w=2.3)],
      sb=dict(accion="Llega a la cima en un buggy; de pie en la cumbre, las nubes tapan el valle", objetivo="Preparación del experimento"))
@@ -31,8 +31,8 @@ beat("Pero no venía por la vista. Venía por esto.", id="b3", tono="intriga", h
      shots=[S(None, f"v:{L}@32.4@0.42", w=2.5), S("Venía", f"v:{L}@39.7@0.41", w=1.2), S("esto", f"v:{L}@41.3@0.47", w=3.0)],
      sb=dict(accion="Mira el valle entre las nubes; camina hacia el scooter aparcado en la roca; en «esto», ya va montado en él",
              objetivo="Mini suspense"))
-beat("¿Y el paracaídas? Según él, los paracaídas son para cobardes.", id="b4", tono="animada", hold=0.15,
-     shots=[S(None, f"v:{L}@49.7@0.5", w=0.9), S("Según", f"v:{L}@44.17@0.47", dt=-0.34, w=2.1),
+beat("¿Y el paracaídas? No: los paracaídas son para cobardes.", id="b4", tono="animada", hold=0.15,
+     shots=[S(None, f"v:{L}@49.7@0.5", w=0.9), S("No:", f"v:{L}@44.17@0.47", dt=-0.34, w=2.1),
             S("son", f"v:{L}@46.37@0.42", w=1.8)], sfx=[("w:cobardes", "pop", 0.3)],
      sb=dict(accion="Junto a los conos del borde, una mochila verde en el suelo; él sube en el scooter por la ladera de la cima", objetivo="Humor: la regla del experimento"))
 beat("Al borde. Tres… dos… uno…", id="b5", tono="intriga", hold=0.1,
@@ -45,7 +45,7 @@ beat("Aguantó. Y el {scooter|escúter} siguió rodando montaña abajo, como si 
      shots=[S(None, f"v:{L}@66.02@0.5", step="SOBREVIVIÓ", w=2.5), S("rodando", f"v:{L}@69.0@0.5", z=(1.0, 1.04), w=2.8),
             S("nada", f"v:{L}@82.3@0.5", dt=0.75, w=1.6)], sfx=[(0.0, "ding", 0.35)],
      sb=dict(accion="Tirado junto al scooter al pie de la ladera; vuelve a montarse y sigue por un camino de tierra y luego por la carretera", objetivo="Resultado"))
-beat("Su veredicto: los {scooters|escúters} de movilidad son los mejores vehículos del juego. Y bajó… mirando el celular.", id="b8",
+beat("Veredicto: los {scooters|escúters} de movilidad son los mejores vehículos del juego. Y bajó… mirando el celular.", id="b8",
      tono="animada", hold=0.3, shots=[S(None, f"v:{L}@84.15@0.62", w=3.6), S("vehículos", f"v:{L}@87.95@0.5", w=1.4),
             S("Y bajó", f"v:{L}@72.2@0.41", w=2.6)],
      sb=dict(accion="En primera persona por la carretera, con el velocímetro casi a cero; de espaldas en el scooter; baja por el camino con el móvil en la mano", objetivo="Remate cómico"))
