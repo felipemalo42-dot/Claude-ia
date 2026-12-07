@@ -32,6 +32,9 @@ D.AUTHOR.update(AUTORES); D.EDITED |= set(AUTORES)
 # cortes de IGN que la detección (umbral 0,32) no ve, comprobados fotograma a fotograma: fundido con destello del muelle al
 # carrito de perros calientes (708,32-708,48)
 D.MANUAL_CUTS[C] = sorted(set(D.MANUAL_CUTS.get(C, []) + [708.32, 708.5]))
+# Short de IGN de la casa (franja 16:9 dentro de un vídeo vertical): la detección a 0,32 solo ve 5 de sus cortes. Fundidos
+# coche → foto (1,66-1,80) y foto → jardín (6,72-6,86); el resto, notas del tablero (detección a 0,12, revisada a ojo)
+D.MANUAL_CUTS["igHouseS"] = [1.66, 1.8, 6.72, 6.86, 28.733, 32.267, 34.667, 35.933, 38.2, 40.267, 42.967, 45.667, 48.1, 50.333]
 NOMBRES = {Q: "IGN · 99 Incredible Little Details", I: "IGN · 11 Things You Didn't Know You Could Do",
            C: "IGN · I Fed Jason 55,780 Calories", L: "LazarBeam · Testing Everything In GTA 6",
            "igHouseS": "IGN · Short de la casa de 2021", "vcTomoDb": "Tomo (Vice City Clips) · salto del puente levadizo"}

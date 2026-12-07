@@ -38,7 +38,7 @@ beat("Tomo lo intentó con un superdeportivo: despegó, voló entre los edificio
      shots=[S(None, f"c:{T}@5.6"), S("despegó", f"c:{T}@8.05"), S("voló", f"c:{T}@10.05")],
      sb=dict(accion="El auto sube por la mitad levantada del puente y vuela entre las torres", objetivo="El salto"))
 beat("y terminó en el fondo del canal.", id="e7", tono="sorpresa", hold=0.5,
-     shots=[S(None, f"c:{T}@13.95")], sfx=[("w:fondo del canal", "impact", 0.3)],
+     shots=[S(None, f"c:{T}@14.52"), S("fondo del canal", f"c:{T}@15.95")], sfx=[("w:fondo del canal", "impact", 0.3)],
      sb=dict(accion="El auto cae al agua y se hunde", objetivo="Remate"))
 beat("Es la número doce de las cincuenta cosas del video relacionado. Y ahí, el puente se abre con las patrullas encima.", id="e8",
      tono="intriga", hold=1.6,
