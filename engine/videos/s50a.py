@@ -1,7 +1,7 @@
 """SHORT_01 — «Así quedó Jason tras comer 55.780 calorías en GTA 6» (9:16). Función: comparación (antes/después) con giro.
 
 Concepto: la transformación de Jason contada como una microhistoria con giro, no como un recorte. Gancho: Jason con
-sobrepeso se mira la barriga (fotograma 1). Desarrollo: así empezó (puro músculo) → el atracón del día 1 (15.140 kcal) → la
+sobrepeso se mira la barriga (fotograma 1). Desarrollo: así empezó (puro músculo) → el atracón del día 1 (perros calientes, granizados, malteadas, cervezas: 15.140 kcal) → la
 aplicación apenas cambia → el giro: iba corriendo de un sitio a otro, sin querer hacía cardio → la solución absurda (un
 scooter de movilidad, hasta por la autopista) → batidos y cervezas → día 21: sobrepeso → vuelve en traje de baño al carrito
 del primer día. Cierre: el antes y el después, lado a lado, abren el vídeo relacionado (sus primeros 5 s). Es la nº 22 de
@@ -28,11 +28,11 @@ beat("Así quedó Jason después de comer {55.780|cincuenta y cinco mil setecien
 beat("Y así empezó: puro músculo. IGN quiso ver qué le pasa a su cuerpo si no para de comer.", id="a2", tono="animada", hold=0.1,
      shots=[S(None, f"v:{C}@0.4@0.5", z=(1.0, 1.05), step="DÍA 0", w=6.4), S("IGN quiso", f"v:{C}@65.1@0.45", z=(1.0, 1.06), w=4.0)],
      sb=dict(accion="Jason en forma, sin camiseta; el carrito de perros calientes Chihuahua", objetivo="Contraste: el punto de partida"))
-beat("Día uno: perros calientes, hamburguesas, malteadas…", id="a3", tono="animada", hold=0.0,
-     shots=[S(None, f"v:{C}@84.65@0.42", step="DÍA 1", w=1.8), S("hamburguesas", f"v:{C}@176.05@0.3", w=1.0),
+beat("Día uno: perros calientes, granizados, malteadas…", id="a3", tono="animada", hold=0.0,
+     shots=[S(None, f"v:{C}@84.65@0.42", step="DÍA 1", w=1.8), S("granizados", f"v:{C}@164.95@0.4", w=1.9),
             S("malteadas", f"v:{C}@185.55@0.27", w=2.9)],
-     sfx=[("w:hamburguesas", "pop", 0.25), ("w:malteadas", "pop", 0.25)],
-     sb=dict(accion="Jason come un perro caliente en el puesto, una hamburguesa en el mostrador y una malteada", plano="Montaje rápido",
+     sfx=[("w:granizados", "pop", 0.25), ("w:malteadas", "pop", 0.25)],
+     sb=dict(accion="Jason come un perro caliente en el puesto, sorbe un granizado en una tienda y bebe una malteada", plano="Montaje rápido",
              objetivo="Ritmo: el atracón"))
 beat("y cervezas hasta la noche. Más de quince mil calorías en un solo día.", id="a4", tono="sorpresa", hold=0.2,
      shots=[S(None, f"v:{C}@346.55@0.32", w=3.4), S("Más de quince mil", f"v:{C}@88.05@0.3", step="15.140 KCAL", w=1.9)],

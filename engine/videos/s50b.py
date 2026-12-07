@@ -26,7 +26,7 @@ beat("{LazarBeam|Lázar Bim} subió a comprobarlo. Arriba, nubes de verdad, que 
      shots=[S(None, f"v:{L}@27.1@0.45", w=3.8), S("Arriba", f"v:{L}@31.1@0.42", z=(1.0, 1.05), w=7.8)],
      sb=dict(accion="Un buggy llega a la cima; LazarBeam de pie entre las nubes", objetivo="Preparación del experimento"))
 beat("Pero no venía por la vista. Venía por esto.", id="b3", tono="intriga", hold=0.1,
-     shots=[S(None, f"v:{L}@39.05@0.36", w=3.9)],
+     shots=[S(None, f"v:{L}@39.05@0.41", w=3.9)],
      sb=dict(accion="Camina hacia el scooter aparcado en la roca", objetivo="Mini suspense"))
 beat("¿Y el paracaídas? Según él, los paracaídas son para cobardes.", id="b4", tono="animada", hold=0.15,
      shots=[S(None, f"v:{L}@43.05@0.42", w=5.3)], sfx=[("w:cobardes", "pop", 0.3)],
