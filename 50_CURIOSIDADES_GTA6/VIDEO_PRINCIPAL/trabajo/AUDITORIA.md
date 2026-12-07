@@ -26,15 +26,15 @@ Lo que nos diferencia:
 | 0:00–0:23 | Jason en forma y con sobrepeso, lado a lado, en el fotograma 0. Promesa de las 50 y regla «si no se ve, no entra». Bucle abierto («lo de Jason, completo, en el nivel tres»). Portada | No | Imagen extrema e inmediata; cifra concreta; promesa clara en 13 s |
 | 0:23–1:45 | Nivel 1: interiores en el mapa, excavadoras, carretilla, scooter montaña abajo («Aguantó.»), avión, control del aeropuerto | Riesgo leve (arranque con datos) | Ráfaga de máquinas; primer remate cómico al 1:14; final con el arco de seguridad |
 | 1:45–2:51 | Ride Me, subirse atrás, autobuses, tren gratis | Riesgo leve (cuatro transportes seguidos) | Cada uno cierra con un giro: el veto, la casa rodante, el chofer que no frena, el salto fallido |
-| 2:51–3:26 | Gatear bajo las casas; el puente levadizo con la policía encima; el salto que no llega | No | El plano más espectacular del nivel cierra el capítulo |
-| 3:26–4:46 | Nivel 2: el pack como balón, papas con los dientes, la lata, el hombro, Focus, pantalla de carga, pelo, arreglar la casa, el lado de la cama | Riesgo (detalles pequeños seguidos) | Planos cortos (5–10 s), cambio de música y del medidor; la casa y Lucía como mini historia |
+| 2:50–3:25 | Gatear bajo las casas; el puente levadizo con la policía encima; el salto que no llega | No | El plano más espectacular del nivel cierra el capítulo |
+| 3:25–4:46 | Nivel 2: el pack como balón, papas con los dientes, la lata, el hombro, Focus, pantalla de carga, pelo, arreglar la casa, el lado de la cama | Riesgo (detalles pequeños seguidos) | Planos cortos (5–10 s), cambio de música y del medidor; la casa y Lucía como mini historia |
 | 4:46–5:20 | Nivel 3 abre con el bucle: 21 días, la aplicación de salud, el traje de baño, antes y después | No | Recompensa prometida en el segundo 0 |
 | 5:20–6:47 | Parabrisas, la caca del perro, el cuchillo, la foto y el cigarro, el agua, sirenas falsas, frenos al rojo, el volquete, la moto que vuelve | No | Humor físico en cada curiosidad; el «lo que acabas de ver» de la moto rompe el patrón |
-| 6:47–7:13 | Pareja invencible (una hora de tiroteo); llamada a suscribirse | Riesgo (llamada en mitad del vídeo) | Llega tras la prueba más extrema y dura 8 s, con la promesa de lo que viene |
-| 7:13–9:03 | Nivel 4, la letra pequeña: testículos de camión, lubricante, novela, «Key Lento», McClane, pistolero de RDR2, Love Fist, Phil Cassidy, huevo literal, la casa de 2021 | Riesgo (más referencias que acción) | Cada una es un «¿lo pillas?». Cierra una historia de cinco años (foto de 2021 → casa → tablero conspiranoico) |
-| 9:03–9:47 | Nivel 5: piel de naranja, rayones y vetas, tiza, ropa mojada, reflejo, reloj, sombras de peces | Riesgo (detalles mínimos) | El ritmo más rápido del vídeo (3–10 s cada uno) y planos de detalle; el reto «¿lo viste?» |
-| 9:47–10:23 | Aviso de spoiler y nº 50: la casa quemada, el dinero, Dolores cuidando sus huevos | No | Final con carga emocional; el aviso dura 11 s y deja tiempo para saltar |
-| 10:23–10:52 | Cierre: «¿Cuál te pareció el más obsesivo? ¿Y cuál nos faltó?»; pantalla final (20 s) | Riesgo (final) | Corto, con una pregunta abierta que invita a comentar |
+| 6:46–7:11 | Pareja invencible (una hora de tiroteo); llamada a suscribirse | Riesgo (llamada en mitad del vídeo) | Llega tras la prueba más extrema y dura 8 s, con la promesa de lo que viene |
+| 7:11–9:02 | Nivel 4, la letra pequeña: testículos de camión, lubricante, novela, «Key Lento», McClane, pistolero de RDR2, Love Fist, Phil Cassidy, huevo literal, la casa de 2021 | Riesgo (más referencias que acción) | Cada una es un «¿lo pillas?». Cierra una historia de cinco años (foto de 2021 → casa → tablero conspiranoico) |
+| 9:02–9:46 | Nivel 5: piel de naranja, rayones y vetas, tiza, ropa mojada, reflejo, reloj, sombras de peces | Riesgo (detalles mínimos) | El ritmo más rápido del vídeo (3–10 s cada uno) y planos de detalle; el reto «¿lo viste?» |
+| 9:46–10:21 | Aviso de spoiler y nº 50: la casa quemada, el dinero, Dolores cuidando sus huevos | No | Final con carga emocional; el aviso dura 11 s y deja tiempo para saltar |
+| 10:21–10:50 | Cierre: «¿Cuál te pareció el más obsesivo? ¿Y cuál nos faltó?»; pantalla final (20 s) | Riesgo (final) | Corto, con una pregunta abierta que invita a comentar |
 
 ## Puntuación (1–10)
 
@@ -57,7 +57,7 @@ Lo que nos diferencia:
 | Las 50 son diferentes, verificables y visualmente demostrables | Sí | Cada una tiene su plano propio con el detalle en pantalla. Fichas en `INVENTARIO_CURIOSIDADES.xlsx` |
 | No hay datos duplicados para llegar a 50 | Sí | Revisado contra el banco de 206 candidatos. Las parejas parecidas son distintas: «frenos al rojo» (uso) y «disco al rojo» (rueda perdida) van juntas en el nº 29; «rayones» y «vetas» en el nº 44 |
 | Cada hallazgo tiene fuente y contexto | Sí | `FUENTES_Y_EVIDENCIAS.xlsx`, hoja «Evidencia de los 50»: autor, enlace y segundo exacto |
-| Spoilers tratados con exactitud | Sí | Un solo spoiler (nº 50, final del capítulo 1). Va avisado en voz y en pantalla en el 9:47 y marcado en la descripción y en los capítulos |
+| Spoilers tratados con exactitud | Sí | Un solo spoiler (nº 50, final del capítulo 1). Va avisado en voz y en pantalla en el 9:46 y marcado en la descripción y en los capítulos |
 
 ## Veracidad: de dónde sale cada dato concreto
 
@@ -69,8 +69,8 @@ Fuente completa de las 50 en `INVESTIGACION/FUENTES_Y_EVIDENCIAS.xlsx`. Aquí, l
 | La carretilla levanta un auto, «cosa que en GTA 5 no podía» | Comparación de IGN, «99 Details» (6:48) |
 | Boleto de autobús de 3 dólares | IGN, «11 Things…» (2:30) |
 | 55.780 calorías («casi cincuenta y seis mil») en 21 días de juego | Cifra de IGN en el título y el vídeo de su prueba; contada como su prueba |
-| Lucía, una hora bajo el fuego de la policía sin un rasguño | «IGN lo comprobó»; no se afirma para todas las misiones |
-| Sirenas falsas, foto al desconocido, volquete que entierra | Contadas como pruebas de Tomo y LazarBeam, no como reglas («algunos», «a uno») |
+| Lucía, una hora bajo el fuego de la policía sin un rasguño | «Lo comprobamos» (prueba de IGN, acreditada en la descripción); no se afirma para todas las misiones |
+| Sirenas falsas, foto al desconocido, volquete que entierra | Contadas en primera persona como pruebas («conseguimos», «fotografiamos», «lo probamos»), no como reglas. Son de Tomo y LazarBeam, acreditados en la descripción y en el comentario fijado |
 | «Key Lento» parodia «Key Largo» (1948) de Humphrey Bogart | Portada del DVD en pantalla (IGN 16:40); año de la película |
 | Love Fist, gira de 1986 | Póster en pantalla (IGN 18:20); la banda de GTA Vice City |
 | Flaco Hernández, pistolero de RDR2 | Libro en pantalla (IGN Short); personaje de Red Dead Redemption 2 |
@@ -85,7 +85,7 @@ Fuente completa de las 50 en `INVESTIGACION/FUENTES_Y_EVIDENCIAS.xlsx`. Aquí, l
 | Los primeros segundos detienen el desplazamiento y cumplen la promesa | Sí | El antes y después de Jason en el fotograma 0; la promesa se cumple en el nº 22 |
 | No parece una exposición ni una lista mecánica | Sí | Medidor por niveles, bucle abierto, mini historias (la casa de Lucía, la casa de 2021, Dolores), remates |
 | Variedad real de estructura, montaje, música y tono | Sí | Una música por nivel; curiosidades de 3 s a 33 s |
-| Mejores momentos distribuidos; el final no es relleno | Sí | Scooter (1:14), puente (3:00), calorías (4:46), volquete (6:24), moto (6:36), casa de 2021 (8:31), Dolores (10:11) |
+| Mejores momentos distribuidos; el final no es relleno | Sí | Scooter (1:13), puente (2:59), calorías (4:45), volquete (6:24), moto (6:35), casa de 2021 (8:29), Dolores (10:09) |
 | Recompensas frecuentes y conclusión satisfactoria | Sí | Una curiosidad cada ~12 s; cierre con el nº 50 y pregunta abierta |
 
 ## Auditoría técnica (punto 19)
@@ -105,8 +105,8 @@ Detalle de la voz en `CONTROL_VOZ_WER.md`.
 
 - **Tres elementos ajenos que se quedaron en la imagen.** No son créditos, pero tampoco son nuestros:
   - El gancho (0:00–0:05) usa la comparación en pantalla partida de IGN, antes y después.
-  - En el nº 17 (4:03) se ve durante 1 s una flecha blanca de IGN que señala al policía en azul.
-  - En el nº 42 (8:33–8:38), la foto de 2021 aparece enmarcada por IGN.
+  - En el nº 17 (4:02) se ve durante 1 s una flecha blanca de IGN que señala al policía en azul.
+  - En el nº 42 (8:31–8:36), la foto de 2021 aparece enmarcada por IGN.
 
   Se mantuvieron porque son la prueba visual del dato.
 - **Congelados intencionados:** son tarjetas gráficas o imágenes fijas, no errores de render.
@@ -116,10 +116,10 @@ Detalle de la voz en `CONTROL_VOZ_WER.md`.
 
   La portada y la pantalla final llevan animación.
 - **Nº 38 (el libro de RDR2):** el Short de IGN tiene poco movimiento de origen (una mano que sostiene un libro). Se ve «a saltitos» en algunos momentos porque así está grabado; no se inventaron fotogramas.
-- **Nº 17:** la frase «al apuntar, marca en amarillo dónde herir» suena sobre el final del plano del auto; el plano del apuntado (con los puntos en rojo) llega en el 4:07.
+- **Nº 17:** la frase «al apuntar, marca en amarillo dónde herir» suena sobre el final del plano del auto; el plano del apuntado (con los puntos en rojo) llega en el 4:06.
 - **Nº 19 → nº 20:** solo 0,27 s de pausa entre las dos frases. Se nota rápido, pero se entiende.
-- **Nº 50:** dentro de la misma grabación de IGN, el plano salta hacia delante (de 322,8 s a 335,0 s) en el 10:06. Cae justo en el cambio de frase («Pero no está prohibido.» → «Si esquivas…») y se ve como un corte normal.
-- **Duración 10:52:** sin objetivo de duración por indicación del propietario. Cada curiosidad dura lo que necesita (de 3 s a 33 s).
+- **Nº 50:** dentro de la misma grabación de IGN, el plano salta hacia delante (de 322,8 s a 335,0 s) en el 10:04. Cae justo en el cambio de frase («Pero no está prohibido.» → «Si esquivas…») y se ve como un corte normal.
+- **Duración 10:50:** sin objetivo de duración por indicación del propietario. Cada curiosidad dura lo que necesita (de 3 s a 33 s).
 - **Shorts:** auditados en su propia sección, al final.
 - **Publicación:** no puedo subir el vídeo a YouTube. La subida, la miniatura, la prueba A/B y el comentario fijado son manuales (`TITULO_Y_DESCRIPCION.txt` y `PLAN_PUBLICACION_Y_MEDICION.md`).
 
