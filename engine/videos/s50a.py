@@ -56,7 +56,7 @@ beat("Hizo falta más de una semana de juego. Día veintiuno: sobrepeso, poco m�
 beat("Y lo celebró volviendo en traje de baño al carrito de perros calientes del primer día.", id="a10", tono="calma", hold=0.3,
      shots=[S(None, f"v:{C}@708.55@0.45", w=11.9)],
      sb=dict(accion="Jason con sobrepeso, de espaldas, camina hasta el puesto Chihuahua", objetivo="Cierre de la historia (vuelta al inicio)"))
-beat("El antes y el después, lado a lado, abren el video relacionado. Y es solo una de cincuenta cosas de GTA 6.", id="a11", tono="intriga", hold=1.6,
+beat("El antes y el después, lado a lado, abren el video relacionado. Y es solo una de las cincuenta.", id="a11", tono="intriga", hold=1.6,
      shots=[S(None, "g:rel", num=22, nivel=3, lines=["El antes y el después de Jason, al empezar"], cues=["video relacionado"])],
      sfx=[(0.0, "pop", 0.45), ("w:video relacionado", "ding", 0.4)],
      sb=dict(accion="Miniatura del vídeo largo, «Nº 22 de 50», Obsesiómetro en el nivel 3, flecha al vídeo relacionado",
