@@ -18,15 +18,15 @@ B = []
 def beat(vo="", **k): B.append(dict(vo=vo, scene=(R.scene if not B else None), **{**EX, **k}))
 
 beat("Mito de GTA 6: ¿puedes tirarte de la montaña más alta del mapa en un {scooter|escúter} de movilidad… y sobrevivir?", id="b1",
-     pre=0.05, tono="intriga", hold=0.25, shots=[S(None, f"v:{L}@51.15@0.5", z=(1.0, 1.05), step="EL MITO", w=2.2), S("puedes", f"v:{L}@22.1@0.47", w=2.3),
-            S("del", f"v:{L}@25.42@0.5", w=1.0), S("scooter", f"v:{L}@52.65@0.5", z=(1.0, 1.06), w=3.0)],
+     pre=0.05, tono="intriga", hold=0.25, shots=[S(None, f"v:{L}@51.15@0.5", z=(1.0, 1.05), step="EL MITO", w=2.2), S("puedes", f"v:{L}@22.1@0.47", w=3.2),
+            S("scooter", f"v:{L}@52.65@0.5", z=(1.0, 1.06), w=3.0)],
      sfx=[(0.0, "whoosh", 0.3)],
-     sb=dict(accion="El scooter de movilidad en la cima, con el valle debajo; la camioneta rumbo a la montaña; la montaña de lejos; otra vez el scooter, ya cerca del borde", plano="Recorte vertical",
+     sb=dict(accion="El scooter de movilidad en la cima, con el valle debajo; la camioneta por la autopista, rumbo a las montañas; otra vez el scooter, ya cerca del borde", plano="Recorte vertical",
              camara="Acercamiento lento", sonido="Viento del juego + voz", objetivo="Gancho: la pregunta del experimento"))
 beat("{LazarBeam|Lázar Bim} subió a comprobarlo. Arriba, nubes de verdad, que no dejan ver nada.", id="b2", tono="animada", hold=0.1,
      shots=[S(None, f"v:{L}@26.65@0.45", w=2.7), S("Arriba", f"v:{L}@29.6@0.42", z=(1.0, 1.04), w=2.9),
             S("ver nada", f"v:{L}@35.1@0.42", w=2.3)],
-     sb=dict(accion="Llega a la cima en una cuatrimoto; de pie en la cumbre, las nubes tapan el valle", objetivo="Preparación del experimento"))
+     sb=dict(accion="Llega a la cima en un buggy; de pie en la cumbre, las nubes tapan el valle", objetivo="Preparación del experimento"))
 beat("Pero no venía por la vista. Venía por esto.", id="b3", tono="intriga", hold=0.1,
      shots=[S(None, f"v:{L}@32.4@0.42", w=2.5), S("Venía", f"v:{L}@39.7@0.41", w=1.2), S("esto", f"v:{L}@41.3@0.47", w=3.0)],
      sb=dict(accion="Mira el valle entre las nubes; camina hacia el scooter aparcado en la roca; en «esto», ya va montado en él",

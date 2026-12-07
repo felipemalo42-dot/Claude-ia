@@ -1,4 +1,4 @@
-"""SHORT_04 — «Este agua de GTA 6 esconde un detalle que casi nadie ve» (9:16). Función: detalle visual difícil de ver (reto).
+"""SHORT_04 — «Esta agua de GTA 6 esconde un detalle que casi nadie ve» (9:16). Función: detalle visual difícil de ver (reto).
 
 Concepto: un reto con bucle abierto. Gancho: agua clara junto a un muelle y la pregunta («¿lo encuentras?»); la respuesta se
 promete para el final. Mientras, «dos fáciles» del agua (la ola en círculos al empujar a alguien y la estela al volver
@@ -17,7 +17,7 @@ import os
 B = []
 def beat(vo="", **k): B.append(dict(vo=vo, scene=(R.scene if not B else None), **{**EX, **k}))
 
-beat("Este agua de GTA 6 esconde un detalle que casi nadie ve. ¿Lo encuentras?", id="d1", pre=0.05, tono="intriga", hold=0.2,
+beat("Esta agua de GTA 6 esconde un detalle que casi nadie ve. ¿Lo encuentras?", id="d1", pre=0.05, tono="intriga", hold=0.2,
      shots=[S(None, f"v:{Q}@799.75@0.45", z=(1.0, 1.06), step="¿LO VES?", w=3.6)], sfx=[(0.0, "whoosh", 0.3)],
      sb=dict(accion="Agua clara y verde junto a un muelle de madera, con piedras en el fondo", plano="Recorte vertical 4K",
              camara="Acercamiento lento", sonido="Agua + voz", objetivo="Gancho: el reto"))
@@ -51,7 +51,7 @@ beat("Es la número cuarenta y nueve de las cincuenta del video relacionado. Niv
              plano="Gráfico propio", objetivo="Reto cumplido y pregunta para comentarios"))
 
 FOLDER = f"{BASE}/SHORT_04"
-VIDEO = video("s50d", FOLDER, "Este agua de GTA 6 esconde un detalle que casi nadie ve", "GTA 6 · ¿LO VES?", B,
+VIDEO = video("s50d", FOLDER, "Esta agua de GTA 6 esconde un detalle que casi nadie ve", "GTA 6 · ¿LO VES?", B,
               music("nature", 5041, marks=[(None, 1), ("d2", 2), ("d6", 1), ("d8", 2), ("d9", 1)], quiet=("d7",)),
               [Q], 5,
               {"Primeros 3 s": "Agua clara junto a un muelle y un reto: hay un detalle que casi nadie ve.",
