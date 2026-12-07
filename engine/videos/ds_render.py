@@ -147,8 +147,10 @@ def validate(ctx, verbose=True):
         d = s["t1"] - s["t0"] + 0.17; path, loc, avail, kind = window(s)
         if not os.path.exists(path): bad.append((s, "falta el tramo")); continue
         if d > avail: bad.append((s, f"dura {d:.2f} s y solo hay {avail:.2f} s continuos"))
-        # el mismo momento del original no sale dos veces (aunque sea con otro encuadre)
+        # el mismo momento del original no sale dos veces (aunque sea con otro encuadre); la única excepción es una repetición
+        # buscada y anunciada (replay=True: «vuelve a mirar…», con rótulo en pantalla), que no cuenta como material nuevo
         k, vid, T0, cx = parse(s["src"]); seg = (T0, T0 + (s["t1"] - s["t0"]) * MZ.rate(vid))
+        if s.get("replay"): continue
         for o in used.get(vid, []):
             if seg[0] < o[1] - 0.05 and o[0] < seg[1] - 0.05: bad.append((s, f"repite material de {vid} ({o[0]:.1f}-{o[1]:.1f})"))
         used.setdefault(vid, []).append(seg)
