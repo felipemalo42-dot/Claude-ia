@@ -34,7 +34,7 @@ beat("Sirve, por ejemplo, para quitarte de encima a la policía: abres el puente
 beat("Otros lo usan de rampa.", id="e5", tono="intriga", hold=0.05,
      shots=[S(None, f"c:{T}@3.1")], sfx=[(0.0, "whoosh", 0.3)],
      sb=dict(accion="Un superdeportivo verde acelera hacia el puente", plano="Clip de Tomo (franja 16:9)", objetivo="Giro: otro uso"))
-beat("Lo probaron con un superdeportivo: despegó, voló entre los edificios…", id="e6", tono="sorpresa", hold=0.0,
+beat("Lo probamos con un superdeportivo: despegó, voló entre los edificios…", id="e6", tono="sorpresa", hold=0.0,
      shots=[S(None, f"c:{T}@5.6"), S("despegó", f"c:{T}@8.05"), S("voló", f"c:{T}@10.05")],
      sb=dict(accion="El auto sube por la mitad levantada del puente y vuela entre las torres", objetivo="El salto"))
 beat("y terminó en el fondo del canal.", id="e7", tono="sorpresa", hold=0.5,

@@ -178,7 +178,7 @@ it(3, "La carretilla elevadora ya levanta autos", 1, [
 ])
 it(4, "El scooter que sobrevive a la montaña", 1, [
     ("Y sí, hasta los {scooters|escúters} de movilidad. Son lentísimos…", [(Q, 417.0, 427.0)], "Scooter de movilidad junto a un camión"),
-    ("pero {LazarBeam|Lázar Bim} quiso comprobar si uno aguantaba una caída desde la montaña más alta del mapa. Sin paracaídas.",
+    ("pero quisimos comprobar si uno aguantaba una caída desde la montaña más alta del mapa. Sin paracaídas.",
      [(L, 41.5, 58.0)], "El scooter en la cima, entre nubes, y el salto", dict(plano="Partida de LazarBeam sin su cámara", align_end=True)),
     ("Aguantó.", [(L, 58.0, 66.5)], "En el aire… aterriza y sigue rodando montaña abajo", dict(pre=2.6, hold=2.6, tono="sorpresa")),
 ])
@@ -274,7 +274,7 @@ it(21, "Cada uno tiene su lado de la cama", 2, [
 
 # ================================================================ NIVEL 3 · LO VES SI HACES EL TONTO
 it(22, "55.780 calorías después", 3, [
-    ("Te lo prometí. IGN quiso ver qué pasaba si Jason comía sin parar. Así empezó.", [(C, 0.3, 6.87), (C, 66.42, 68.95)], "Jason en forma, sin camiseta; el carrito de perros calientes",
+    ("Te lo prometí. Quisimos ver qué pasaba si Jason comía sin parar. Así empezó.", [(C, 0.3, 6.87), (C, 66.42, 68.95)], "Jason en forma, sin camiseta; el carrito de perros calientes",
      dict(chapter=(3, "LO VES SI HACES EL TONTO"))),
     ("Veintiún días de juego y casi cincuenta y seis mil calorías después, la aplicación de salud lo dice sin rodeos: "
      "sobrepeso, poco músculo, grasa al máximo.", [(C, 672.62, 678.5), (C, 702.02, 704.1), (C, 688.08, 691.89)], "Jason con sobrepeso en la cocina; de frente en el lago; la app: «Overweight · Muscle Low · Body Fat Max»"),
@@ -286,15 +286,15 @@ it(23, "La canasta que rompe tu propio parabrisas", 3, [
      "Tiro a canasta bajo la casa; el balón revienta el parabrisas"),
 ])
 it(24, "Puedes recoger la caca de tu perro (y lanzarla)", 3, [
-    ("Cuando tu perro hace sus necesidades, puedes recogerlas con una bolsa… o lanzárselas a una bañista, como hizo {KreekCraft|Krík Kraft}.",
+    ("Cuando tu perro hace sus necesidades, puedes recogerlas con una bolsa… o lanzárselas a una bañista, como hicimos nosotros.",
      [("vcKreekPoop", 2.31, 3.38), ("vcKreekPoop", 6.37, 9.92), ("vcKreekPoop", 10.01, 13.5)], "Perro en la playa; la bolsa vuela hacia una bañista", dict(plano="Clip de KreekCraft sin su cámara", hold=-0.05)),
 ])
 it(25, "Un cuchillo lanzado abre una puerta", 3, [
     ("Lanza un cuchillo a una puerta y se queda clavado… o la abre de golpe.", [(Q, 916.5, 922.5)], "Lucía lanza un cuchillo y la puerta se abre"),
 ])
 it(26, "Hazle una foto a un desconocido…", 3, [
-    ("A algunos no les gusta salir en tus fotos. Tomo fotografió a este señor, que le tiró el cigarro… "
-     "y en la siguiente foto lo captó a punto de soltarle un puñetazo.", [("vcTomoPho", 3.22, 12.85)],
+    ("A algunos no les gusta salir en tus fotos. Fotografiamos a este señor, que nos tiró el cigarro… "
+     "y en la siguiente foto lo captamos a punto de soltarnos un puñetazo.", [("vcTomoPho", 3.22, 12.85)],
      "Foto a un desconocido; le lanza el cigarro; segunda foto con el puño en alto", dict(plano="Clip de Tomo sin su cámara", hold=0.0)),
 ])
 it(27, "Cuanto más alto lo lanzas, más salpica", 3, [
@@ -304,7 +304,7 @@ it(27, "Cuanto más alto lo lanzas, más salpica", 3, [
     ("Y cuanto más alto lo lanzas, más grande es el chapuzón.", [(Q, 790.37, 796.0)], "Lanzado desde un muelle alto: gran salpicadura"),
 ])
 it(28, "Sirenas de mentira", 3, [
-    ("Con sirenas en un vehículo que no es de la policía, Tomo consiguió que los autos le abrieran paso… "
+    ("Con sirenas en un vehículo que no es de la policía, conseguimos que los autos nos abrieran paso… "
      "hasta que la policía de verdad se dio cuenta.", [("vcTomoSir", 2.21, 9.05), ("vcTomoSir", 10.9, 11.95), ("vcTomoSir", 12.15, 13.5)], "De noche, los autos se apartan; una patrulla reacciona",
      dict(plano="Clip de Tomo sin su cámara")),
 ])
@@ -314,19 +314,19 @@ it(29, "El disco de freno al rojo", 3, [
      "De noche, el disco al rojo bajo un auto sin rueda; abolladuras"),
 ])
 it(30, "El volquete descarga de verdad", 3, [
-    ("Los volquetes descargan de verdad: la caja se levanta y las rocas caen una a una. {LazarBeam|Lázar Bim} lo probó encima de unos obreros…",
+    ("Los volquetes descargan de verdad: la caja se levanta y las rocas caen una a una. Lo probamos encima de unos obreros…",
      [(L, 627.5, 640.0)], "Volquete en una obra; la caja sube y caen las rocas", dict(plano="Partida de LazarBeam sin su cámara")),
     ("y a uno lo dejó enterrado.", [(L, 640.0, 643.5)], "Un obrero bajo las rocas", dict(hold=0.8)),
 ])
 it(31, "La moto regresa por ti", 3, [
     ("", [("vcCohhBike", 0.0, 2.2)], "La moto cae encima de Lucía", dict(dur=2.2, mus=("dembow", 2))),
-    ("Lo que acabas de ver es la partida de {CohhCarnage|Kóu Kárnach}: Lucía se cayó de la moto… y la moto, que siguió sola, volvió por ella.",
+    ("Lo que acabas de ver nos pasó jugando: Lucía se cayó de la moto… y la moto, que siguió sola, volvió por ella.",
      [("vcCohhBike", 2.2, 11.2)], "Lucía tendida en la calle junto a la moto", dict(plano="Clip de CohhCarnage (retrato centrado)", hold=0.1)),
 ])
 it(32, "Tu pareja es invencible fuera de misión", 3, [
     ("Y para cerrar el nivel, la prueba más extrema. Fuera de las misiones, tu pareja es invencible.", [(I, 433.5, 446.0)],
      "Lucía junto a Jason en pleno tiroteo con la policía", dict(align_end=True)),
-    ("IGN lo comprobó: dejaron a Lucía en medio de un tiroteo con la policía durante una hora entera… y ni un rasguño.",
+    ("Lo comprobamos: dejamos a Lucía en medio de un tiroteo con la policía durante una hora entera… y ni un rasguño.",
      [(I, 446.0, 481.0)], "La policía dispara; Lucía sigue en pie junto a los agentes", dict(hold=1.5, tono="sorpresa")),
 ])
 beat("Si llegaste hasta aquí, ya sabes más de GTA 6 que mucha gente. Dale like y suscríbete, que lo que viene es para obsesivos.",
