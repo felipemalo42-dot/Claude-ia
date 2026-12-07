@@ -50,8 +50,8 @@ beat("Ni así. Cinco batidos de proteína y veinte cervezas después… los abdo
      shots=[S(None, f"v:{C}@576.0@0.55", w=1.4), S("Cinco", f"v:{C}@653.42@0.33", w=5.6)],
      sb=dict(accion="El scooter por la autopista, desde arriba; Jason bebe en la cocina, botella tras botella", objetivo="Escalada"))
 beat("Hizo falta más de una semana de juego. Día veintiuno: sobrepeso, poco músculo… y grasa al máximo.", id="a9", tono="sorpresa", hold=0.3,
-     shots=[S(None, f"v:{C}@672.6@0.5", dt=-1.63, w=4.3), S("Día veintiuno", f"v:{C}@686.45@0.5", step="DÍA 21", w=1.35),
-            S("sobrepeso", f"v:{C}@688.1@0.47", w=3.7)],
+     shots=[S(None, f"v:{C}@672.6@0.5", dt=-1.63, w=4.7), S("Día veintiuno", f"v:{C}@685.22@0.54", dt=0.3, step="DÍA 21", w=1.0),
+            S("sobrepeso", f"v:{C}@688.1@0.47", dt=-0.12, w=3.7)],
      sfx=[("w:Día veintiuno", "impact", 0.3)],
      sb=dict(accion="Jason en la cocina de su casa; sentado en la cama; la app: «Overweight · Muscle Low · Body Fat Max»", objetivo="Pago: la transformación"))
 beat("Y lo celebró volviendo en traje de baño al carrito de perros calientes del primer día.", id="a10", tono="calma", hold=0.3,

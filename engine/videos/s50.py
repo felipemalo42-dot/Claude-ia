@@ -30,8 +30,8 @@ Q, I, C, L = "QV9A1GYQ4Sc", "I7mNZv36mrQ", "nm8R4rk1-HM", "NwQKirh2dxE"
 AUTORES = {Q: "IGN", I: "IGN", C: "IGN", L: "LazarBeam", "igHouseS": "IGN", "vcTomoDb": "Tomo (Vice City Clips)"}
 D.AUTHOR.update(AUTORES); D.EDITED |= set(AUTORES)
 # cortes de IGN que la detección (umbral 0,32) no ve, comprobados fotograma a fotograma: fundido con destello del muelle al
-# carrito de perros calientes (708,32-708,48)
-D.MANUAL_CUTS[C] = sorted(set(D.MANUAL_CUTS.get(C, []) + [708.32, 708.5]))
+# carrito de perros calientes (708,32-708,48); día 21: Jason sentado en la cama (685,16-686,16) y primer plano (686,39), que se funde con el presentador
+D.MANUAL_CUTS[C] = sorted(set(D.MANUAL_CUTS.get(C, []) + [685.16, 686.16, 686.39, 708.32, 708.5]))
 # Short de IGN de la casa (franja 16:9 dentro de un vídeo vertical): la detección a 0,32 solo ve 5 de sus cortes. Fundidos
 # coche → foto (1,66-1,80) y foto → jardín (6,72-6,86); el resto, notas del tablero (detección a 0,12, revisada a ojo)
 D.MANUAL_CUTS["igHouseS"] = [1.66, 1.8, 6.72, 6.86, 28.733, 32.267, 34.667, 35.933, 38.2, 40.267, 42.967, 45.667, 48.1, 50.333]
