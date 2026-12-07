@@ -29,6 +29,9 @@ NIVELES = {1: "LO VES EN TU PRIMERA HORA", 2: "LO VES SI TE FIJAS", 3: "LO VES S
 Q, I, C, L = "QV9A1GYQ4Sc", "I7mNZv36mrQ", "nm8R4rk1-HM", "NwQKirh2dxE"
 AUTORES = {Q: "IGN", I: "IGN", C: "IGN", L: "LazarBeam", "igHouseS": "IGN", "vcTomoDb": "Tomo (Vice City Clips)"}
 D.AUTHOR.update(AUTORES); D.EDITED |= set(AUTORES)
+# cortes de IGN que la detección (umbral 0,32) no ve, comprobados fotograma a fotograma: fundido con destello del muelle al
+# carrito de perros calientes (708,32-708,48)
+D.MANUAL_CUTS[C] = sorted(set(D.MANUAL_CUTS.get(C, []) + [708.32, 708.5]))
 NOMBRES = {Q: "IGN · 99 Incredible Little Details", I: "IGN · 11 Things You Didn't Know You Could Do",
            C: "IGN · I Fed Jason 55,780 Calories", L: "LazarBeam · Testing Everything In GTA 6",
            "igHouseS": "IGN · Short de la casa de 2021", "vcTomoDb": "Tomo (Vice City Clips) · salto del puente levadizo"}
