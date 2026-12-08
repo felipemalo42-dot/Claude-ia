@@ -75,6 +75,7 @@ def footage(c, sh, tau, d, ctx, slot="main"):
         cw = W - 40; ch = cw * (v1 - v0) * ih / ((u1 - u0) * iw); y = sh.get("cy", 760) - ch / 2
         zz = 1 + 0.04 * clamp(tau / max(d, 0.1)); cw2, ch2 = cw * zz, ch * zz; y2 = y - (ch2 - ch) / 2
         rect(c, (W - cw2) / 2 + 10, y2 + 14, cw2, ch2, "#000000", 0.5, r=26, blur=16)
+        # al congelar: se apaga el color hasta fz_sat (0,35 por defecto; 1 lo conserva, p. ej. un destello rojo) y se oscurece
         fz = sh.get("freeze"); ff = ease_out(prog(tau, fz, fz + 0.4)) if fz is not None else 0.0
         if fz is not None:
             # tras congelarse, la tarjeta deja de crecer y la imagen se sigue acercando dentro de ella (no parece un vídeo atascado)
@@ -85,7 +86,7 @@ def footage(c, sh, tau, d, ctx, slot="main"):
         cp = skia.Paint()
         if sh.get("blur"): cp.setImageFilter(skia.ImageFilters.Blur(sh["blur"], sh["blur"]))
         if ff > 0:   # imagen congelada: se apaga un poco el color, como una foto de «¿y ahora qué?»
-            sat = 1 - 0.65 * ff; m = [0.213 + 0.787 * sat, 0.715 - 0.715 * sat, 0.072 - 0.072 * sat, 0, 0,
+            sat = 1 - (1 - sh.get("fz_sat", 0.35)) * ff; m = [0.213 + 0.787 * sat, 0.715 - 0.715 * sat, 0.072 - 0.072 * sat, 0, 0,
                                       0.213 - 0.213 * sat, 0.715 + 0.285 * sat, 0.072 - 0.072 * sat, 0, 0,
                                       0.213 - 0.213 * sat, 0.715 - 0.715 * sat, 0.072 + 0.928 * sat, 0, 0, 0, 0, 0, 1, 0]
             cp.setColorFilter(skia.ColorFilters.Matrix(m))

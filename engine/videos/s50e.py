@@ -44,7 +44,10 @@ beat("y terminó en el fondo del canal.", id="e7", tono="sorpresa", hold=0.5,
 beat("Y esta es la curiosidad doce de cincuenta. Si te gusta provocar a la policía: en la número treinta y dos, dejamos a Lucía una hora "
      "entera en medio de un tiroteo.", id="e8", tono="intriga", hold=0.15,
      shots=[S(None, f"c:{I}@438.45", step="Nº 32 DE 50", step_cue=True, cues=["en la número"]),
-            S("dejamos", f"c:{I}@446.4", step="Nº 32 DE 50", step_in=False, freeze_on="¿Cuánto", q="¿CUÁNTO AGUANTÓ?", **CTA)],
+            # fuera de la tienda desde «…entera» (el plano de dentro acaba en el corte del original, 446,1); se congela al decir
+            # «tiroteo», justo en el destello rojo del impacto (447,7), y la pregunta sale al decir «¿Cuánto?»
+            S("entera", f"c:{I}@446.25", dt=-0.16, step="Nº 32 DE 50", step_in=False, freeze_on="tiroteo", freeze_dt=0.25, fz_sat=1.0,
+              q="¿CUÁNTO AGUANTÓ?", q_on="¿Cuánto", **CTA)],
      sfx=[(0.0, "whoosh", 0.3)],
      sb=dict(accion="Tarjeta con el nº 32 del vídeo largo: dentro de la tienda, la pelea; fuera, Lucía camina entre disparos (la pantalla "
                     "se tiñe de rojo) y la imagen se congela",

@@ -19,11 +19,11 @@ Los `VIDEO_FINAL.mp4` de los vídeos largos están en Git LFS.
 
 | Carpeta | Short | Duración |
 |---|---|---|
-| `50_CURIOSIDADES_GTA6/SHORT_01` | Así quedó Jason tras comer 55.780 calorías en GTA 6 🍔 | 1:16 |
-| `50_CURIOSIDADES_GTA6/SHORT_02` | ¿Sobrevives a la montaña más alta de GTA 6… en un escúter? 🏔️ | 0:57 |
-| `50_CURIOSIDADES_GTA6/SHORT_03` | En esta casa de GTA 6 vive alguien que sabe que está en un videojuego 👁️ | 0:58 |
-| `50_CURIOSIDADES_GTA6/SHORT_04` | Esta agua de GTA 6 esconde un detalle que casi nadie ve. ¿Lo encuentras? 🐟 | 0:45 |
-| `50_CURIOSIDADES_GTA6/SHORT_05` | Este puente de GTA 6 se parte en dos… y lo controlas tú 🌉 | 0:39 |
+| `50_CURIOSIDADES_GTA6/SHORT_01` | Así quedó Jason tras comer 55.780 calorías en GTA 6 🍔 | 1:09 |
+| `50_CURIOSIDADES_GTA6/SHORT_02` | ¿Sobrevives a la montaña más alta de GTA 6… en un escúter? 🏔️ | 1:04 |
+| `50_CURIOSIDADES_GTA6/SHORT_03` | En esta casa de GTA 6 vive alguien que sabe que está en un videojuego 👁️ | 1:07 |
+| `50_CURIOSIDADES_GTA6/SHORT_04` | Esta agua de GTA 6 esconde un detalle que casi nadie ve. ¿Lo encuentras? 🐟 | 0:53 |
+| `50_CURIOSIDADES_GTA6/SHORT_05` | Este puente de GTA 6 se parte en dos… y lo controlas tú 🌉 | 0:47 |
 
 ## Shorts (9:16, 1080×1920)
 

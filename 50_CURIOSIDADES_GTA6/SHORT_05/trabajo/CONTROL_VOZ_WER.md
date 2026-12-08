@@ -4,16 +4,16 @@ Audio comprobado: `trabajo/narracion_original.wav` (narración final, la misma q
 
 | Medida | Resultado |
 |---|---|
-| Palabras del guion | 92 |
+| Palabras del guion | 117 |
 | Errores (por frase; una palabra es error si la fallan los dos reconocedores) | 0 |
 | **WER final** | **0.000%** (coincidencia 100.000%) |
 | WER solo con Parakeet TDT v3 | 0.000% (0 errores) |
-| WER solo con Whisper small | 6.522% (6 errores) |
-| WER en bloques de ~20 s (uniones entre tomas) | 0.000% (0 errores en 92 palabras, 2 bloques) |
+| WER solo con Whisper small | 5.128% (6 errores) |
+| WER en bloques de ~20 s (uniones entre tomas) | 0.000% (0 errores en 117 palabras, 3 bloques) |
 | Términos clave no reconocidos por ningún reconocedor | 0 |
 | Tomas solapadas | 0 |
 | Tomas que terminan de golpe con voz | 0 |
-| Voz frente a música y efectos | voz por encima de música + efectos mientras hay voz: mediana 19.7 dB · percentil 5 8.1 dB · mínimo -2.2 dB (64 ventanas de 0,5 s) |
+| Voz frente a música y efectos | voz por encima de música + efectos mientras hay voz: mediana 20.3 dB · percentil 5 9.6 dB · mínimo 3.8 dB (78 ventanas de 0,5 s) |
 
 Objetivo del encargo: WER ≤ 0,2 % (coincidencia ≥ 99,8 %). Resultado: **CUMPLE**.
 
@@ -38,4 +38,5 @@ Todos los nombres propios, cifras y términos de GTA del guion los reconoce al m
 | Desde | Hasta | Palabras | Errores Parakeet | Errores Whisper | Errores (mejor) | Detalle |
 |---|---|---|---|---|---|---|
 | 0.1 | 18.89 | 49 | 1 | 1 | 0 |  |
-| 18.96 | 37.43 | 43 | 0 | 2 | 0 |  |
+| 18.96 | 32.02 | 30 | 0 | 0 | 0 |  |
+| 31.81 | 45.52 | 38 | 0 | 0 | 0 |  |
