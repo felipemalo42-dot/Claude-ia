@@ -18,8 +18,8 @@ from videos.s50 import S, EX, C, L, CTA, CIERRE, music, video, portada, frame_pn
 import os
 
 B = []
-LZ = (0.31, 0.31, 1.0, 1.0)   # partida de LazarBeam sin su cámara: encuadre desde la esquina inferior derecha (como en el vídeo largo)
-FZ = 635.5   # segundo del original donde se congela el avance (justo antes de que caigan las rocas)
+# avance del nº 30 (LazarBeam, NwQKirh2dxE): en este tramo no sale su cámara, así que va a imagen completa (el obrero está a la
+# izquierda, junto al contenedor verde); se congela 0,33 s después del corte al plano cenital, con las rocas cayendo encima
 def beat(vo="", **k): B.append(dict(vo=vo, scene=(R.scene if not B else None), **{**EX, **k}))
 
 beat("Así quedó Jason después de comer {55.780|cincuenta y cinco mil setecientas ochenta} calorías en GTA 6.", id="a1", pre=0.05,
@@ -56,13 +56,15 @@ beat("Hizo falta más de una semana de juego. Día veintiuno: sobrepeso, poco m�
 beat("Y esta es solo la curiosidad veintidós de cincuenta. En la treinta, probamos un volquete encima de unos obreros…", id="a11",
      tono="intriga", hold=0.15,
      shots=[S(None, f"v:{C}@711.0@0.45", step="Nº 22 DE 50", w=3.2),
-            S("En la treinta", f"c:{L}@630.0", crop=LZ, step="Nº 30 DE 50", freeze_on="¿Qué", freeze_src=FZ, q="¿QUÉ LES PASÓ?", **CTA)],
+            S("En la treinta", f"c:{L}@630.95", step="Nº 30 DE 50"),
+            S("obreros", f"c:{L}@636.88", step="Nº 30 DE 50", step_in=False, freeze=0.33, q="¿QUÉ LES PASÓ?", q_on="¿Qué", **CTA)],
      sfx=[("w:En la treinta", "whoosh", 0.3)],
      sb=dict(accion="Jason con sobrepeso camina en bañador hacia el carrito del primer día; corte a una tarjeta 16:9 con el nº 30 del vídeo "
-                    "largo: un volquete cargado de rocas levanta la caja", plano="Recorte vertical + avance 16:9 en tarjeta",
+                    "largo: un volquete cargado de rocas por las vías y, al decir «obreros», el plano cenital: la caja levantada y un obrero "
+                    "junto a un contenedor verde, con las rocas cayendo; la imagen se congela", plano="Recorte vertical + avance 16:9 en tarjeta",
              objetivo="Puente: es una de 50 y la siguiente promete algo peor"))
 beat("¿Qué crees que les pasó? " + CIERRE, id="a12", tono="intriga", hold=1.2, sfx=[("w:¿Qué", "impact", 0.3), ("w:video completo", "ding", 0.3)],
-     sb=dict(accion="La imagen se congela justo antes de que caigan las rocas; «¿QUÉ LES PASÓ?» y «MÍRALO EN EL VÍDEO COMPLETO» con una "
+     sb=dict(accion="Imagen congelada antes de que las rocas lleguen al obrero; «¿QUÉ LES PASÓ?» y «MÍRALO EN EL VÍDEO COMPLETO» con una "
                     "flecha hacia el vídeo relacionado", plano="Avance congelado + rótulos propios",
              objetivo="Bucle abierto que solo cierra el vídeo largo"))
 
