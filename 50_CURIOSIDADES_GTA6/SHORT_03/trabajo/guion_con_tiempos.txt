@@ -1,5 +1,5 @@
 GUION — La casa de GTA 6 donde alguien sabe que está en un videojuego
-Formato: Short (9:16, 1080×1920, 30 fps) · partidas reales de GTA 6 con su sonido · Duración: 00:00:57 · Voz: narradora (Chatterbox Multilingual), español
+Formato: Short (9:16, 1080×1920, 30 fps) · partidas reales de GTA 6 con su sonido · Duración: 00:01:07 · Voz: narradora (Chatterbox Multilingual), español
 ==============================================================================
 
 [00:00.30] NARRADORA: En esta casa de GTA 6 vive alguien convencido de que está dentro de un videojuego.
@@ -15,5 +15,7 @@ Formato: Short (9:16, 1080×1920, 30 fps) · partidas reales de GTA 6 con su son
 [00:37.53] NARRADORA: Y jura que no hay nada detrás de las puertas cerradas.
 [00:41.12] NARRADORA: Lo último que anotó: el crimen se disparó hace poco.
 [00:44.40] NARRADORA: ¿Será porque tú empezaste a jugar?
-[00:47.73] NARRADORA: Es la número cuarenta y dos de las cincuenta cosas del video relacionado.
-[00:52.21] NARRADORA: ¿Y si el del tablero tiene razón?
+[00:47.73] NARRADORA: Esta es la curiosidad cuarenta y dos de cincuenta.
+[00:50.45] NARRADORA: En la número treinta y ocho, encontramos un libro sobre un pistolero de Red Dead Redemption 2… y su autor dice que encontró el cadáver en la nieve.
+[00:59.45] NARRADORA: ¿Adivinas quién lo dejó ahí?
+[01:01.29] NARRADORA: Míralo en el video completo: el enlace está aquí abajo.
