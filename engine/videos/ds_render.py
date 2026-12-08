@@ -43,6 +43,7 @@ _CL = {}
 def frame(sh, tau, slot):
     path, loc, avail, kind = window(sh)
     k = int(math.floor(tau * FPS + 1e-6)); kmax = max(0, int(avail * FPS) - 1)
+    if sh.get("freeze") is not None: k = min(k, int(sh["freeze"] * FPS))   # avance congelado justo antes del desenlace
     if k > kmax: sh["_over"] = max(sh.get("_over", 0), k - kmax); k = kmax
     cl = _CL.get(slot); size = (W, H) if kind == "v" else (1920, 1080)
     if cl is None or cl.path != path or abs(cl.t0 - loc) > 1e-3:
@@ -73,12 +74,53 @@ def footage(c, sh, tau, d, ctx, slot="main"):
         cw = W - 40; ch = cw * (v1 - v0) * ih / ((u1 - u0) * iw); y = sh.get("cy", 760) - ch / 2
         zz = 1 + 0.04 * clamp(tau / max(d, 0.1)); cw2, ch2 = cw * zz, ch * zz; y2 = y - (ch2 - ch) / 2
         rect(c, (W - cw2) / 2 + 10, y2 + 14, cw2, ch2, "#000000", 0.5, r=26, blur=16)
+        fz = sh.get("freeze"); ff = ease_out(prog(tau, fz, fz + 0.4)) if fz is not None else 0.0
+        if fz is not None:
+            # tras congelarse, la tarjeta deja de crecer y la imagen se sigue acercando dentro de ella (no parece un vídeo atascado)
+            zz = 1 + 0.04 * clamp(fz / max(d, 0.1)); cw2, ch2 = cw * zz, ch * zz; y2 = y - (ch2 - ch) / 2
+            zi = 1 + 0.08 * ease_out(prog(tau, fz, max(fz + 0.5, d))); sw_, sh_ = src.width() / zi, src.height() / zi
+            src = skia.Rect.MakeXYWH(src.centerX() - sw_ / 2, src.centerY() - sh_ / 2, sw_, sh_)
+        cp = skia.Paint()
+        if sh.get("blur"): cp.setImageFilter(skia.ImageFilters.Blur(sh["blur"], sh["blur"]))
+        if ff > 0:   # imagen congelada: se apaga un poco el color, como una foto de «¿y ahora qué?»
+            sat = 1 - 0.65 * ff; m = [0.213 + 0.787 * sat, 0.715 - 0.715 * sat, 0.072 - 0.072 * sat, 0, 0,
+                                      0.213 - 0.213 * sat, 0.715 + 0.285 * sat, 0.072 - 0.072 * sat, 0, 0,
+                                      0.213 - 0.213 * sat, 0.715 - 0.715 * sat, 0.072 + 0.928 * sat, 0, 0, 0, 0, 0, 1, 0]
+            cp.setColorFilter(skia.ColorFilters.Matrix(m))
         c.save(); c.clipRRect(skia.RRect.MakeRectXY(skia.Rect.MakeXYWH((W - cw2) / 2, y2, cw2, ch2), 24, 24), True)
-        c.drawImageRect(img, src, skia.Rect.MakeXYWH((W - cw2) / 2, y2, cw2, ch2), SO_HQ, skia.Paint()); c.restore()
+        c.drawImageRect(img, src, skia.Rect.MakeXYWH((W - cw2) / 2, y2, cw2, ch2), SO_HQ, cp)
+        if ff > 0: rect(c, 0, y2, W, ch2, "#05060A", 0.3 * ff)
+        c.restore()
         rect(c, (W - cw2) / 2, y2, cw2, ch2, th(ctx)["acc"], 0.9, r=24, stroke=5)
+        if sh.get("stamp"):   # sello sobre la tarjeta (p. ej. «SPOILER»): avisa sin tapar del todo la imagen
+            p_ = ease_out_back(prog(tau, 0.15, 0.5)) * (1 - ff); fs_ = font("anton", 70); tw_ = text_w(sh["stamp"], fs_, 4) + 70
+            if p_ > 0:
+                c.save(); c.translate(W / 2, y2 + ch2 * 0.22); c.rotate(-6); c.scale(p_, p_)
+                rect(c, -tw_ / 2, -52, tw_, 104, RED, 0.92, r=12); rect(c, -tw_ / 2 + 8, -44, tw_ - 16, 88, WHITE, 0.9, r=8, stroke=4)
+                draw_text(c, sh["stamp"], 0, 26, "anton", 70, WHITE, 1, align="center", tracking=4); c.restore()
+        qt = sh.get("q_t", fz)
+        if sh.get("q") and qt is not None and tau >= qt:   # la pregunta que solo responde el vídeo largo, estampada sobre la imagen congelada
+            p_ = ease_out_back(prog(tau, qt + 0.05, qt + 0.45)); sz = 92; tw_ = text_w(sh["q"], font("anton", sz), 2)
+            if tw_ > W - 180: sz = int(sz * (W - 180) / tw_); tw_ = text_w(sh["q"], font("anton", sz), 2)
+            # sobre el borde inferior de la tarjeta: la acción congelada (lo que está a punto de pasar) sigue a la vista
+            c.save(); c.translate(W / 2, y2 + ch2 - 6); c.rotate(-3); c.scale(0.6 + 0.4 * p_, 0.6 + 0.4 * p_)
+            rect(c, -tw_ / 2 - 40 + 8, -sz * 0.95 + 12, tw_ + 80, sz * 1.5, "#000000", 0.5 * clamp(p_), r=18, blur=12)
+            rect(c, -tw_ / 2 - 40, -sz * 0.95, tw_ + 80, sz * 1.5, th(ctx)["acc"], clamp(p_), r=18)
+            draw_text(c, sh["q"], 0, sz * 0.36, "anton", sz, INK, clamp(p_), align="center", tracking=2); c.restore()
+        ct = sh.get("cta_t", (fz + 0.35) if fz is not None else None)
+        if sh.get("cta") and ct is not None:   # «el resto, en el vídeo completo»: rótulo bajo la tarjeta y flecha que late hacia el enlace
+            a_ = ease_out(prog(tau, ct, ct + 0.4))
+            if a_ > 0:
+                fs_ = font("anton", 54); tw_ = text_w(sh["cta"], fs_, 2); bw_ = tw_ + 140; bx = (W - bw_) / 2; by = y2 + ch2 + (96 if sh.get("q") else 34)
+                rect(c, bx, by, bw_, 96, INK, 0.9 * a_, r=48); rect(c, bx, by, bw_, 96, th(ctx)["acc"], a_, r=48, stroke=4)
+                draw_poly(c, [(bx + 44, by + 28), (bx + 44, by + 68), (bx + 78, by + 48)], th(ctx)["acc"], a_)
+                draw_text(c, sh["cta"], bx + 100, by + 68, "anton", 54, WHITE, a_, tracking=2)
+                yy = by + 128 + 14 * math.sin((tau - ct) * 6)
+                draw_poly(c, [(W / 2 - 40, yy), (W / 2 + 40, yy), (W / 2, yy + 46)], th(ctx)["acc"], a_)
         if sh.get("top"): G.chip(c, 40, y2 - 64, sh["top"], ease_out(prog(tau, 0.1, 0.4)), 28, th(ctx)["acc"])
         if sh.get("step"):
-            q = ease_out(prog(tau, 0.05, 0.35)); fs = font("anton", 64); ws = text_w(sh["step"], fs, 2) + 64
+            s0 = (sh.get("st") or [0.0])[0] if sh.get("step_cue") else 0.0
+            q = 1.0 if sh.get("step_in") is False else ease_out(prog(tau, s0 + 0.05, s0 + 0.35)); fs = font("anton", 64); ws = text_w(sh["step"], fs, 2) + 64
             rect(c, 40, 248, ws, 92, INK, 0.8 * q, r=14); rect(c, 40, 248, 8, 92, th(ctx)["acc"], q)
             draw_text(c, sh["step"], 72, 318, "anton", 64, "#F3F0E9", q, tracking=2)
     if sh.get("timer"):   # cuenta atrás del reto («¿lo ves?»): 3, 2, 1 con un aro que se vacía
@@ -128,6 +170,18 @@ def table(ctx):
                     if ct is None: raise ValueError(f"cue «{frag}» no encontrada")
                     st.append(round(ct - t0, 3)); aft = ct + 0.01
                 ns["st"] = st
+            def _find(frag, bi=bi, after=after):   # palabra de este beat o de los siguientes → segundos desde el inicio del plano
+                for bd2 in tl["beats"][bi:]:
+                    ft, _ = G._word_time(bd2["sents"], frag, after - 0.02)
+                    if ft is not None: return ft
+                raise ValueError(f"«{frag}» no encontrada (beat {bi} y siguientes)")
+            if sh.get("q_on"): ns["q_t"] = round(_find(sh["q_on"]) - LEAD - t0, 3)
+            if sh.get("cta_on"): ns["cta_t"] = round(_find(sh["cta_on"]) - LEAD - t0, 3)
+            if sh.get("freeze_on"):
+                ns["freeze"] = round(max(0.5, _find(sh["freeze_on"]) - LEAD - t0 + sh.get("freeze_dt", 0.0)), 3)
+                if sh.get("freeze_src") is not None:   # el original llega a freeze_src justo al congelarse (justo antes del desenlace)
+                    k_, vid_, T_, cx_ = parse(ns["src"]); T_ = sh["freeze_src"] - ns["freeze"] * MZ.rate(vid_)
+                    ns["src"] = f"{k_}:{vid_}@{T_:.3f}" + (f"@{cx_}" if cx_ is not None else "")
             shots.append(ns); last = after
     shots.sort(key=lambda s: s["t0"])
     # el primer plano empieza en el fotograma 0: el gancho se ve desde el primer instante
@@ -144,12 +198,14 @@ def validate(ctx, verbose=True):
     T = table(ctx); bad = []; used = {}
     for s in T["shots"]:
         if s["src"].startswith("g:"): continue
-        d = s["t1"] - s["t0"] + 0.17; path, loc, avail, kind = window(s)
+        dd = s["t1"] - s["t0"]
+        if s.get("freeze") is not None: dd = min(dd, s["freeze"] + 0.05)
+        d = dd + 0.17; path, loc, avail, kind = window(s)
         if not os.path.exists(path): bad.append((s, "falta el tramo")); continue
         if d > avail: bad.append((s, f"dura {d:.2f} s y solo hay {avail:.2f} s continuos"))
         # el mismo momento del original no sale dos veces (aunque sea con otro encuadre); la única excepción es una repetición
         # buscada y anunciada (replay=True: «vuelve a mirar…», con rótulo en pantalla), que no cuenta como material nuevo
-        k, vid, T0, cx = parse(s["src"]); seg = (T0, T0 + (s["t1"] - s["t0"]) * MZ.rate(vid))
+        k, vid, T0, cx = parse(s["src"]); seg = (T0, T0 + dd * MZ.rate(vid))
         if s.get("replay"): continue
         for o in used.get(vid, []):
             if seg[0] < o[1] - 0.05 and o[0] < seg[1] - 0.05: bad.append((s, f"repite material de {vid} ({o[0]:.1f}-{o[1]:.1f})"))

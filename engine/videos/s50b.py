@@ -1,8 +1,9 @@
 """SHORT_02 — «¿Sobrevive un scooter a la montaña más alta de GTA 6?» (9:16). Función: mini experimento.
 
 Concepto: un mito puesto a prueba, con hipótesis, preparación, cuenta atrás, caída en silencio (solo suena el juego) y
-veredicto. Gancho: el scooter al borde de la cima, con el valle debajo, y la pregunta. Cierre: el veredicto (en primera persona: la voz no nombra a ningún creador) y su
-nivel en el Obsesiómetro (nivel 1, la nº 4 de las 50): el vídeo relacionado sube hasta el 5.
+veredicto. Gancho: el scooter al borde de la cima, con el valle debajo, y la pregunta. Cierre: el veredicto (en primera persona:
+la voz no nombra a ningún creador) y el puente al vídeo largo: «es la curiosidad 4 de 50» y un avance de la nº 6 (Jason cruza
+el control del aeropuerto con su arsenal; un guardia corre hacia él) que se congela antes del desenlace: «¿qué crees que pasa?».
 
 Partida: LazarBeam, «Testing Everything In GTA 6» (NwQKirh2dxE, 1080p60 → 30 fps; transcrito): «GTA 6 myth. Can you jump
 off the tallest mountain in the game in a mobility scooter and survive?», «Stupid realistic cloud systems!», «parachutes
@@ -11,7 +12,7 @@ mountain». Recortes verticales centrados: su cámara (arriba a la izquierda) y 
 juego sin su voz (Demucs); en la caída, solo el juego.
 """
 from videos import ds_render as R
-from videos.s50 import S, EX, L, music, video, portada, frame_png, ROOT, BASE
+from videos.s50 import S, EX, L, Q, CTA, CIERRE, music, video, portada, frame_png, ROOT, BASE
 import os
 
 B = []
@@ -49,20 +50,26 @@ beat("Nuestro veredicto: los {scooters|escúters} de movilidad son los mejores v
      tono="animada", hold=0.3, shots=[S(None, f"v:{L}@84.09@0.62", w=3.6), S("vehículos", f"v:{L}@87.83@0.5", w=1.7),
             S("Y bajamos", f"v:{L}@72.12@0.41", dt=0.4, w=2.8)],
      sb=dict(accion="En primera persona por la carretera, con el velocímetro casi a cero; de espaldas en el scooter; baja por el camino con el móvil en la mano", objetivo="Remate cómico"))
-beat("Esto es el nivel uno. En el video relacionado hay cincuenta cosas de GTA 6… y llegan hasta lo que solo ve un obsesivo.", id="b9",
-     tono="intriga", hold=1.6,
-     shots=[S(None, "g:rel", num=4, nivel=1, lines=["Del más obvio al más obsesivo"], cues=["video relacionado"])],
-     sfx=[(0.0, "pop", 0.45), ("w:video relacionado", "ding", 0.4)],
-     sb=dict(accion="Miniatura del vídeo largo, «Nº 4 de 50», Obsesiómetro en el nivel 1, flecha al vídeo relacionado",
-             plano="Gráfico propio", objetivo="Expectativa: la escalera de 50 que promete el vídeo largo en sus primeros segundos"))
+beat("Esta es la curiosidad cuatro de cincuenta. En la seis, Jason intenta pasar el control del aeropuerto… con todo su arsenal encima.",
+     id="b9", tono="intriga", hold=0.15,
+     shots=[S(None, f"c:{Q}@513.6"),
+            S("En la seis", f"c:{Q}@519.0", step="Nº 6 DE 50", freeze_on="¿Qué", freeze_src=525.3, q="¿QUÉ CREES QUE PASA?", **CTA)],
+     sfx=[(0.0, "whoosh", 0.3)],
+     sb=dict(accion="Tarjeta 16:9 con el nº 6 del vídeo largo: Jason entra en el control de seguridad del aeropuerto, cruza el arco "
+                    "y el minimapa se pone rojo; un guardia echa a correr hacia él", plano="Avance 16:9 en tarjeta",
+             objetivo="Puente: es una de 50 y la nº 6 promete otro experimento"))
+beat("¿Qué crees que pasa? " + CIERRE, id="b10", tono="intriga", hold=1.2, sfx=[("w:¿Qué", "impact", 0.3), ("w:video completo", "ding", 0.3)],
+     sb=dict(accion="La imagen se congela con el guardia a la carrera, antes de que lo alcance; «¿QUÉ CREES QUE PASA?» y «MÍRALO EN EL "
+                    "VÍDEO COMPLETO» con una flecha hacia el vídeo relacionado", plano="Avance congelado + rótulos propios",
+             objetivo="Bucle abierto que solo cierra el vídeo largo"))
 
 FOLDER = f"{BASE}/SHORT_02"
-VIDEO = video("s50b", FOLDER, "¿Sobrevive un scooter a la montaña más alta de GTA 6?", "GTA 6 · MITO", B,
-              music("tension", 5021, marks=[(None, 1), ("b4", 2), ("b5", 3), ("b7", 1), ("b8", 2), ("b9", 1)], quiet=("b6",)),
-              [L], 1,
+VIDEO = video("s50b", FOLDER, "¿Sobrevive un scooter a la montaña más alta de GTA 6?", "GTA 6 · Nº 4 DE 50", B,
+              music("tension", 5021, marks=[(None, 1), ("b4", 2), ("b5", 3), ("b7", 1), ("b8", 2), ("b9", 2), ("b10", 1)], quiet=("b6",)),
+              [L, Q], 1,
               {"Primeros 3 s": "Un scooter de movilidad al borde de la montaña más alta y la pregunta: ¿sobrevive?",
                "Mitad": "Cuenta atrás y la caída en silencio, solo con el sonido del juego.",
-               "Final": "Sobrevive, y el veredicto: «los mejores vehículos del juego»; el vídeo relacionado sube del nivel 1 al 5.",
+               "Final": "Sobrevive y el veredicto; «es la 4 de 50» y el avance de la 6 (Jason con su arsenal en el control del aeropuerto) se congela con el guardia a la carrera: «¿qué crees que pasa?», solo en el vídeo completo.",
                "Experiencia": "Un mini experimento real con hipótesis, prueba y veredicto."})
 
 def thumbnail(c):

@@ -27,7 +27,7 @@ NIVELES = {1: "LO VES EN TU PRIMERA HORA", 2: "LO VES SI TE FIJAS", 3: "LO VES S
            5: "SOLO LO VE UN OBSESIVO"}
 
 Q, I, C, L = "QV9A1GYQ4Sc", "I7mNZv36mrQ", "nm8R4rk1-HM", "NwQKirh2dxE"
-AUTORES = {Q: "IGN", I: "IGN", C: "IGN", L: "LazarBeam", "igHouseS": "IGN", "vcTomoDb": "Tomo (Vice City Clips)"}
+AUTORES = {Q: "IGN", I: "IGN", C: "IGN", L: "LazarBeam", "igHouseS": "IGN", "igRdrS": "IGN", "vcTomoDb": "Tomo (Vice City Clips)"}
 D.AUTHOR.update(AUTORES); D.EDITED |= set(AUTORES)
 # cortes de IGN que la detección (umbral 0,32) no ve, comprobados fotograma a fotograma: fundido con destello del muelle al
 # carrito de perros calientes (708,32-708,48); día 21: Jason sentado en la cama (685,16-686,16) y primer plano (686,39), que se funde con el presentador
@@ -37,9 +37,16 @@ D.MANUAL_CUTS[C] = sorted(set(D.MANUAL_CUTS.get(C, []) + [685.16, 686.16, 686.39
 D.MANUAL_CUTS["igHouseS"] = [1.66, 1.8, 6.72, 6.86, 28.733, 32.267, 34.667, 35.933, 38.2, 40.267, 42.967, 45.667, 48.1, 50.333]
 NOMBRES = {Q: "IGN · 99 Incredible Little Details", I: "IGN · 11 Things You Didn't Know You Could Do",
            C: "IGN · I Fed Jason 55,780 Calories", L: "LazarBeam · Testing Everything In GTA 6",
-           "igHouseS": "IGN · Short de la casa de 2021", "vcTomoDb": "Tomo (Vice City Clips) · salto del puente levadizo"}
+           "igHouseS": "IGN · Short de la casa de 2021", "igRdrS": "IGN · Short del libro de RDR2",
+           "vcTomoDb": "Tomo (Vice City Clips) · salto del puente levadizo"}
 
 EX = dict(exag=0.6, cfg=0.4)
+# ================================================================ cierre: avance de otra curiosidad del vídeo largo
+# Cada Short termina con un avance 16:9 de OTRA de las 50 curiosidades, cortado justo antes del desenlace: la imagen se
+# congela, aparece la pregunta que solo responde el vídeo largo y el rótulo «MÍRALO EN EL VÍDEO COMPLETO» con una flecha
+# hacia el enlace del vídeo relacionado. La cabecera dice desde el primer fotograma qué número de las 50 es el Short.
+CTA = dict(cta="MÍRALO EN EL VÍDEO COMPLETO", cta_on="video completo")
+CIERRE = "Míralo en el video completo: el enlace está aquí abajo."
 def S(anchor, src, **k): return dict(anchor=anchor, src=src, **k)
 
 def stem(v): return f"{SCR}/sep/c50/{v}.flac"

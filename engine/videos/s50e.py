@@ -2,8 +2,9 @@
 
 Concepto: el puente levadizo abierto en el primer fotograma (Lucía en el borde, el agua debajo) → cómo se hace (la caseta y
 el panel: subir, bajar o partir en dos) → para qué sirve (quitarte de encima a la policía) → para qué lo usan otros (una
-rampa: Tomo lo salta con un superdeportivo… y acaba en el fondo del canal). Cierre: es la nº 12 de las 50; en el vídeo
-relacionado el puente se abre con las patrullas encima (lo que enseñan sus segundos 6–9).
+rampa: un superdeportivo lo salta… y acaba en el fondo del canal). Cierre-puente: «es la curiosidad 12 de 50» y un avance de
+la nº 32 del vídeo largo (dejamos a Lucía una hora en medio de un tiroteo con la policía) que se congela antes del desenlace:
+«¿cuánto crees que aguantó?» (IGN, I7mNZv36mrQ, 438–452 s).
 
 Partidas: IGN, «11 Things You Didn't Know You Could Do» (I7mNZv36mrQ, 4K; transcrito: «force your way inside the control
 room… lift, drop, or completely split the drawbridge open… avoid a police shootout during a multi-starred wanted level»),
@@ -11,7 +12,7 @@ en recortes verticales; Tomo (Vice City Clips), «Tomo jumps a drawbridge in GTA
 limpia (sin su cámara, el título ni los subtítulos) sobre su fondo. Créditos en la descripción.
 """
 from videos import ds_render as R
-from videos.s50 import S, EX, I, music, video, portada, frame_png, ROOT, BASE
+from videos.s50 import S, EX, I, CTA, CIERRE, music, video, portada, frame_png, ROOT, BASE
 import os
 
 T = "vcTomoDb"
@@ -40,20 +41,26 @@ beat("Lo probamos con un superdeportivo: despegó, voló entre los edificios…"
 beat("y terminó en el fondo del canal.", id="e7", tono="sorpresa", hold=0.5,
      shots=[S(None, f"c:{T}@14.52"), S("fondo del canal", f"c:{T}@15.95")], sfx=[("w:fondo del canal", "impact", 0.3)],
      sb=dict(accion="El auto cae al agua y se hunde", objetivo="Remate"))
-beat("Es la número doce de las cincuenta cosas del video relacionado. Y ahí, el puente se abre con las patrullas encima.", id="e8",
-     tono="intriga", hold=1.6,
-     shots=[S(None, "g:rel", num=12, nivel=1, lines=["El puente, con la policía encima"], cues=["video relacionado"])],
-     sfx=[(0.0, "pop", 0.45), ("w:video relacionado", "ding", 0.4)],
-     sb=dict(accion="Miniatura del vídeo largo, «Nº 12 de 50», Obsesiómetro en el nivel 1, flecha al vídeo relacionado",
-             plano="Gráfico propio", objetivo="Expectativa que cumplen los segundos 6–9 del vídeo largo"))
+beat("Y esta es la curiosidad doce de cincuenta. Si te gusta provocar a la policía: en la treinta y dos, dejamos a Lucía una hora "
+     "entera en medio de un tiroteo.", id="e8", tono="intriga", hold=0.15,
+     shots=[S(None, f"c:{I}@438.45", step="Nº 32 DE 50", step_cue=True, cues=["en la treinta"]),
+            S("dejamos", f"c:{I}@446.4", step="Nº 32 DE 50", step_in=False, freeze_on="¿Cuánto", q="¿CUÁNTO AGUANTÓ?", **CTA)],
+     sfx=[(0.0, "whoosh", 0.3)],
+     sb=dict(accion="Tarjeta con el nº 32 del vídeo largo: dentro de la tienda, la pelea; fuera, Lucía camina entre disparos (la pantalla "
+                    "se tiñe de rojo) y la imagen se congela",
+             plano="Avance 16:9 en tarjeta", objetivo="Puente: es una de 50 y la nº 32 sigue con la policía"))
+beat("¿Cuánto crees que aguantó? " + CIERRE, id="e9", tono="intriga", hold=1.2,
+     sfx=[("w:¿Cuánto", "impact", 0.3), ("w:video completo", "ding", 0.3)],
+     sb=dict(accion="Sobre la imagen congelada, «¿CUÁNTO AGUANTÓ?» y «MÍRALO EN EL VÍDEO COMPLETO» con una flecha hacia el vídeo relacionado",
+             plano="Avance congelado + rótulos propios", objetivo="Bucle abierto que solo cierra el vídeo largo"))
 
 FOLDER = f"{BASE}/SHORT_05"
-VIDEO = video("s50e", FOLDER, "El puente de GTA 6 que se parte en dos… y lo controlas tú", "GTA 6 · TRUCO", B,
-              music("synthpop", 5051, marks=[(None, 2), ("e5", 1), ("e6", 3), ("e8", 1)]),
+VIDEO = video("s50e", FOLDER, "El puente de GTA 6 que se parte en dos… y lo controlas tú", "GTA 6 · Nº 12 DE 50", B,
+              music("synthpop", 5051, marks=[(None, 2), ("e5", 1), ("e6", 3), ("e8", 2), ("e9", 1)]),
               [I, T], 1,
               {"Primeros 3 s": "El puente levadizo partido en dos, con Lucía en el borde, y la frase: lo controlas tú.",
                "Mitad": "La caseta y el panel; la huida de la policía por el tablero inclinado.",
-               "Final": "Tomo lo usa de rampa… y acaba en el fondo del canal; el vídeo relacionado enseña el puente con las patrullas encima.",
+               "Final": "De rampa… y al fondo del canal; «es la 12 de 50» y el avance de la 32 (Lucía, una hora en un tiroteo con la policía) se congela: «¿cuánto aguantó?», solo en el vídeo completo.",
                "Experiencia": "Sorpresa visual, truco útil y un salto absurdo."})
 
 def thumbnail(c):

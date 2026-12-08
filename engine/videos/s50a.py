@@ -3,9 +3,9 @@
 Concepto: la transformación de Jason contada como una microhistoria con giro, no como un recorte. Gancho: Jason con
 sobrepeso se mira la barriga (fotograma 1). Desarrollo: así empezó (puro músculo) → el atracón del día 1 (perros calientes, granizados, malteadas, cervezas: 15.140 kcal) → la
 aplicación apenas cambia → el giro: iba corriendo de un sitio a otro, sin querer hacía cardio → la solución absurda (un
-scooter de movilidad, hasta por la autopista) → batidos y cervezas → día 21: sobrepeso → vuelve en traje de baño al carrito
-del primer día. Cierre: el antes y el después, lado a lado, abren el vídeo relacionado (sus primeros 5 s). Es la nº 22 de
-las 50, nivel 3 («lo ves si haces el tonto»).
+scooter de movilidad, hasta por la autopista) → día 21: sobrepeso. Cierre-puente: «es solo la curiosidad 22 de 50» y un
+avance de la nº 30 del vídeo largo (un volquete descarga sus rocas encima de unos obreros) que se congela antes del desenlace:
+«¿qué crees que les pasó?», con el rótulo «MÍRALO EN EL VÍDEO COMPLETO». Nivel 3 («lo ves si haces el tonto»).
 
 Datos (IGN, «I Fed Jason 55,780 Calories», nm8R4rk1-HM; transcrito): «ripped… high muscle and low body fat»; día 1, «15,140
 calories in a single day»; día 2, de «ripped» a «muscular»; día 3, «still muscular… I'd still been doing cardio» → «mobility
@@ -14,10 +14,12 @@ scooter»; día 4, «5 protein shakes along with 20 beers… still wasn't doing 
 con el contador de calorías de IGN (arriba a la derecha) y su cámara fuera de cuadro.
 """
 from videos import ds_render as R
-from videos.s50 import S, EX, C, music, video, portada, frame_png, ROOT, BASE
+from videos.s50 import S, EX, C, L, CTA, CIERRE, music, video, portada, frame_png, ROOT, BASE
 import os
 
 B = []
+LZ = (0.31, 0.31, 1.0, 1.0)   # partida de LazarBeam sin su cámara: encuadre desde la esquina inferior derecha (como en el vídeo largo)
+FZ = 635.5   # segundo del original donde se congela el avance (justo antes de que caigan las rocas)
 def beat(vo="", **k): B.append(dict(vo=vo, scene=(R.scene if not B else None), **{**EX, **k}))
 
 beat("Así quedó Jason después de comer {55.780|cincuenta y cinco mil setecientas ochenta} calorías en GTA 6.", id="a1", pre=0.05,
@@ -46,30 +48,31 @@ beat("¿El problema? Iba corriendo de un restaurante a otro: sin querer, hacía 
 beat("Solución: un {scooter|escúter} de movilidad. Hasta por la autopista.", id="a7", tono="animada", hold=0.25,
      shots=[S(None, f"v:{C}@569.6@0.5", w=2.7), S("Hasta por la autopista", f"v:{C}@590.2@0.5", z=(1.0, 1.08), w=3.7)],
      sb=dict(accion="Jason en un scooter de movilidad; el scooter por la autopista con un camión detrás", objetivo="Humor: la solución absurda"))
-beat("Ni así. Cinco batidos de proteína y veinte cervezas después… los abdominales seguían ahí.", id="a8", tono="intriga", hold=0.15,
-     shots=[S(None, f"v:{C}@576.0@0.55", w=1.4), S("Cinco", f"v:{C}@653.42@0.33", w=5.6)],
-     sb=dict(accion="El scooter por la autopista, desde arriba; Jason bebe en la cocina, botella tras botella", objetivo="Escalada"))
 beat("Hizo falta más de una semana de juego. Día veintiuno: sobrepeso, poco músculo… y grasa al máximo.", id="a9", tono="sorpresa", hold=0.3,
      shots=[S(None, f"v:{C}@672.6@0.5", dt=-1.63, w=4.7), S("Día veintiuno", f"v:{C}@685.22@0.54", dt=0.3, step="DÍA 21", w=1.0),
             S("sobrepeso", f"v:{C}@688.1@0.47", dt=-0.12, w=3.7)],
      sfx=[("w:Día veintiuno", "impact", 0.3)],
      sb=dict(accion="Jason en la cocina de su casa; sentado en la cama; la app: «Overweight · Muscle Low · Body Fat Max»", objetivo="Pago: la transformación"))
-beat("Y lo celebró volviendo en traje de baño al carrito de perros calientes del primer día.", id="a10", tono="calma", hold=0.3,
-     shots=[S(None, f"v:{C}@710.85@0.45", dt=-1.4, w=6.7)],
-     sb=dict(accion="Jason con sobrepeso, de espaldas, camina hasta el puesto Chihuahua", objetivo="Cierre de la historia (vuelta al inicio)"))
-beat("El antes y el después, lado a lado, abren el video relacionado. Y es solo una de las cincuenta.", id="a11", tono="intriga", hold=1.6,
-     shots=[S(None, "g:rel", num=22, nivel=3, lines=["El antes y el después de Jason, al empezar"], cues=["video relacionado"])],
-     sfx=[(0.0, "pop", 0.45), ("w:video relacionado", "ding", 0.4)],
-     sb=dict(accion="Miniatura del vídeo largo, «Nº 22 de 50», Obsesiómetro en el nivel 3, flecha al vídeo relacionado",
-             plano="Gráfico propio", objetivo="Expectativa que cumplen los primeros 5 s del vídeo largo"))
+beat("Y esta es solo la curiosidad veintidós de cincuenta. En la treinta, probamos un volquete encima de unos obreros…", id="a11",
+     tono="intriga", hold=0.15,
+     shots=[S(None, f"v:{C}@711.0@0.45", step="Nº 22 DE 50", w=3.2),
+            S("En la treinta", f"c:{L}@630.0", crop=LZ, step="Nº 30 DE 50", freeze_on="¿Qué", freeze_src=FZ, q="¿QUÉ LES PASÓ?", **CTA)],
+     sfx=[("w:En la treinta", "whoosh", 0.3)],
+     sb=dict(accion="Jason con sobrepeso camina en bañador hacia el carrito del primer día; corte a una tarjeta 16:9 con el nº 30 del vídeo "
+                    "largo: un volquete cargado de rocas levanta la caja", plano="Recorte vertical + avance 16:9 en tarjeta",
+             objetivo="Puente: es una de 50 y la siguiente promete algo peor"))
+beat("¿Qué crees que les pasó? " + CIERRE, id="a12", tono="intriga", hold=1.2, sfx=[("w:¿Qué", "impact", 0.3), ("w:video completo", "ding", 0.3)],
+     sb=dict(accion="La imagen se congela justo antes de que caigan las rocas; «¿QUÉ LES PASÓ?» y «MÍRALO EN EL VÍDEO COMPLETO» con una "
+                    "flecha hacia el vídeo relacionado", plano="Avance congelado + rótulos propios",
+             objetivo="Bucle abierto que solo cierra el vídeo largo"))
 
 FOLDER = f"{BASE}/SHORT_01"
-VIDEO = video("s50a", FOLDER, "Así quedó Jason tras comer 55.780 calorías en GTA 6", "GTA 6 · EXPERIMENTO", B,
-              music("dembow", 5011, marks=[(None, 1), ("a3", 2), ("a6", 1), ("a7", 2), ("a9", 3), ("a10", 1), ("a11", 1)]),
-              [C], 3,
+VIDEO = video("s50a", FOLDER, "Así quedó Jason tras comer 55.780 calorías en GTA 6", "GTA 6 · Nº 22 DE 50", B,
+              music("dembow", 5011, marks=[(None, 1), ("a3", 2), ("a6", 1), ("a7", 2), ("a9", 3), ("a11", 2), ("a12", 1)]),
+              [C, L], 3,
               {"Primeros 3 s": "Jason con sobrepeso se mira la barriga y la voz da la cifra: 55.780 calorías.",
                "Mitad": "El giro: sin querer hacía cardio… y la solución es un scooter de movilidad por la autopista.",
-               "Final": "Día 21, sobrepeso, y vuelve en traje de baño al carrito del primer día; el antes y el después abren el vídeo relacionado.",
+               "Final": "Día 21, sobrepeso; «es solo la 22 de 50» y el avance de la 30 (un volquete sobre unos obreros) se congela antes del desenlace: «¿qué les pasó?», solo en el vídeo completo.",
                "Experiencia": "Una transformación real contada como historia con giro."})
 
 def thumbnail(c):

@@ -4,15 +4,17 @@ Concepto: un reto con bucle abierto. Gancho: agua clara junto a un muelle y la p
 promete para el final. Mientras, «dos fáciles» del agua (la ola en círculos al empujar a alguien y la estela al volver
 nadando; el chapuzón mayor desde más alto). Vuelta al agua: «vuelve a mirar el agua» repite, a propósito y con el rótulo «OTRA VEZ», el plano del gancho,
 con una cuenta atrás de 3 s (sobre la partida en movimiento, no es una imagen congelada); la respuesta, con acercamiento y en
-agua que aún no se ha visto: los peces proyectan su sombra en el fondo. Cierre: es la nº 49 de
-las 50, nivel 5 («solo lo ve un obsesivo»).
+agua que aún no se ha visto: los peces proyectan su sombra en el fondo. Cierre-puente: «es la 49» (nivel 5, «solo lo ve
+un obsesivo») y un avance de la nº 50 del vídeo largo, con el sello «SPOILER» y sin desvelarlo: el mapa con la zona vigilada,
+Jason que vuelve a escondidas y la imagen congelada antes de ver qué seguía ahí (IGN, I7mNZv36mrQ, 316,4–328 s; el
+incendio de la casa que hay justo antes en el original, spoiler fuerte, queda fuera).
 
 Partida: IGN, «99 Incredible Little Details» (QV9A1GYQ4Sc, 4K): agua clara con peces y sombras (799,5–811 s), el empujón al
 mar y las ondas (777–790 s), el lanzamiento desde un muelle alto (790,5–795,5 s). Recortes verticales del 4K; la ayuda del
 modo foto («ZOOM / EXIT», abajo a la derecha) queda fuera de cuadro.
 """
 from videos import ds_render as R
-from videos.s50 import S, EX, Q, music, video, portada, frame_png, ROOT, BASE
+from videos.s50 import S, EX, Q, I, CTA, CIERRE, music, video, portada, frame_png, ROOT, BASE
 import os
 
 B = []
@@ -44,20 +46,26 @@ beat("Los peces… proyectan su sombra en el fondo.", id="d8", tono="sorpresa", 
      shots=[S(None, f"v:{Q}@807.0@0.55", z=(1.45, 1.6), fy=0.95, step="SU SOMBRA", w=3.8)], sfx=[(0.0, "ding", 0.4)],
      sb=dict(accion="Acercamiento a un pez claro y su sombra oscura sobre el fondo de piedras", camara="Acercamiento fuerte",
              objetivo="Respuesta del reto"))
-beat("Es la número cuarenta y nueve de las cincuenta del video relacionado. Nivel cinco: solo lo ve un obsesivo. ¿Lo viste?", id="d9",
-     tono="intriga", hold=1.6,
-     shots=[S(None, "g:rel", num=49, nivel=5, lines=["Del más obvio al más obsesivo"], cues=["video relacionado"], dt=-1.6)],
-     sfx=[(0.0, "pop", 0.45), ("w:video relacionado", "ding", 0.4)],
-     sb=dict(accion="Miniatura del vídeo largo, «Nº 49 de 50», Obsesiómetro en el nivel 5, flecha al vídeo relacionado",
-             plano="Gráfico propio", objetivo="Reto cumplido y pregunta para comentarios"))
+beat("Esta es la cuarenta y nueve. La cincuenta es un spoiler, así que solo te digo esto: volvimos a donde el juego nos pide no volver…",
+     id="d9", tono="intriga", hold=0.1,
+     # el tramo del original empieza con la casa en llamas (spoiler del final del capítulo 1): el avance arranca en el mapa (316,45)
+     shots=[S(None, f"c:{I}@316.45", step="Nº 50 DE 50", step_cue=True, cues=["La cincuenta"], stamp="SPOILER"),
+            S("así que", f"c:{I}@320.95", step="Nº 50 DE 50", step_in=False, freeze_on="y algo", q="¿QUÉ SEGUÍA AHÍ?", q_on="¿Qué crees", **CTA)],
+     sfx=[("w:La cincuenta", "whoosh", 0.3)],
+     sb=dict(accion="Tarjeta con el nº 50 del vídeo largo y el sello «SPOILER»: el mapa con la zona vigilada por la policía; Jason se acerca "
+                    "a escondidas y la imagen se congela", plano="Avance 16:9 en tarjeta", objetivo="Puente: el último número, con aviso de spoiler"))
+beat("y algo seguía ahí. ¿Qué crees que era? " + CIERRE, id="d10", tono="intriga", hold=1.2,
+     sfx=[("w:y algo", "impact", 0.3), ("w:video completo", "ding", 0.3)],
+     sb=dict(accion="Sobre la imagen congelada, «¿QUÉ SEGUÍA AHÍ?» y «MÍRALO EN EL VÍDEO COMPLETO» con una flecha hacia el vídeo relacionado",
+             plano="Avance congelado + rótulos propios", objetivo="Bucle abierto que solo cierra el vídeo largo"))
 
 FOLDER = f"{BASE}/SHORT_04"
-VIDEO = video("s50d", FOLDER, "Esta agua de GTA 6 esconde un detalle que casi nadie ve", "GTA 6 · ¿LO VES?", B,
-              music("nature", 5041, marks=[(None, 1), ("d2", 2), ("d6", 1), ("d8", 2), ("d9", 1)], quiet=("d7",)),
-              [Q], 5,
+VIDEO = video("s50d", FOLDER, "Esta agua de GTA 6 esconde un detalle que casi nadie ve", "GTA 6 · Nº 49 DE 50", B,
+              music("nature", 5041, marks=[(None, 1), ("d2", 2), ("d6", 1), ("d8", 2), ("d9", 1), ("d10", 1)], quiet=("d7",)),
+              [Q, I], 5,
               {"Primeros 3 s": "Agua clara junto a un muelle y un reto: hay un detalle que casi nadie ve.",
                "Mitad": "Bucle abierto («te lo digo al final») y dos detalles fáciles del agua.",
-               "Final": "Cuenta atrás, la respuesta con acercamiento (la sombra de los peces) y «¿lo viste?».",
+               "Final": "Cuenta atrás y la respuesta (la sombra de los peces); «es la 49» y el avance de la 50, con sello de spoiler, se congela: «¿qué seguía ahí?», solo en el vídeo completo.",
                "Experiencia": "Un reto visual con recompensa al final."})
 
 def thumbnail(c):

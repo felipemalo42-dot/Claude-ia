@@ -3,7 +3,9 @@
 Concepto: una microhistoria con origen (una foto aparecida en 2021), confirmación (la casa existe en Belleville y se puede
 entrar) y descubrimiento (el tablero conspiranoico del garaje, nota a nota, traducido en pantalla con rótulos propios).
 Gancho: el tablero «IT'S A SIMULATION» y la frase. Remate: el crimen ha subido hace poco… ¿será porque tú empezaste a jugar?
-Cierre: es la nº 42 de las 50 (nivel 4, «la letra pequeña») y una pregunta abierta.
+Cierre-puente: «es la curiosidad 42 de 50» (nivel 4, «la letra pequeña») y un avance de la nº 38 del vídeo largo (el libro
+sobre un pistolero de Red Dead Redemption 2; su autor encontró el cadáver en la nieve) que se congela antes de decir quién lo
+dejó ahí. Ese avance sale de otro Short de IGN (ZCYBVSVEgo0), en la misma franja recortada, sin su logo.
 
 Partida: Short de IGN (AtEFWFI5VmQ; transcrito): «the same house… seen in a photo that was found in the San Andreas remaster
 back in 2021… fans theorized that it was a GTA 6 teaser. Not only was that confirmed, but you can actually go inside…
@@ -16,10 +18,11 @@ Crédito del hallazgo (Jared, comunidad GTA mapping) en la descripción. Tres pl
 («no puede salir de Leonida») y un atraco con tiroteo («¿será porque tú empezaste a jugar?»).
 """
 from videos import ds_render as R
-from videos.s50 import S, EX, music, video, portada, frame_png, ROOT, BASE, I
+from videos.s50 import S, EX, CTA, CIERRE, music, video, portada, frame_png, ROOT, BASE, I
 import os
 
 H = "igHouseS"
+RD = "igRdrS"   # avance del nº 38: el libro del pistolero de Red Dead Redemption 2
 CR = dict(crop=(0.12, 0.0, 0.88, 1.0), cy=800)   # tarjeta más alta (recorte 4:3 del centro de la franja)
 B = []
 def beat(vo="", **k): B.append(dict(vo=vo, scene=(R.scene if not B else None), **{**EX, **k}))
@@ -58,20 +61,28 @@ beat("Lo último que anotó: el crimen se disparó hace poco. ¿Será porque tú
      shots=[S(None, f"c:{H}@45.8", step="EL CRIMEN SUBE", **CR), S("hace poco", f"c:{I}@469.8", dt=-0.4)],
      sfx=[("w:empezaste a jugar", "impact", 0.3)],
      sb=dict(accion="Una gráfica que se dispara; tras un tiroteo, los antidisturbios entran y llegan hasta él (partida real)", objetivo="Remate: el jugador es la prueba"))
-beat("Es la número cuarenta y dos de las cincuenta cosas del video relacionado. ¿Y si el del tablero tiene razón?", id="c9",
-     tono="intriga", hold=1.6,
-     shots=[S(None, "g:rel", num=42, nivel=4, lines=["La casa de la foto de 2021"], cues=["video relacionado"])],
-     sfx=[(0.0, "pop", 0.45), ("w:video relacionado", "ding", 0.4)],
-     sb=dict(accion="Miniatura del vídeo largo, «Nº 42 de 50», Obsesiómetro en el nivel 4, flecha al vídeo relacionado",
-             plano="Gráfico propio", objetivo="Pregunta abierta y paso al vídeo largo"))
+beat("Esta es la curiosidad cuarenta y dos de cincuenta. En la treinta y ocho, encontramos un libro sobre un pistolero de "
+     "Red Dead Redemption 2… y su autor dice que encontró el cadáver en la nieve.", id="c9", tono="intriga", hold=0.15,
+     shots=[S("En la treinta", f"c:{RD}@0.05", step="Nº 38 DE 50", **CR),
+            S("Red Dead", f"c:{RD}@5.45", step="Nº 38 DE 50", step_in=False, **CR),
+            S("el cadáver", f"c:{RD}@17.55", step="Nº 38 DE 50", step_in=False, freeze=0.75, q="¿QUIÉN LO DEJÓ AHÍ?", q_on="¿Adivinas",
+              **CR, **CTA)],
+     sfx=[("w:En la treinta", "whoosh", 0.3)],
+     sb=dict(accion="Tarjeta con el nº 38 del vídeo largo: la portada del libro del pistolero, sus páginas, el mapa del puerto deportivo "
+                    "y, al decir «el cadáver», la imagen de la nieve, que se congela", plano="Avance en tarjeta (franja del Short de IGN, sin su logo)",
+             objetivo="Puente: es una de 50 y la nº 38 conecta GTA 6 con Red Dead Redemption 2"))
+beat("¿Adivinas quién lo dejó ahí? " + CIERRE, id="c10", tono="intriga", hold=1.2,
+     sfx=[("w:¿Adivinas", "impact", 0.3), ("w:video completo", "ding", 0.3)],
+     sb=dict(accion="Sobre la imagen congelada, «¿QUIÉN LO DEJÓ AHÍ?» y «MÍRALO EN EL VÍDEO COMPLETO» con una flecha hacia el vídeo relacionado",
+             plano="Avance congelado + rótulos propios", objetivo="Bucle abierto que solo cierra el vídeo largo"))
 
 FOLDER = f"{BASE}/SHORT_03"
-VIDEO = video("s50c", FOLDER, "La casa de GTA 6 donde alguien sabe que está en un videojuego", "GTA 6 · HALLAZGO", B,
-              music("mystery", 5031, marks=[(None, 1), ("c5", 2), ("c8", 3), ("c9", 1)]),
-              [H, I], 4,
+VIDEO = video("s50c", FOLDER, "La casa de GTA 6 donde alguien sabe que está en un videojuego", "GTA 6 · Nº 42 DE 50", B,
+              music("mystery", 5031, marks=[(None, 1), ("c5", 2), ("c8", 3), ("c9", 2), ("c10", 1)]),
+              [H, I, RD], 4,
               {"Primeros 3 s": "Un tablero que dice «es una simulación» y la frase: alguien en GTA 6 sabe que vive en un videojuego.",
                "Mitad": "El origen (la foto de 2021) y las notas del tablero, una más rara que otra.",
-               "Final": "El crimen subió hace poco… ¿por ti? Y una pregunta abierta hacia el vídeo relacionado.",
+               "Final": "El crimen subió hace poco… ¿por ti? «Es la 42 de 50» y el avance de la 38 (un libro sobre un pistolero de RDR2 cuyo cadáver quedó en la nieve) se congela: «¿quién lo dejó ahí?», solo en el vídeo completo.",
                "Experiencia": "Una microhistoria de misterio con hallazgo real."})
 
 def thumbnail(c):
