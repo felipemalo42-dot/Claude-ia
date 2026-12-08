@@ -61,13 +61,13 @@ beat("Lo último que anotó: el crimen se disparó hace poco. ¿Será porque tú
      shots=[S(None, f"c:{H}@45.8", step="EL CRIMEN SUBE", **CR), S("hace poco", f"c:{I}@469.8", dt=-0.4)],
      sfx=[("w:empezaste a jugar", "impact", 0.3)],
      sb=dict(accion="Una gráfica que se dispara; tras un tiroteo, los antidisturbios entran y llegan hasta él (partida real)", objetivo="Remate: el jugador es la prueba"))
-beat("Esta es la curiosidad cuarenta y dos de cincuenta. En la treinta y ocho, encontramos un libro sobre un pistolero de "
+beat("Esta es la curiosidad cuarenta y dos de cincuenta. En la número treinta y ocho, encontramos un libro sobre un pistolero de "
      "Red Dead Redemption 2… y su autor dice que encontró el cadáver en la nieve.", id="c9", tono="intriga", hold=0.15,
-     shots=[S("En la treinta", f"c:{RD}@0.05", step="Nº 38 DE 50", **CR),
+     shots=[S("En la número", f"c:{RD}@0.05", step="Nº 38 DE 50", **CR),
             S("Red Dead", f"c:{RD}@5.45", step="Nº 38 DE 50", step_in=False, **CR),
             S("el cadáver", f"c:{RD}@17.55", step="Nº 38 DE 50", step_in=False, freeze=0.75, q="¿QUIÉN LO DEJÓ AHÍ?", q_on="¿Adivinas",
               **CR, **CTA)],
-     sfx=[("w:En la treinta", "whoosh", 0.3)],
+     sfx=[("w:En la número", "whoosh", 0.3)],
      sb=dict(accion="Tarjeta con el nº 38 del vídeo largo: la portada del libro del pistolero, sus páginas, el mapa del puerto deportivo "
                     "y, al decir «el cadáver», la imagen de la nieve, que se congela", plano="Avance en tarjeta (franja del Short de IGN, sin su logo)",
              objetivo="Puente: es una de 50 y la nº 38 conecta GTA 6 con Red Dead Redemption 2"))

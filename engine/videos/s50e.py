@@ -41,9 +41,9 @@ beat("Lo probamos con un superdeportivo: despegó, voló entre los edificios…"
 beat("y terminó en el fondo del canal.", id="e7", tono="sorpresa", hold=0.5,
      shots=[S(None, f"c:{T}@14.52"), S("fondo del canal", f"c:{T}@15.95")], sfx=[("w:fondo del canal", "impact", 0.3)],
      sb=dict(accion="El auto cae al agua y se hunde", objetivo="Remate"))
-beat("Y esta es la curiosidad doce de cincuenta. Si te gusta provocar a la policía: en la treinta y dos, dejamos a Lucía una hora "
+beat("Y esta es la curiosidad doce de cincuenta. Si te gusta provocar a la policía: en la número treinta y dos, dejamos a Lucía una hora "
      "entera en medio de un tiroteo.", id="e8", tono="intriga", hold=0.15,
-     shots=[S(None, f"c:{I}@438.45", step="Nº 32 DE 50", step_cue=True, cues=["en la treinta"]),
+     shots=[S(None, f"c:{I}@438.45", step="Nº 32 DE 50", step_cue=True, cues=["en la número"]),
             S("dejamos", f"c:{I}@446.4", step="Nº 32 DE 50", step_in=False, freeze_on="¿Cuánto", q="¿CUÁNTO AGUANTÓ?", **CTA)],
      sfx=[(0.0, "whoosh", 0.3)],
      sb=dict(accion="Tarjeta con el nº 32 del vídeo largo: dentro de la tienda, la pelea; fuera, Lucía camina entre disparos (la pantalla "

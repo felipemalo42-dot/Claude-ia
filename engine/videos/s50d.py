@@ -46,12 +46,12 @@ beat("Los peces… proyectan su sombra en el fondo.", id="d8", tono="sorpresa", 
      shots=[S(None, f"v:{Q}@807.0@0.55", z=(1.45, 1.6), fy=0.95, step="SU SOMBRA", w=3.8)], sfx=[(0.0, "ding", 0.4)],
      sb=dict(accion="Acercamiento a un pez claro y su sombra oscura sobre el fondo de piedras", camara="Acercamiento fuerte",
              objetivo="Respuesta del reto"))
-beat("Esta es la cuarenta y nueve. La cincuenta es un spoiler, así que solo te digo esto: volvimos a donde el juego nos pide no volver…",
+beat("Esta es la cuarenta y nueve. La número cincuenta es un spoiler, así que solo te digo esto: volvimos a donde el juego nos pide no volver…",
      id="d9", tono="intriga", hold=0.1,
      # el tramo del original empieza con la casa en llamas (spoiler del final del capítulo 1): el avance arranca en el mapa (316,45)
-     shots=[S(None, f"c:{I}@316.45", step="Nº 50 DE 50", step_cue=True, cues=["La cincuenta"], stamp="SPOILER"),
+     shots=[S(None, f"c:{I}@316.45", step="Nº 50 DE 50", step_cue=True, cues=["La número"], stamp="SPOILER"),
             S("así que", f"c:{I}@320.95", step="Nº 50 DE 50", step_in=False, freeze_on="y algo", q="¿QUÉ SEGUÍA AHÍ?", q_on="¿Qué crees", **CTA)],
-     sfx=[("w:La cincuenta", "whoosh", 0.3)],
+     sfx=[("w:La número", "whoosh", 0.3)],
      sb=dict(accion="Tarjeta con el nº 50 del vídeo largo y el sello «SPOILER»: el mapa con la zona vigilada por la policía; Jason se acerca "
                     "a escondidas y la imagen se congela", plano="Avance 16:9 en tarjeta", objetivo="Puente: el último número, con aviso de spoiler"))
 beat("y algo seguía ahí. ¿Qué crees que era? " + CIERRE, id="d10", tono="intriga", hold=1.2,

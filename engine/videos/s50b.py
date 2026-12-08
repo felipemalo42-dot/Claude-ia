@@ -50,10 +50,10 @@ beat("Nuestro veredicto: los {scooters|escúters} de movilidad son los mejores v
      tono="animada", hold=0.3, shots=[S(None, f"v:{L}@84.09@0.62", w=3.6), S("vehículos", f"v:{L}@87.83@0.5", w=1.7),
             S("Y bajamos", f"v:{L}@72.12@0.41", dt=0.4, w=2.8)],
      sb=dict(accion="En primera persona por la carretera, con el velocímetro casi a cero; de espaldas en el scooter; baja por el camino con el móvil en la mano", objetivo="Remate cómico"))
-beat("Esta es la curiosidad cuatro de cincuenta. En la seis, Jason intenta pasar el control del aeropuerto… con todo su arsenal encima.",
+beat("Esta es la curiosidad cuatro de cincuenta. En la número seis, Jason intenta pasar el control del aeropuerto… con todo su arsenal encima.",
      id="b9", tono="intriga", hold=0.15,
      shots=[S(None, f"c:{Q}@513.6"),
-            S("En la seis", f"c:{Q}@519.0", step="Nº 6 DE 50", freeze_on="¿Qué", freeze_src=525.3, q="¿QUÉ CREES QUE PASA?", **CTA)],
+            S("En la número", f"c:{Q}@519.0", step="Nº 6 DE 50", freeze_on="¿Qué", freeze_src=525.3, q="¿QUÉ CREES QUE PASA?", **CTA)],
      sfx=[(0.0, "whoosh", 0.3)],
      sb=dict(accion="Tarjeta 16:9 con el nº 6 del vídeo largo: Jason entra en el control de seguridad del aeropuerto, cruza el arco "
                     "y el minimapa se pone rojo; un guardia echa a correr hacia él", plano="Avance 16:9 en tarjeta",

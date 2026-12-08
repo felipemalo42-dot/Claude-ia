@@ -53,12 +53,12 @@ beat("Hizo falta más de una semana de juego. Día veintiuno: sobrepeso, poco m�
             S("sobrepeso", f"v:{C}@688.1@0.47", dt=-0.12, w=3.7)],
      sfx=[("w:Día veintiuno", "impact", 0.3)],
      sb=dict(accion="Jason en la cocina de su casa; sentado en la cama; la app: «Overweight · Muscle Low · Body Fat Max»", objetivo="Pago: la transformación"))
-beat("Y esta es solo la curiosidad veintidós de cincuenta. En la treinta, probamos un volquete encima de unos obreros…", id="a11",
+beat("Y esta es solo la curiosidad veintidós de cincuenta. En la número treinta, probamos un volquete encima de unos obreros…", id="a11",
      tono="intriga", hold=0.15,
      shots=[S(None, f"v:{C}@711.0@0.45", step="Nº 22 DE 50", w=3.2),
-            S("En la treinta", f"c:{L}@630.95", step="Nº 30 DE 50"),
+            S("En la número", f"c:{L}@630.95", step="Nº 30 DE 50"),
             S("obreros", f"c:{L}@636.88", step="Nº 30 DE 50", step_in=False, freeze=0.33, q="¿QUÉ LES PASÓ?", q_on="¿Qué", **CTA)],
-     sfx=[("w:En la treinta", "whoosh", 0.3)],
+     sfx=[("w:En la número", "whoosh", 0.3)],
      sb=dict(accion="Jason con sobrepeso camina en bañador hacia el carrito del primer día; corte a una tarjeta 16:9 con el nº 30 del vídeo "
                     "largo: un volquete cargado de rocas por las vías y, al decir «obreros», el plano cenital: la caja levantada y un obrero "
                     "junto a un contenedor verde, con las rocas cayendo; la imagen se congela", plano="Recorte vertical + avance 16:9 en tarjeta",
