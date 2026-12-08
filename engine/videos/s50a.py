@@ -40,7 +40,7 @@ beat("y cervezas hasta la noche. Más de quince mil calorías en un solo día.",
      shots=[S(None, f"v:{C}@346.5@0.32", w=2.8), S("calorías", f"v:{C}@343.95@0.38", step="15.140 KCAL", w=2.3)],
      sb=dict(accion="De noche, Jason bebe cerveza en una terraza y come junto a un barco", objetivo="Cifra del día 1"))
 beat("Al día siguiente, la aplicación de salud solo le bajó un escalón. Y al tercer día… seguía igual.", id="a5", tono="intriga", hold=0.15,
-     shots=[S(None, f"v:{C}@359.98@0.45", step="DÍA 2", dt=-1.2, w=6.1), S("día…", f"v:{C}@541.05@0.6", step="DÍA 3", w=2.1)],
+     shots=[S(None, f"v:{C}@359.98@0.45", step="DÍA 2", dt=-1.2, w=6.1), S("día…", f"v:{C}@540.5@0.6", step="DÍA 3", w=2.1)],
      sb=dict(accion="El móvil con la app de salud; la app: «Heavy Muscular · Muscle High · Body Fat High»", objetivo="Tensión: no funciona"))
 beat("¿El problema? Iba corriendo de un restaurante a otro: sin querer, hacía cardio.", id="a6", tono="sorpresa", hold=0.15,
      shots=[S(None, f"v:{C}@134.05@0.45", w=4.5), S("hacía", f"v:{C}@558.05@0.58", w=3.0)], sfx=[("w:hacía cardio", "ding", 0.3)],
@@ -50,13 +50,14 @@ beat("Solución: un {scooter|escúter} de movilidad. Hasta por la autopista.", i
      sb=dict(accion="Jason en un scooter de movilidad; el scooter por la autopista con un camión detrás", objetivo="Humor: la solución absurda"))
 beat("Hizo falta más de una semana de juego. Día veintiuno: sobrepeso, poco músculo… y grasa al máximo.", id="a9", tono="sorpresa", hold=0.3,
      shots=[S(None, f"v:{C}@672.6@0.5", dt=-1.63, w=4.7), S("Día veintiuno", f"v:{C}@685.22@0.54", dt=0.3, step="DÍA 21", w=1.0),
-            S("sobrepeso", f"v:{C}@688.1@0.47", dt=-0.12, w=3.7)],
+            S("sobrepeso", f"v:{C}@688.1@0.47", dt=-0.12, w=3.7),
+            # Jason en bañador ya desde «…al máximo» (la app no llega a cubrir toda la frase); el rótulo sale al decir «curiosidad»
+            S("máximo", f"v:{C}@710.7@0.45", dt=0.75, step="Nº 22 DE 50", step_cue=True, cues=["curiosidad"], w=3.2)],
      sfx=[("w:Día veintiuno", "impact", 0.3)],
      sb=dict(accion="Jason en la cocina de su casa; sentado en la cama; la app: «Overweight · Muscle Low · Body Fat Max»", objetivo="Pago: la transformación"))
 beat("Y esta es solo la curiosidad veintidós de cincuenta. En la número treinta, probamos un volquete encima de unos obreros…", id="a11",
      tono="intriga", hold=0.15,
-     shots=[S(None, f"v:{C}@711.0@0.45", step="Nº 22 DE 50", w=3.2),
-            S("En la número", f"c:{L}@630.95", step="Nº 30 DE 50"),
+     shots=[S("En la número", f"c:{L}@630.95", step="Nº 30 DE 50"),
             S("obreros", f"c:{L}@636.88", step="Nº 30 DE 50", step_in=False, freeze=0.33, q="¿QUÉ LES PASÓ?", q_on="¿Qué", **CTA)],
      sfx=[("w:En la número", "whoosh", 0.3)],
      sb=dict(accion="Jason con sobrepeso camina en bañador hacia el carrito del primer día; corte a una tarjeta 16:9 con el nº 30 del vídeo "

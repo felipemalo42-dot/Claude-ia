@@ -78,7 +78,8 @@ def footage(c, sh, tau, d, ctx, slot="main"):
         if fz is not None:
             # tras congelarse, la tarjeta deja de crecer y la imagen se sigue acercando dentro de ella (no parece un vídeo atascado)
             zz = 1 + 0.04 * clamp(fz / max(d, 0.1)); cw2, ch2 = cw * zz, ch * zz; y2 = y - (ch2 - ch) / 2
-            zi = 1 + 0.08 * ease_out(prog(tau, fz, max(fz + 0.5, d))); sw_, sh_ = src.width() / zi, src.height() / zi
+            # empujón corto al congelarse y luego un acercamiento lineal lento hasta el final del plano (nunca se queda quieta)
+            zi = 1 + 0.03 * ease_out(prog(tau, fz, fz + 0.5)) + 0.07 * prog(tau, fz, max(fz + 0.6, d)); sw_, sh_ = src.width() / zi, src.height() / zi
             src = skia.Rect.MakeXYWH(src.centerX() - sw_ / 2, src.centerY() - sh_ / 2, sw_, sh_)
         cp = skia.Paint()
         if sh.get("blur"): cp.setImageFilter(skia.ImageFilters.Blur(sh["blur"], sh["blur"]))
@@ -166,7 +167,10 @@ def table(ctx):
             if sh.get("cues"):
                 st = []; aft = after - 0.02
                 for frag in sh["cues"]:
-                    ct, _ = G._word_time(bd["sents"], frag, aft)
+                    ct = None
+                    for bd2 in tl["beats"][bi:]:   # la cue puede caer en un beat posterior (el plano sigue en pantalla)
+                        ct, _ = G._word_time(bd2["sents"], frag, aft)
+                        if ct is not None: break
                     if ct is None: raise ValueError(f"cue «{frag}» no encontrada")
                     st.append(round(ct - t0, 3)); aft = ct + 0.01
                 ns["st"] = st

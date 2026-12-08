@@ -24,6 +24,9 @@ import os
 H = "igHouseS"
 RD = "igRdrS"   # avance del nº 38: el libro del pistolero de Red Dead Redemption 2
 CR = dict(crop=(0.12, 0.0, 0.88, 1.0), cy=800)   # tarjeta más alta (recorte 4:3 del centro de la franja)
+# avance del libro (Short de IGN): sin el 14 % de arriba (ahí está el logo, x 0,82-0,92 · y 0-0,125) y algo más arriba,
+# para que la pregunta, el botón «MÍRALO EN EL VÍDEO COMPLETO» y la flecha quepan sobre el subtítulo
+CRB = dict(crop=(0.10, 0.14, 0.90, 1.0), cy=700)
 B = []
 def beat(vo="", **k): B.append(dict(vo=vo, scene=(R.scene if not B else None), **{**EX, **k}))
 
@@ -63,13 +66,15 @@ beat("Lo último que anotó: el crimen se disparó hace poco. ¿Será porque tú
      sb=dict(accion="Una gráfica que se dispara; tras un tiroteo, los antidisturbios entran y llegan hasta él (partida real)", objetivo="Remate: el jugador es la prueba"))
 beat("Esta es la curiosidad cuarenta y dos de cincuenta. En la número treinta y ocho, encontramos un libro sobre un pistolero de "
      "Red Dead Redemption 2… y su autor dice que encontró el cadáver en la nieve.", id="c9", tono="intriga", hold=0.15,
-     shots=[S("En la número", f"c:{RD}@0.05", step="Nº 38 DE 50", **CR),
-            S("Red Dead", f"c:{RD}@5.45", step="Nº 38 DE 50", step_in=False, **CR),
-            S("el cadáver", f"c:{RD}@17.55", step="Nº 38 DE 50", step_in=False, freeze=0.75, q="¿QUIÉN LO DEJÓ AHÍ?", q_on="¿Adivinas",
-              **CR, **CTA)],
+     shots=[S("curiosidad", f"c:{H}@12.69", dt=-0.08, step="Nº 42 DE 50", **CR),
+            S("En la número", f"c:{RD}@0.05", step="Nº 38 DE 50", **CRB),
+            S("Redemption", f"c:{RD}@18.6", dt=0.45, step="Nº 38 DE 50", step_in=False, **CRB),
+            S("el cadáver", f"c:{RD}@17.5", step="Nº 38 DE 50", step_in=False, freeze=0.35, q="¿QUIÉN LO DEJÓ AHÍ?", q_on="¿Adivinas",
+              **CRB, **CTA)],
      sfx=[("w:En la número", "whoosh", 0.3)],
-     sb=dict(accion="Tarjeta con el nº 38 del vídeo largo: la portada del libro del pistolero, sus páginas, el mapa del puerto deportivo "
-                    "y, al decir «el cadáver», la imagen de la nieve, que se congela", plano="Avance en tarjeta (franja del Short de IGN, sin su logo)",
+     sb=dict(accion="Al decir «curiosidad cuarenta y dos», el garaje de la casa con «Nº 42 DE 50»; luego la tarjeta del nº 38 del vídeo largo: "
+                    "la portada del libro del pistolero y sus páginas, la página roja del autor y, al decir «el cadáver», la imagen de la nieve, "
+                    "que se congela antes del fundido", plano="Avance en tarjeta (franja del Short de IGN, sin su logo)",
              objetivo="Puente: es una de 50 y la nº 38 conecta GTA 6 con Red Dead Redemption 2"))
 beat("¿Adivinas quién lo dejó ahí? " + CIERRE, id="c10", tono="intriga", hold=1.2,
      sfx=[("w:¿Adivinas", "impact", 0.3), ("w:video completo", "ding", 0.3)],
