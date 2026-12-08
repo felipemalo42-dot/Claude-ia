@@ -63,7 +63,8 @@ def footage(c, sh, tau, d, ctx, slot="main"):
         if sh.get("top"): G.chip(c, 40, 250, sh["top"], ease_out(prog(tau, 0.1, 0.4)), 30, th(ctx)["acc"])
         if sh.get("sub"): G.chip(c, 40, 316, sh["sub"], ease_out(prog(tau, 0.25, 0.55)), 26, "#FFFFFF")
         if sh.get("step"):   # escalón de una historia por capítulos («1 · LA LLORONA»): rótulo grande, mismo sitio que «top»
-            q = ease_out(prog(tau, 0.05, 0.35)); fs = font("anton", 64); ws = text_w(sh["step"], fs, 2) + 64
+            s0 = (sh.get("st") or [0.0])[0] if sh.get("step_cue") else 0.0   # step_cue: sale al decir la primera cue
+            q = 1.0 if sh.get("step_in") is False else ease_out(prog(tau, s0 + 0.05, s0 + 0.35)); fs = font("anton", 64); ws = text_w(sh["step"], fs, 2) + 64
             rect(c, 40, 248, ws, 92, INK, 0.8 * q, r=14); rect(c, 40, 248, 8, 92, th(ctx)["acc"], q)
             draw_text(c, sh["step"], 72, 318, "anton", 64, "#F3F0E9", q, tracking=2)
     else:
