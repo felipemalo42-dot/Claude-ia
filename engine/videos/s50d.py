@@ -43,14 +43,18 @@ beat("", id="d7", dur=2.4, shots=[S(None, f"v:{Q}@802.563@0.45", replay=True, ti
      sb=dict(accion="La repetición sigue, en movimiento, con una cuenta atrás 3-2-1", plano="Recorte vertical + cuenta atrás propia",
              sonido="Agua + tic tac", objetivo="Tiempo para buscar"))
 beat("Los peces… proyectan su sombra en el fondo.", id="d8", tono="sorpresa", hold=0.3,
-     shots=[S(None, f"v:{Q}@807.0@0.55", z=(1.45, 1.6), fy=0.95, step="SU SOMBRA", w=3.8)], sfx=[(0.0, "ding", 0.4)],
+     # la tarjeta del nº 50 entra en la pausa que sigue a la respuesta (el pez y su sombra solo duran 4,3 s antes de un corte del
+     # original); el rótulo «Nº 50 DE 50» y el sello salen al decir «La número»
+     shots=[S(None, f"v:{Q}@806.42@0.55", z=(1.45, 1.6), fy=0.95, step="SU SOMBRA", w=3.8),
+            S("fondo", f"c:{I}@316.45", dt=1.48, step="Nº 50 DE 50", step_cue=True, cues=["La número"], stamp="SPOILER")],
+     sfx=[(0.0, "ding", 0.4)],
      sb=dict(accion="Acercamiento a un pez claro y su sombra oscura sobre el fondo de piedras", camara="Acercamiento fuerte",
              objetivo="Respuesta del reto"))
 beat("Esta es la cuarenta y nueve. La número cincuenta es un spoiler, así que solo te digo esto: volvimos a donde el juego nos pide no volver…",
      id="d9", tono="intriga", hold=0.1,
      # el tramo del original empieza con la casa en llamas (spoiler del final del capítulo 1): el avance arranca en el mapa (316,45)
-     shots=[S(None, f"c:{I}@316.45", step="Nº 50 DE 50", step_cue=True, cues=["La número"], stamp="SPOILER"),
-            S("así que", f"c:{I}@320.95", step="Nº 50 DE 50", step_in=False, freeze_on="y algo", q="¿QUÉ SEGUÍA AHÍ?", q_on="¿Qué crees", **CTA)],
+     shots=[S("spoiler", f"c:{I}@320.95", dt=-0.2, step="Nº 50 DE 50", step_in=False, freeze_on="y algo", q="¿QUÉ SEGUÍA AHÍ?",
+              q_on="¿Qué crees", **CTA)],
      sfx=[("w:La número", "whoosh", 0.3)],
      sb=dict(accion="Tarjeta con el nº 50 del vídeo largo y el sello «SPOILER»: el mapa con la zona vigilada por la policía; Jason se acerca "
                     "a escondidas y la imagen se congela", plano="Avance 16:9 en tarjeta", objetivo="Puente: el último número, con aviso de spoiler"))

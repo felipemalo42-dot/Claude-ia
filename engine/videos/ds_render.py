@@ -95,7 +95,8 @@ def footage(c, sh, tau, d, ctx, slot="main"):
         c.restore()
         rect(c, (W - cw2) / 2, y2, cw2, ch2, th(ctx)["acc"], 0.9, r=24, stroke=5)
         if sh.get("stamp"):   # sello sobre la tarjeta (p. ej. «SPOILER»): avisa sin tapar del todo la imagen
-            p_ = ease_out_back(prog(tau, 0.15, 0.5)) * (1 - ff); fs_ = font("anton", 70); tw_ = text_w(sh["stamp"], fs_, 4) + 70
+            s0_ = (sh.get("st") or [0.0])[0] if sh.get("step_cue") else 0.0   # con step_cue, sale con el rótulo
+            p_ = ease_out_back(prog(tau, s0_ + 0.15, s0_ + 0.5)) * (1 - ff); fs_ = font("anton", 70); tw_ = text_w(sh["stamp"], fs_, 4) + 70
             if p_ > 0:
                 c.save(); c.translate(W / 2, y2 + ch2 * 0.22); c.rotate(-6); c.scale(p_, p_)
                 rect(c, -tw_ / 2, -52, tw_, 104, RED, 0.92, r=12); rect(c, -tw_ / 2 + 8, -44, tw_ - 16, 88, WHITE, 0.9, r=8, stroke=4)
