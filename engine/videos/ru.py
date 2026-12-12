@@ -55,7 +55,7 @@ beat("", id="o1", dur=7.6, mus=("none", 0),
      sb=dict(accion="Lucía, con los pies sobre un escritorio presidencial, levanta el teléfono", plano="Plano medio", camara="Acercamiento lento",
              sonido="Sin música ni voz: solo la partida y su frase", transicion="Corte seco", objetivo="Entrar por la imagen más rara, sin contexto"))
 beat("Esto es una Oficina Oval escondida bajo tierra, en una isla de GTA 6.", id="o2", mus=("storm", 1), tono="intriga", hold=0.3,
-     shots=[N(GN, 17.05, z=(1.0, 1.07))], sfx=[(0.0, "impact", 0.35)],
+     shots=[N(GN, 17.05, z=(1.0, 1.07)), NA("en una isla", GN, 59.4)], sfx=[(0.0, "impact", 0.35)],
      sb=dict(accion="El despacho del búnker; después, el mapa de la isla", sonido="Entra un pulso grave", objetivo="La premisa en una frase"))
 beat("Y el presidente que la usaba murió asesinado en 1965.", id="o3", mus=("storm", 1), tono="intriga", hold=0.4,
      shots=[P(TAB, kb=((0.05, 0.0, 0.65, 0.5), (0.13, 0.02, 0.33, 0.22)), kb_t=(0.0, 2.6), rings=[(0.15, 0.03, 0.30, 0.20, 1.4)], cap="EN EL JUEGO")],
@@ -137,10 +137,10 @@ beat("Rockstar no lo ha confirmado. Pero parece que construyó su propio {Kenned
 # ================================================================ 3 · EL APARTAMENTO
 beat("La dirección de José lleva a un edificio color salmón, con banderas cubanas.", id="a1", chapter=(3, "EL APARTAMENTO"),
      mus=("mystery", 1), tono="calma", hold=0.2,
-     shots=[N(GN, 52.3), NA("un edificio", GN, 92.85), NA("con banderas", GN, 96.9)],
+     shots=[N(GN, 52.3), NA("salmón", GN, 92.8), NA("cubanas", GN, 96.92)],
      sb=dict(accion="Mapa; edificio salmón; puerta con bandera", sonido="Misterio, bajo", objetivo="Cambio de escenario"))
 beat("", id="a2", dur=4.8, mus=("mystery", 1),
-     shots=[N(GN, 98.85, z=(1.0, 1.04), dlg=[(99.0, 103.3, "JOSÉ", "Ay, mami. Miéntete a ti misma, no a mí.")])],
+     shots=[N(GN, 99.3, z=(1.0, 1.04), dlg=[(99.3, 103.3, "JOSÉ", "Ay, mami. Miéntete a ti misma, no a mí.")])],
      sb=dict(accion="José, ya en su apartamento", sonido="La escena, con la traducción abajo", objetivo="Personaje"))
 beat("En las paredes hay planos y mapas. Y encima del escritorio, un tablero lleno de recortes. Los revisamos uno a uno, y los tradujimos.",
      id="a3", mus=("mystery", 1), tono="calma", hold=0.2,
@@ -180,7 +180,7 @@ beat("El tres de enero de 1917. El mismo año en que nació {Kennedy|Kénedi}. A
      shots=[Gx(None, "black", big="3 DE ENERO DE 1917", big_col=AMA)], sfx=[(0.1, "hit", 0.3)])
 
 # ================================================================ 4 · EL BÚNKER DEL PRESIDENTE
-beat("El tablero marca una equis en una islita, frente a la costa de {Leonard|Léonard}.", id="c1", chapter=(4, "EL BÚNKER DEL PRESIDENTE"),
+beat("El tablero marca una cruz en una islita, frente a la costa de {Leonard|Léonard}.", id="c1", chapter=(4, "EL BÚNKER DEL PRESIDENTE"),
      mus=("tension", 1), tono="calma", hold=0.2, shots=[N(GN, 127.6)],
      sb=dict(accion="Mapa: la isla", objetivo="Siguiente destino"))
 beat("Allí hay una puerta con un teclado que pide seis cifras. Y ya tienes todo lo necesario para sacarlas. Si quieres intentarlo, pausa ahora. Tres, dos, uno… Mes, día y año, como en Estados Unidos: cero uno, cero tres, uno siete.",
@@ -200,7 +200,7 @@ beat("Esto también tiene un paralelo real. En diciembre de 1960, la Marina de E
      shots=[Gx(None, "facts", cert="REAL", kicker="HISTORIA REAL · PEANUT ISLAND, FLORIDA", title="EL BÚNKER DE KENNEDY", img=JFK, crop=(0.0, 0.3, 1.0, 0.8),
                facts=[("1960", "Lo construye la Marina, en diciembre"), ("DÓNDE", "Una isla frente a Palm Beach"), ("PARA", "30 personas durante 30 días")],
                cues=["En diciembre", "frente a", "treinta personas"]),
-            NA("Y su entrada", GN, 151.6, cert="PARALELO")],
+            NA("Y su entrada", GN, 160.05, cert="PARALELO")],
      sb=dict(accion="Ficha de datos reales; vuelve el túnel del juego", objetivo="Interrupción no lineal: la historia real"))
 beat("Y al encender la luz, aparece esto.", id="b5", mus=("storm", 2), tono="sorpresa", hold=0.6,
      shots=[N(GN, 164.8, z=(1.0, 1.06))], sfx=[(0.0, "riser", 0.3), ("w:aparece", "impact", 0.4)])
@@ -269,7 +269,7 @@ beat("No es una palabra. Es un código. Imagina las letras como los números de 
      sfx=[("w:la O es", "tick", 0.3), ("w:la B es", "tick", 0.3), ("w:la S es", "tick", 0.3), ("w:la E es", "ding", 0.35)],
      sb=dict(accion="OBSESS se convierte en 085355", plano="Gráfico de siete segmentos", objetivo="Tercer código"))
 beat("Si te está gustando resolver esto con nosotros, suscríbete: nos ayuda a seguir investigando casos como este.", id="cta", cta=True,
-     mus=("tension", 1), tono="animada", hold=0.4, shots=[N(GN, 56.5)],
+     mus=("tension", 1), tono="animada", hold=0.4, shots=[N(GN, 55.4), NA("suscríbete", GN, 195.75)],
      sb=dict(accion="Mapa del juego", objetivo="Llamada única, a mitad de vídeo"))
 
 # ================================================================ 7 · EL SITIO NEGRO
@@ -277,7 +277,7 @@ beat("El tercer código abre la última marca del mapa: un teclado atornillado a
      mus=("storm", 2), tono="intriga", hold=0.3,
      shots=[N(GN, 261.5), NA("un teclado", GN, 271.6, code="085355", code_at=0.8)],
      sb=dict(accion="Bosque; teclado en el árbol", objetivo="Segundo búnker"))
-beat("Debajo hay una escotilla. Y al bajar la escalera, un cartel: sitio negro de la {IAA|i a a}. Esto es la casa de la agencia.", id="s2",
+beat("Debajo hay una escotilla. Y al bajar la escalera, un cartel: sitio negro de la {IAA|i a a}. Esto es la casa de la agencia.", id="s2", seed_off=1,
      mus=("storm", 2), tono="intriga", hold=0.3, shots=[N(GN, 278.9)])
 beat("", id="s3", dur=8.0, mus=("none", 0), shots=[N(GN, 292.4, ga="orig")],
      sb=dict(accion="Pasillos a oscuras, linterna", sonido="Solo la partida", objetivo="Respirar; inmersión"))
@@ -294,7 +294,7 @@ beat("Seis estrellas. Media ciudad persiguiendo a un tanque.", id="p3", mus=("tr
 beat("", id="p4", dur=2.6, mus=("none", 0), shots=[N(GN, 357.1, ga="orig")], sb=dict(accion="WASTED", sonido="Silencio musical"))
 beat("", id="p5", dur=0.9, mus=("none", 0), shots=[Gx(None, "black")])
 beat("Aquí es donde mucha gente da el caso por cerrado. Pero en la sala de control quedó una carpeta sin leer.", id="p6", mus=("mystery", 1),
-     tono="intriga", hold=0.3, shots=[N(GN, 309.2), NA("una carpeta", GN, 313.1)],
+     tono="intriga", hold=0.3, shots=[N(GN, 308.25), NA("una carpeta", GN, 313.1)],
      sb=dict(accion="Vuelta a la sala de control", objetivo="Falso final → giro"))
 
 # ================================================================ 9 · PROYECTO RUMBA
@@ -304,7 +304,7 @@ beat("", id="u1", dur=6.6, chapter=(9, "PROYECTO RUMBA"), mus=("mystery", 1),
      sb=dict(accion="La carpeta; voces en el búnker", sonido="Misterio bajo; traducción abajo", objetivo="Dos palabras: «pool» y «candidatos»"))
 beat("Leímos la carpeta entera. Parte del texto queda en sombra, así que solo traducimos lo que se lee. Es un memorando secreto para {McLaren|Mac Láren}, del Comité de la {IAA|i a a} para la Contención de Cuba. Asunto: Proyecto Rumba. Dice que la campaña para cambiar la postura del presidente sobre Cuba ha sido un fracaso. Que le propusieron la Operación {Longhorn|Lóng jorn}… y que el presidente la rechazó de plano y destituyó al Estado Mayor.",
      id="u2", mus=("mystery", 1), tono="calma", hold=0.4,
-     shots=[Gx(None, "doc", img="juego_rumba_doc.jpg", crop=(0.0, 0.0, 1.0, 0.47), tag="LA CARPETA · EN EL JUEGO", size=32, font="courier",
+     shots=[Gx(None, "doc", dt=-0.66, img="juego_rumba_doc.jpg", crop=(0.0, 0.0, 1.0, 0.47), tag="LA CARPETA · EN EL JUEGO", size=32, font="courier",
                lines=["ALTO SECRETO", "Para: Roger McLaren, director de Asuntos Internacionales", "De: Comité de la IAA para la Contención de Cuba",
                       "Asunto: PROYECTO RUMBA", "Nuestra campaña para influir en la postura del presidente Russo sobre Cuba ha sido un fracaso.",
                       "Se le propuso la OPERACIÓN LONGHORN.", "El presidente rechazó el plan de forma categórica y destituyó al Estado Mayor Conjunto."],
@@ -312,18 +312,18 @@ beat("Leímos la carpeta entera. Parte del texto queda en sombra, así que solo 
      sb=dict(accion="El documento y su traducción", plano="Documento + papel", objetivo="El móvil"))
 beat("Y una cosa más. En inglés, {pool|pul} significa billar… pero también piscina.", id="u3", mus=("mystery", 1), tono="intriga", hold=0.5,
      shots=[Gx(None, "pool", cues=["billar", "piscina"])], sfx=[("w:piscina", "tick", 0.35)])
-beat("Ahora junta las piezas. La banda de rumba junto a la piscina del hotel. El Proyecto Rumba. El sospechoso, buscado por tocar rumba. Y el cadáver… junto a una piscina. Demasiada rumba para ser casualidad.",
+beat("Ahora junta las piezas. La banda de rumba junto a la piscina del hotel. El Proyecto Rumba. El sospechoso, buscado por tocar rumba. Y el cadáver… junto a una piscina. Demasiada rumba. No puede ser casualidad.",
      id="u4", mus=("tension", 2), tono="intriga", hold=0.6,
      shots=[Gx(None, "rumba", cues=["La banda", "El Proyecto", "El sospechoso", "Y el cadáver", "Demasiada"])],
      sfx=[("w:La banda", "tick", 0.3), ("w:El Proyecto", "tick", 0.3), ("w:El sospechoso", "tick", 0.3), ("w:Y el cadáver", "tick", 0.3), ("w:Demasiada", "impact", 0.4)],
      sb=dict(accion="Cuatro pruebas que se juntan en una palabra", plano="Gráfico", objetivo="El clic"))
 beat("Nadie en el juego lo dice con todas las letras. Pero todo apunta a la agencia. Y aquí vuelve la historia real.", id="u5", mus=("tension", 1),
      tono="calma", hold=0.3, shots=[P("juego_rumba1.jpg", kb=((0.0, 0.0, 0.86, 0.86), (0.12, 0.05, 0.80, 0.71)))])
-beat("En marzo de 1962, el Estado Mayor Conjunto de Estados Unidos propuso la Operación {Northwoods|Nórz guds}: ataques falsos, atribuidos a Cuba, para justificar una invasión. El gobierno de {Kennedy|Kénedi} la rechazó. Y el documento fue secreto hasta 1997.",
+beat("En marzo de 1962, el Estado Mayor Conjunto de Estados Unidos propuso la Operación {Northwoods|Nórth Wúds}: ataques falsos, atribuidos a Cuba, para justificar una invasión. El gobierno de {Kennedy|Kénedi} la rechazó. Y el documento fue secreto hasta 1997.",
      id="u6", mus=("mystery", 1), tono="calma", hold=0.4,
      shots=[P(NW, kb=((0.0, 0.0, 1.0, 0.75), (0.15, 0.0, 0.95, 0.30)), kb_t=(0.5, 6.0), cap="DOCUMENTO REAL · 13 DE MARZO DE 1962", cert="REAL")],
      sb=dict(accion="El memorando real de Northwoods", objetivo="Historia real"))
-beat("En el juego, la operación se llama {Longhorn|Lóng jorn}. En la realidad, {Northwoods|Nórz guds}. Y en los dos casos, la respuesta fue no.", id="u7",
+beat("En el juego, la operación se llama {Longhorn|Lóng jorn}. En la realidad, {Northwoods|Nórth Wúds}. Y en los dos casos, la respuesta fue no.", id="u7",
      mus=("mystery", 1), tono="intriga", hold=0.8,
      shots=[Gx(None, "split", cert="PARALELO", cues=["se llama", "En la realidad"],
                L=dict(img="juego_rumba_doc.jpg", box=(0.05, 0.25, 0.85, 0.47), ring=(0.08, 0.375, 0.43, 0.405), tag="GTA 6 · LONGHORN", col=AMA),
@@ -337,10 +337,10 @@ beat("Si vuelves a la sala de control y pulsas el botón otra vez… se abre otr
 beat("", id="e3", dur=2.6, cert="SPOILER", mus=("storm", 1),
      shots=[S(None, f"x:{GN}@0", cont=True, z=(1.04, 1.06), dlg=[(332.0, 333.6, "LUCÍA", "Uau… Vale…")])])
 beat("Detrás hay una tele con una espiral. Y unas gafas amarillas.", id="e4", cert="SPOILER", mus=("storm", 1), tono="intriga", hold=0.3,
-     shots=[N(GN, 322.05, z=(1.0, 1.05))])
+     shots=[N(GN, 321.84, z=(1.0, 1.05))])
 beat("Esto es todo lo que se ve del final en las imágenes que revisamos. El resto lo contamos con un esquema, a partir de lo que describen las guías, que coinciden entre sí. La espiral mete a Lucía en una oficina blanca que se repite una y otra vez. Para salir hay que resolver acertijos. Hasta que aparece una pistola. Un pasillo. Y al fondo… el presidente.",
      id="e5", cert="SPOILER", mus=("storm", 1), tono="calma", hold=0.6,
-     shots=[Gx(None, "loop", cues=["La espiral", "una oficina blanca", "acertijos", "una pistola", "el presidente"])],
+     shots=[Gx(None, "loop", dt=-0.35, cues=["La espiral", "una oficina blanca", "acertijos", "una pistola", "el presidente"])],
      sb=dict(accion="Esquema del bucle (recreación gráfica rotulada)", plano="Blueprint animado", objetivo="Contar el final sin inventar imágenes"))
 beat("", id="e6", dur=1.4, mus=("none", 0), shots=[Gx(None, "black")], sfx=[(0.35, "impact", 0.6), (0.36, "snap", 0.4)])
 beat("Candidatos. Todo apunta a que eso entrenaba la agencia: asesinos que no saben que lo son. Y en este bucle, el candidato… es Lucía.", id="e7",

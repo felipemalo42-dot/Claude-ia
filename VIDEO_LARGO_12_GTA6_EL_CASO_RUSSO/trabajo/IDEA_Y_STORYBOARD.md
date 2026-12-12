@@ -106,7 +106,7 @@ de situación** y **un espejo real que cambia lo que se ve**. Además tiene la m
 | La secuencia de la silla | **Solo 4 segundos** (5:22–5:27): espiral, gafas amarillas, oficina blanca | **Hueco.** Lo resolvemos con un **esquema gráfico rotulado** y lo contamos con lo que dicen las guías, que coinciden entre sí |
 | El final (el expediente junto a José) | **Sin imagen** | Usamos el apartamento vacío y un gráfico rotulado, sin fingir que es una captura |
 | El caos del tanque | 4K, 5:53–6:25 de la guía | La persecución de otra partida (`-UuHA1h-Cf8`) **se descartó**: es otro tanque (un modelo moderno), no el del búnker |
-| Espejos reales | Commons: Torch of Friendship (CC BY-SA 4.0 y dominio público), Kennedy (DP), Brigada 2506 en el Orange Bowl (DP), memorando Northwoods (DP), documento MKUltra (DP), Peanut Island (CC BY 2.0) | Atribución en la descripción, nunca en pantalla |
+| Espejos reales | Commons, todas de dominio público: Torch of Friendship (Miramar93), retrato de Kennedy (Cecil W. Stoughton), memorando Northwoods, documento MKUltra. (En la planificación se barajaron también la Brigada 2506 en el Orange Bowl y una foto de Peanut Island; no se usaron: Peanut Island va como ficha de datos.) | Atribución en la descripción, nunca en pantalla |
 | Audio del juego | En toda la pieza de IGN hay narración encima | Usamos Demucs: el sonido del juego se queda sin voces. Los diálogos se ven con subtítulos traducidos y, donde la narración calla, conservamos la voz original |
 
 **Conclusión:** es viable. El único hueco (la silla y el final) se cubre con gráficos explicativos honestos, que el
@@ -371,7 +371,7 @@ evidencia, información nueva, emoción, ritmo y energía, música y sonido, tra
   - la puerta con grafitis y el teclado (01 03 17 tecleado sobre la imagen real);
   - el túnel corrugado con el rótulo «Presidential Bunker», la linterna y el interruptor «TURN ON»: se encienden las
     luces;
-  - inserto real: Peanut Island, el refugio de Kennedy de 1960 (fotos).
+  - inserto real: Peanut Island, el refugio de Kennedy de 1960 (ficha de datos con el retrato de Kennedy; no hay foto libre del búnker).
 - **Quiere saber:** qué hay al final del túnel.
 - **Cambia:** el búnker presidencial también tiene espejo real.
 - **Evidencia:** 2:09–2:47 y las fotos de Commons.
@@ -618,3 +618,14 @@ render, en `trabajo/STORYBOARD.md` y en `trabajo/guion_con_tiempos.txt`.
   comprobamos» en todo.
 - **Montaje real:** el guion definitivo y sus planos están en `engine/videos/ru.py` (cada beat lleva su ficha `sb`), y
   el guion con tiempos en `trabajo/guion_con_tiempos.txt`.
+- **Voz definitiva y WER:** primera medición sobre el audio final 0,616 % (no cumplía). Se corrigió la normalización
+  del control (el punto de miles «20.000» y los códigos con cero delante, «010317», que se leen cifra a cifra) y se
+  rehicieron cuatro frases: «una equis» → «una cruz»; «Demasiada rumba para ser casualidad» → «Demasiada rumba. No
+  puede ser casualidad»; «Northwoods» se pronuncia ahora «Nórth Wúds» (probado antes con los dos reconocedores).
+  Resultado: **0,062 %** (1 error en 1.624 palabras: «IAA» en el cartel del sitio negro se entiende como «IA»).
+- **Ajustes de montaje con los tiempos definitivos** (comprobados contra los cortes del original y sin repetir material):
+  apertura dividida (despacho del búnker y, en «en una isla», el mapa); el edificio salmón y la puerta con la bandera ya
+  no repiten la entrada de José; la llamada a suscribirse va sobre el mapa y los pasillos del búnker (antes repetía el
+  bosque de la apertura); el segundo plano del túnel en el paralelo de Peanut Island usa el tramo que no se había
+  visto; la carpeta y las voces terminan antes del corte, para que no asome la tele de la espiral antes del aviso de
+  spoilers; y el plano de la espiral, las gafas y la oficina blanca termina justo antes de volver a la sala de control.

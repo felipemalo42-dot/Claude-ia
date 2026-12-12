@@ -36,8 +36,12 @@ ALIAS = [
 _ALIAS = [(re.compile(a, re.I), b) for a, b in ALIAS]
 _ROMAN = {"xx": "veinte", "xix": "diecinueve", "xxi": "veintiuno"}
 
+_DIG = "cero uno dos tres cuatro cinco seis siete ocho nueve".split()
+
 def _pre(text):
     t = re.sub(r"\$\s?(\d{1,3}),(\d{3})\b", r"$\1\2", text)   # «$1,191»: separador de miles a la inglesa en cantidades en dólares
+    t = re.sub(r"(?<![\d.,])\d{1,3}(?:\.\d{3})+(?![\d.,]*\d)", lambda m: m.group(0).replace(".", ""), t)   # «20.000»: punto de miles en español
+    t = re.sub(r"(?<![\d.,])0\d+(?![\d])", lambda m: " ".join(_DIG[int(c)] for c in m.group(0)), t)   # «010317»: código con cero delante, cifra a cifra
     t = re.sub(r"(\d+),(\d+)", r"\1 coma \2", t)
     t = re.sub(r"\b(XX|XIX|XXI)\b", lambda m: _ROMAN[m.group(1).lower()], t)
     return t
