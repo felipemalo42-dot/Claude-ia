@@ -235,7 +235,7 @@ beat("Es el presidente, quejándose porque lo cambiaron de hotel… por orden de
 
 # ================================================================ 6 · EL MEMORANDO
 beat("En un cajón del escritorio hay una carta de {Roger|Róyer} {McLaren|Mac Láren}, director de la {IAA|i a a}.", id="d1", chapter=(6, "EL MEMORANDO"),
-     mus=("noir", 1), tono="calma", hold=0.2, shots=[N(GN, 229.1)],
+     mus=("noir", 1), tono="calma", hold=0.2, shots=[N(GN, 229.0)],
      sb=dict(accion="La carta en pantalla", objetivo="Entra el villano"))
 beat("Le pide al presidente mano dura con Cuba. Y le advierte: cada abuela que abrace en una foto, cada pastelito que se coma en público, cada bebé latino que bese… nos acerca a la guerra nuclear.",
      id="d2", mus=("noir", 1), tono="sorpresa", hold=0.4,

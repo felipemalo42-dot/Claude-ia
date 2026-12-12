@@ -629,3 +629,7 @@ render, en `trabajo/STORYBOARD.md` y en `trabajo/guion_con_tiempos.txt`.
   bosque de la apertura); el segundo plano del túnel en el paralelo de Peanut Island usa el tramo que no se había
   visto; la carpeta y las voces terminan antes del corte, para que no asome la tele de la espiral antes del aviso de
   spoilers; y el plano de la espiral, las gafas y la oficina blanca termina justo antes de volver a la sala de control.
+- **Control técnico del primer render:** −14,0 LUFS, 0 saltos atrás, 0 fotogramas congelados por el montaje, subtítulos
+  idénticos al guion. Un solo aviso: el plano de la carta del director de la IAA (capítulo 6) se quedaba 0,06 s corto de
+  material en el fundido hacia la traducción (2 fotogramas que se habrían repetido). Se adelantó su entrada 0,1 s (del
+  segundo 229,1 al 229,0 del original, mismo plano sin corte) y se volvió a renderizar el vídeo entero.
