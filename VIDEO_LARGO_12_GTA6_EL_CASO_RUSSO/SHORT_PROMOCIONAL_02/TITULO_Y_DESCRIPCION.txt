@@ -1,0 +1,64 @@
+TÍTULO (definitivo)
+El presidente de GTA 6 que copia a Kennedy #shorts
+
+LAS 5 PROPUESTAS DE TÍTULO QUE SE EVALUARON (uso interno)
+1. El presidente de GTA 6 que copia a Kennedy  ← ELEGIDO: claro en el feed, lo demuestra el propio Short dato a dato y no dice nada del caso del vídeo largo.
+2. GTA 6 tiene su propio Kennedy (fecha por fecha)  → bueno, pero «su propio Kennedy» se puede leer como un personaje con ese nombre.
+3. Este presidente de GTA 6 nunca existió… pero tiene placa  → es el gancho de voz; repetido en el título, la primera frase pierde fuerza.
+4. El muro de GTA 6 que copia un monumento real de Miami  → cuenta el giro final del Short en el título.
+5. Russo vs. Kennedy: la coincidencia de GTA 6  → «Russo» no dice nada a quien no conoce la misión.
+
+DURACIÓN Y FORMATO
+0:55 (54,7 s) · vertical 9:16, 1080×1920, 30 fps · H.264 + AAC · −14 LUFS
+
+PORTADA
+• Archivo: PORTADA.png (1080×1920).
+• Imagen: el cartel electoral «VOTE FOR RUSSO» del tablero del juego (fotograma del juego en 4K).
+• Texto de portada: «COPIA A / KENNEDY», con el sello rojo «¿COINCIDENCIA?» y la etiqueta «GTA 6».
+• Si YouTube no te deja subir una portada propia para este Short, elige en el editor el fotograma del segundo 0:01: es el mismo cartel.
+
+DESCRIPCIÓN (copiar desde aquí)
+
+El presidente Russo nunca existió… pero tiene su placa en Vice City. Número 35, de enero del 63 a noviembre del 65, asesinado. Kennedy: número 35, de enero del 61 a noviembre del 63, asesinado. Los mismos meses, dos años después. Y el muro de la placa tiene el mismo hueco que un monumento real de Miami dedicado a Kennedy: el del escudo de Cuba.
+
+Rockstar no lo ha confirmado. Pero es solo la primera pista: el búnker y un documento secreto de la misión también tienen su versión real, y los contamos en «¿Quién mató al presidente de GTA 6? El caso Russo» (el enlace de vídeo relacionado, junto al título del Short).
+
+Sin spoilers de la historia principal.
+
+CRÉDITOS (gracias a sus autores; van también en el comentario fijado)
+• Gameplay: IGN — «GTA 6 - How to Get Tank From a Secret Bunker» — https://www.youtube.com/watch?v=GN3y7scpMYw
+  Usado para: el cartel y los recortes del tablero, la placa, el muro y la escena de la plaza, con el sonido del juego (sin la voz del locutor ni sus rótulos).
+• Hallazgo original de la misión, según ese mismo vídeo: Roundtable (https://x.com/RoundtableSpace/status/2124725881432068156) y KingAnt (https://x.com/KingAnt/status/2124328706638577771).
+• Retrato oficial de John F. Kennedy (julio de 1963) — Cecil W. Stoughton, Casa Blanca (dominio público, Wikimedia Commons) — https://commons.wikimedia.org/wiki/File:John_Fitzgerald_Kennedy_official_White_House_portrait_%28July_1963%29.jpg
+• La Antorcha de la Amistad, Miami — foto de Miramar93 (dominio público, Wikimedia Commons) — https://commons.wikimedia.org/wiki/File:The_Torch_of_Friendship.JPG
+
+FUENTES
+• GTA Wiki — Joe S. Russo (fechas del personaje) — https://gta.wiki/w/Joe_S._Russo
+• Wikipedia — John F. Kennedy — https://en.wikipedia.org/wiki/John_F._Kennedy
+• Wikipedia — Torch of Friendship — https://en.wikipedia.org/wiki/Torch_of_Friendship
+
+La música es original. La narración usa una voz sintética.
+Sal y Asfalto es un canal de fans; no tiene relación con Rockstar Games ni con Take-Two Interactive.
+
+#GTA6 #GTAVI #Kennedy #shorts
+
+ETIQUETAS (palabras clave)
+GTA 6, GTA VI, GTA 6 Kennedy, GTA 6 presidente, GTA 6 Russo, GTA 6 Miami, GTA 6 Vice City, Antorcha de la Amistad, GTA 6 referencias reales, GTA 6 secretos, Sal y Asfalto
+
+COMENTARIO FIJADO
+El texto exacto está en COMENTARIO_FIJADO.txt.
+
+CÓMO LLEVA AL VÍDEO LARGO
+• De palabra: «Y es solo la primera pista. El búnker y un documento secreto también tienen su versión real: están en el video completo.» (0:45–0:54).
+• En pantalla: el «expediente» con dos pistas resueltas y dos pendientes, la miniatura del vídeo completo y una flecha hacia el vídeo relacionado (0:45–0:55).
+• En la descripción y en el comentario fijado: el título del vídeo largo y dónde está el enlace.
+• En YouTube: el «Vídeo relacionado» de este Short (ver abajo).
+• Argumento: revelación complementaria. El Short da una pista completa y anuncia dos más que el vídeo largo sí tiene: el refugio nuclear real de Kennedy en Florida (capítulo 4, 04:19) y la Operación Northwoods (capítulo 9, 09:01). El Short no dice cuáles son.
+
+AL PUBLICAR (esto no lo puedo hacer yo; hay que hacerlo en YouTube Studio)
+• Publica primero el vídeo largo.
+• En este Short, en «Vídeo relacionado», elige «¿Quién mató al presidente de GTA 6? El caso Russo».
+• Publica y fija el comentario de COMENTARIO_FIJADO.txt.
+• Contenido alterado o sintético: sí (voz sintética del canal). Restricción de edad: no. Creado para niños: no.
+• Subtítulos: sube SUBTITULOS.srt como subtítulos en español. Solo llevan la narración; las traducciones de la placa van en la imagen.
+• Para no repetir público el mismo día: publica este Short 2 o 3 días después del Short 1.

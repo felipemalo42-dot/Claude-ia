@@ -1,0 +1,121 @@
+GUION — SHORT PROMOCIONAL 01 · «La Oficina Oval escondida bajo una isla de GTA 6»
+Vídeo largo al que lleva: «¿Quién mató al presidente de GTA 6? El caso Russo» (VIDEO_LARGO_12_GTA6_EL_CASO_RUSSO/VIDEO_FINAL.mp4)
+Formato: YouTube Short · 9:16 · 1080×1920 · 30 fps · H.264 + AAC · duración 1:00
+
+CONCEPTO
+Una escena con dos giros, contada como microhistoria. Lucía juega a ser presidenta en una Oficina Oval de imitación escondida bajo una islita; al fondo hay una grabadora que lo grabó todo, y en la cinta, después de su llamada, habla el presidente asesinado en 1965, al que le recuerdan cuatro números y un protocolo.
+Argumento para ir al vídeo largo: CURIOSIDAD. El Short deja abierta una pregunta concreta («¿Adónde llevan esos números?») que el vídeo largo resuelve.
+
+DE DÓNDE SALE DEL VÍDEO LARGO
+• 00:00–00:37 (gancho del largo: la Oficina Oval bajo tierra).
+• 03:40–05:36 (capítulos 4 «El búnker del presidente» y 5 «La cinta»).
+El Short reconstruye esos momentos en vertical: otro orden, otro montaje y otra narración. No es un recorte del largo.
+
+QUÉ NO CUENTA (no destripa el vídeo largo)
+• El código del teclado (el teclado sale antes de que se vea ninguna cifra) ni adónde llevan los números de la cinta.
+• Quién mató al presidente, el memorando, el tanque, el proyecto Rumba, la espiral ni el final.
+
+ESTRUCTURA
+• Gancho (0–4 s): el juego habla primero. Lucía, con los pies en el escritorio y el teléfono rojo: «Habla el presidente. Necesito un martini sucio, ya.»
+• Desarrollo (4–28 s): no es la presidenta ni la Casa Blanca. El camino: la puerta, el teclado, el túnel a oscuras, la luz y la Oficina Oval de imitación.
+• Giro (28–53 s): la grabadora; la cinta repite la llamada de Lucía; después habla el presidente; los cuatro números y el protocolo.
+• Puente (53–60 s): la pregunta abierta y la miniatura del vídeo completo, con una flecha hacia el «Vídeo relacionado».
+
+VOZ
+Narradora del canal (voz sintética, femenina, español latinoamericano), a velocidad natural, sin acelerar.
+Energía: de relato, contenida y con intriga: frases cortas, pausas antes de cada giro («…»), sin gritar.
+Es distinta a la del Short 2, que es más rápida y argumentativa.
+Medición de la voz (reconocedor de voz Parakeet contra el texto, sin contar mayúsculas ni puntuación; «GTA 6» = «GTA seis»): WER 0,00 % (0 errores en 120 palabras; detalle en trabajo/control_de_voz.csv).
+
+MÚSICA Y SONIDO
+• Música original de misterio (motor del canal), muy baja bajo la voz, con subidas en la luz, la Oficina Oval y la cinta.
+• En el gancho y en la cinta se oye la frase original del juego, sin música encima.
+• En el resto, el sonido del juego sin voces.
+• Efectos: pitidos del teclado, fluorescente, grabadora, golpe en «asesinaron», tic de los números.
+
+==============================================================================
+GUION BLOQUE A BLOQUE (tiempos medidos en el montaje final)
+==============================================================================
+
+[00:00.00 – 00:04.05]  H1
+  NARRADORA: — (sin narración)
+  SE VE: Lucía, con gafas amarillas y los pies sobre el escritorio, habla por el teléfono rojo; la cámara pasa junto al globo.
+  DIÁLOGO DEL JUEGO (audio original; traducción solo en pantalla): LUCÍA — «Habla el presidente. Necesito un martini sucio, ya.»
+  SONIDO: Su frase original + traducción en pantalla.
+  OBJETIVO: Gancho: alguien que juega a ser presidenta.
+
+[00:04.05 – 00:08.10]  H2
+  NARRADORA: «Ella no es la presidenta. Y esto no es la Casa Blanca.»
+  SE VE: Lucía sigue al teléfono; corte a una sala a oscuras con el sello presidencial en el suelo.
+  EFECTOS: hit
+  OBJETIVO: Primer giro: no es lo que parece.
+
+[00:08.10 – 00:13.14]  H3
+  NARRADORA: «Es una Oficina Oval escondida bajo tierra, en una islita de GTA 6.»
+  SE VE: El escritorio presidencial desde arriba; el mapa del juego con la marca en una islita.
+  EFECTOS: pin
+  OBJETIVO: Qué es y dónde está.
+
+[00:13.14 – 00:21.20]  D1
+  NARRADORA: «Para entrar: una puerta con grafitis, un teclado de seis cifras… y un túnel a oscuras. Hasta que Lucía enciende la luz.»
+  SE VE: Lucía camina hacia una puerta de búnker con grafitis; su mano ante el teclado (seis casillas vacías); el túnel de chapa; a oscuras con la linterna; el cuadro eléctrico y se encienden las luces.
+  EN PANTALLA: 6 casillas vacías del código («CÓDIGO · 6 CIFRAS»); el código no se ve
+  EFECTOS: beep, neon
+  OBJETIVO: El camino, sin revelar el código; tensión y descarga.
+
+[00:21.20 – 00:22.20]  LUZ
+  NARRADORA: — (sin narración)
+  SE VE: Las luces del túnel parpadean y se quedan encendidas.
+  SONIDO: Solo el juego y el zumbido de los fluorescentes.
+  OBJETIVO: Respiro.
+
+[00:22.20 – 00:27.76]  D4
+  NARRADORA: «Y aparece esto: una Oficina Oval de imitación… con su teléfono rojo.»
+  SE VE: El túnel iluminado; el escritorio con la bandera, el globo y el teléfono rojo.
+  EFECTOS: whoosh
+  OBJETIVO: La recompensa visual.
+
+[00:27.76 – 00:31.93]  D6
+  NARRADORA: «Al fondo del búnker hay una grabadora… que lo grabó todo.»
+  SE VE: Lucía en la silla presidencial, con los brazos abiertos; ante la grabadora del cuarto del fondo.
+  OBJETIVO: Pivote: de la broma al misterio.
+
+[00:31.93 – 00:36.78]  T2
+  NARRADORA: — (sin narración)
+  SE VE: Lucía ante la grabadora; la cinta reproduce su propia llamada.
+  DIÁLOGO DEL JUEGO (audio original; traducción solo en pantalla): LA CINTA — «Sí, habla el presidente. Necesito un martini sucio, ya.»
+  SONIDO: La cinta con su frase (original) + traducción.
+  EFECTOS: tape
+  OBJETIVO: Callback del gancho.
+
+[00:36.78 – 00:41.02]  T3
+  NARRADORA: «Pero la cinta sigue… y la siguiente voz ya no es la suya.»
+  SE VE: La grabadora sigue girando; Lucía escucha de pie.
+  EN PANTALLA (cita traducida): LA CINTA · EL PRESIDENTE — «¿Y desde cuándo decide la IAA dónde me alojo?» · nota: IAA: la CIA del universo de GTA
+  EFECTOS: glitch
+  OBJETIVO: Segundo giro.
+
+[00:41.02 – 00:46.25]  T4
+  NARRADORA: «Es el presidente de este búnker. Lo asesinaron en 1965.»
+     (se pronuncia: «Es el presidente de este búnker. Lo asesinaron en mil novecientos sesenta y cinco.»)
+  SE VE: La cita traducida de la cinta; el titular «¡ASESINAN AL PRESIDENTE DE LOS ESTADOS UNIDOS!» del tablero del juego.
+  EN PANTALLA: sello «1965»
+  EN PANTALLA: etiqueta «TABLERO DEL CASO · EN EL JUEGO»
+  EFECTOS: impact
+  OBJETIVO: Quién habla y por qué importa.
+
+[00:46.25 – 00:52.56]  T5
+  NARRADORA: «Y nos fijamos en algo: alguien le recuerda cuatro números… y un protocolo.»
+  SE VE: Primer plano de Lucía escuchando; aparecen 5 · 2 · 9 · 7 y «PROTOCOLO 2».
+  EN PANTALLA: 5 · 2 · 9 · 7 y «PROTOCOLO 2»
+  EFECTOS: stamp, tick
+  OBJETIVO: La pista sin resolver.
+
+[00:52.56 – 01:00.18]  C1
+  NARRADORA: «¿Adónde llevan esos números? Lo resolvemos en el video completo.»
+  SE VE: La cinta sigue girando; la pregunta y la miniatura del vídeo completo; flecha hacia el vídeo relacionado.
+  EN PANTALLA: «¿ADÓNDE LLEVAN ESOS NÚMEROS?»
+  EFECTOS: ding
+  OBJETIVO: Curiosidad abierta → vídeo largo.
+
+Duración total: 01:00.18 (60.2 s).

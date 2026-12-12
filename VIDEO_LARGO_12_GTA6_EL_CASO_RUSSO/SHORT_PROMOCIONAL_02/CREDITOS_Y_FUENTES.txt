@@ -1,0 +1,37 @@
+CRÉDITOS Y FUENTES — SHORT PROMOCIONAL 02 · «El presidente de GTA 6 que copia a Kennedy»
+
+En pantalla no aparece ningún crédito: ni nombres de creadores o canales, ni logotipos de origen, ni marcas de agua añadidas, ni rótulos de atribución. Los créditos van solo en la descripción del Short y en el comentario fijado (los dos textos ya los incluyen; ver TITULO_Y_DESCRIPCION.txt y COMENTARIO_FIJADO.txt).
+Las etiquetas «FOTO REAL · 1963» y «FOTO REAL · MIAMI» no son créditos: avisan de que esa imagen es del mundo real y no del juego.
+
+GAMEPLAY (todas las imágenes del juego)
+• IGN — «GTA 6 - How to Get Tank From a Secret Bunker» (25/11/2026) — https://www.youtube.com/watch?v=GN3y7scpMYw
+  Usado para:
+  - fotogramas fijos en 4K del juego: el tablero de recortes (cartel «VOTE FOR RUSSO» y recorte «RUSSO KILLED»), la placa del monumento y el muro de escudos con el círculo vacío;
+  - un recorte vertical de la escena del muro (José dormido junto a los escudos), con el sonido del juego sin voces.
+  La voz del locutor se quitó con separación de pistas (Demucs) y no aparecen sus rótulos ni su logotipo.
+• Hallazgo original de la misión, según ese mismo vídeo:
+  - Roundtable — https://x.com/RoundtableSpace/status/2124725881432068156
+  - KingAnt — https://x.com/KingAnt/status/2124328706638577771
+
+IMÁGENES REALES (Wikimedia Commons, dominio público)
+• Retrato oficial de John F. Kennedy (julio de 1963) — Cecil W. Stoughton, Casa Blanca — https://commons.wikimedia.org/wiki/File:John_Fitzgerald_Kennedy_official_White_House_portrait_%28July_1963%29.jpg
+• La Antorcha de la Amistad (Bayfront Park, Miami) — foto de Miramar93 — https://commons.wikimedia.org/wiki/File:The_Torch_of_Friendship.JPG
+
+MÚSICA, EFECTOS Y VOZ
+• Música original, compuesta por el motor del canal (estilo «tension»). Sin música de terceros.
+• Efectos (obturador, sello, chincheta, papel, golpes) generados por el motor del canal.
+• Narración: voz sintética del canal (Chatterbox Multilingual, voz femenina en español latinoamericano). En YouTube hay que declararla como contenido alterado o sintético.
+
+FUENTES DE LOS DATOS QUE SE DICEN
+• Russo: 35.º presidente, de enero de 1963 a noviembre de 1965. Fuentes:
+  - la placa del juego: «DEDICATED IN MEMORY OF JOE S RUSSO, 35th PRESIDENT OF THE UNITED STATES OF AMERICA, JANUARY 1963 – NOVEMBER 1965»;
+  - GTA Wiki — https://gta.wiki/w/Joe_S._Russo
+• Russo, asesinado: los recortes del tablero del juego («RUSSO KILLED», «RUSSO DEAD!»).
+• Kennedy: 35.º presidente de EE. UU., del 20 de enero de 1961 al 22 de noviembre de 1963, asesinado — https://en.wikipedia.org/wiki/John_F._Kennedy
+• La Antorcha de la Amistad: se construyó en 1960, se dedicó a Kennedy en 1964 y tiene un hueco donde iba el escudo de Cuba — https://en.wikipedia.org/wiki/Torch_of_Friendship
+• Rockstar no ha confirmado la relación. El Short lo dice así y no afirma que sea intencionada.
+
+LO QUE ESTE SHORT NO AFIRMA
+• No dice que el canal haya jugado o grabado la misión.
+• No dice de dónde sale el material.
+• No cuenta lo que hay dentro del búnker ni el documento secreto. Solo los anuncia como pistas pendientes del vídeo largo.

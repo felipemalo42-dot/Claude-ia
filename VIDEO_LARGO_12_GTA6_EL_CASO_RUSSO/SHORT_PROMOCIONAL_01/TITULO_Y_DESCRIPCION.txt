@@ -1,0 +1,62 @@
+TÍTULO (definitivo)
+La Oficina Oval escondida bajo una isla de GTA 6 #shorts
+
+LAS 5 PROPUESTAS DE TÍTULO QUE SE EVALUARON (uso interno)
+1. La Oficina Oval escondida bajo una isla de GTA 6  ← ELEGIDO: dice lo que se ve en los primeros segundos, es comprobable en el propio Short y deja la cinta como sorpresa.
+2. Lucía juega a ser presidenta en GTA 6… y una cinta lo grabó todo  → engancha, pero adelanta el giro de la cinta.
+3. GTA 6 tiene un búnker presidencial (y una cinta)  → correcto, pero suena a lista y también adelanta la cinta.
+4. «Habla el presidente»: lo que esconde una islita de GTA 6  → la cita, sin el vídeo, no se entiende en el feed.
+5. La cinta del presidente asesinado de GTA 6  → resume el giro final del Short en el título.
+
+DURACIÓN Y FORMATO
+1:00 (60,2 s) · vertical 9:16, 1080×1920, 30 fps · H.264 + AAC · −14 LUFS
+Pasa 0,2 s de los 60: el último 1,3 s es la tarjeta final quieta, con la flecha hacia el vídeo relacionado. YouTube admite Shorts de hasta 3 minutos.
+
+PORTADA
+• Archivo: PORTADA.png (1080×1920).
+• Imagen: Lucía con las gafas amarillas, en la silla presidencial, con el teléfono rojo en la mano. Es un fotograma del juego (segundo 186,6 del material original), no un montaje.
+• Texto de portada: «LA OFICINA OVAL / ESCONDIDA», con el sello rojo «BAJO TIERRA» y la etiqueta «GTA 6».
+• Si YouTube no te deja subir una portada propia para este Short, elige en el editor el fotograma del segundo 0:28: es Lucía en la misma silla, con los brazos abiertos.
+
+DESCRIPCIÓN (copiar desde aquí)
+
+Lucía, con los pies sobre el escritorio y el teléfono rojo: «Habla el presidente». Pero ella no es la presidenta y eso no es la Casa Blanca: es una Oficina Oval de imitación escondida bajo una islita de GTA 6. Al fondo del búnker hay una grabadora… y en la cinta, después de su llamada, habla alguien más.
+
+¿Adónde llevan los cuatro números de la cinta? Lo resolvemos paso a paso en «¿Quién mató al presidente de GTA 6? El caso Russo» (el enlace de vídeo relacionado, junto al título del Short).
+
+Sin spoilers de la historia principal. Las frases del juego aparecen traducidas en pantalla.
+
+CRÉDITOS DEL GAMEPLAY (gracias a sus autores; van también en el comentario fijado)
+• IGN — «GTA 6 - How to Get Tank From a Secret Bunker» — https://www.youtube.com/watch?v=GN3y7scpMYw
+  Usado para: la islita, la puerta, el túnel, la Oficina Oval de imitación, la grabadora y el tablero de recortes, con el sonido del juego (sin la voz del locutor ni sus rótulos).
+• Hallazgo original de la misión, según ese mismo vídeo: Roundtable (https://x.com/RoundtableSpace/status/2124725881432068156) y KingAnt (https://x.com/KingAnt/status/2124328706638577771).
+
+FUENTES
+• gta.guide — President Russo's bunkers — https://gta.guide/gta-6/guides/gta-6-president-russo-bunkers
+• GTABase — Búnkeres del presidente Russo — https://www.gtabase.com/es/gta-6/extranos/bunkeres-del-presidente-russo
+• GTA Wiki — Joe S. Russo (fechas del personaje) — https://gta.wiki/w/Joe_S._Russo
+
+La música es original. La narración usa una voz sintética.
+Sal y Asfalto es un canal de fans; no tiene relación con Rockstar Games ni con Take-Two Interactive.
+
+#GTA6 #GTAVI #CasoRusso #shorts
+
+ETIQUETAS (palabras clave)
+GTA 6, GTA VI, GTA 6 búnker, GTA 6 Oficina Oval, GTA 6 presidente, GTA 6 Russo, GTA 6 cinta, GTA 6 misión secreta, GTA 6 Lucía, GTA 6 secretos, Sal y Asfalto
+
+COMENTARIO FIJADO
+El texto exacto está en COMENTARIO_FIJADO.txt.
+
+CÓMO LLEVA AL VÍDEO LARGO
+• De palabra: «¿Adónde llevan esos números? Lo resolvemos en el video completo.» (0:53–0:57).
+• En pantalla: la tarjeta final con la miniatura del vídeo completo y una flecha hacia el vídeo relacionado (0:53–1:00).
+• En la descripción y en el comentario fijado: el título del vídeo largo y dónde está el enlace.
+• En YouTube: el «Vídeo relacionado» de este Short (ver abajo).
+• Argumento: curiosidad. El Short deja una pregunta concreta sin responder; no promete nada que el vídeo largo no tenga (la respuesta está en el capítulo 6 «El memorando», 05:36–06:26).
+
+AL PUBLICAR (esto no lo puedo hacer yo; hay que hacerlo en YouTube Studio)
+• Publica primero el vídeo largo.
+• En este Short, en «Vídeo relacionado», elige «¿Quién mató al presidente de GTA 6? El caso Russo».
+• Publica y fija el comentario de COMENTARIO_FIJADO.txt.
+• Contenido alterado o sintético: sí (voz sintética del canal). Restricción de edad: no. Creado para niños: no.
+• Subtítulos: sube SUBTITULOS.srt como subtítulos en español. Solo llevan la narración; las frases del juego ya van traducidas en la imagen.

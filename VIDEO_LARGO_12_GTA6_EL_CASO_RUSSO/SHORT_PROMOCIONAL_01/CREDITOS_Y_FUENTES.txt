@@ -1,0 +1,48 @@
+CRÉDITOS Y FUENTES — SHORT PROMOCIONAL 01 · «La Oficina Oval escondida bajo una isla de GTA 6»
+
+En pantalla no aparece ningún crédito: ni nombres de creadores o canales, ni logotipos de origen, ni marcas de agua añadidas, ni rótulos de atribución. Los créditos van solo en la descripción del Short y en el comentario fijado (los dos textos ya los incluyen; ver TITULO_Y_DESCRIPCION.txt y COMENTARIO_FIJADO.txt).
+
+GAMEPLAY (todas las imágenes del juego)
+• IGN — «GTA 6 - How to Get Tank From a Secret Bunker» (25/11/2026) — https://www.youtube.com/watch?v=GN3y7scpMYw
+  Usado para:
+  - el mapa con la marca de la islita;
+  - la puerta con grafitis y el teclado (antes de que se vea ninguna cifra);
+  - el túnel a oscuras y el encendido de la luz;
+  - la sala del sello presidencial y el escritorio con la bandera y el teléfono rojo;
+  - Lucía al teléfono;
+  - la grabadora y el primer plano de Lucía escuchando la cinta;
+  - un fotograma del tablero de recortes del juego, con el titular «¡ASESINAN AL PRESIDENTE DE LOS ESTADOS UNIDOS!».
+  Recortado en vertical a partir del original 4K.
+  Sonido del juego:
+  - en dos momentos suena el audio original con la frase de Lucía: al teléfono (0:00–0:04) y en la cinta (0:32–0:36);
+  - en el resto suena el juego sin voces: la voz del locutor se quitó con separación de pistas (Demucs) y no aparecen sus rótulos ni su logotipo.
+• Hallazgo original de la misión, según ese mismo vídeo:
+  - Roundtable — https://x.com/RoundtableSpace/status/2124725881432068156
+  - KingAnt — https://x.com/KingAnt/status/2124328706638577771
+
+TRADUCCIONES EN PANTALLA
+Traducciones del canal, hechas a partir del audio y de los subtítulos del juego:
+• Lucía, al teléfono: «Habla el presidente. Necesito un martini sucio, ya.»
+• Lucía, en la cinta: «Sí, habla el presidente. Necesito un martini sucio, ya.»
+• El presidente, en la cinta: «¿Y desde cuándo decide la IAA dónde me alojo?»
+• Los números de la cinta: 5 · 2 · 9 · 7 y «protocolo 2».
+Estas frases del juego van solo en pantalla. El archivo SUBTITULOS.srt contiene solo la narración, igual que en el vídeo largo.
+
+MÚSICA, EFECTOS Y VOZ
+• Música original, compuesta por el motor del canal (estilo «mystery»). Sin música de terceros.
+• Efectos (pitidos del teclado, fluorescente, grabadora, golpes) generados por el motor del canal.
+• Narración: voz sintética del canal (Chatterbox Multilingual, voz femenina en español latinoamericano). En YouTube hay que declararla como contenido alterado o sintético.
+
+FUENTES DE LOS DATOS QUE SE DICEN
+• La misión (la islita frente a la costa de Leonard, la puerta, el teclado de seis cifras, el túnel, la Oficina Oval de imitación, la grabadora, la cinta con la frase de Lucía, la voz del presidente y los cuatro números con el protocolo):
+  - el gameplay citado arriba, revisado fotograma a fotograma;
+  - gta.guide — https://gta.guide/gta-6/guides/gta-6-president-russo-bunkers
+  - GTABase — https://www.gtabase.com/es/gta-6/extranos/bunkeres-del-presidente-russo
+  - PC Games — https://www.pcgames.de/GTA-6-Spiel-55239/Tipps/GTA-6-A-dead-president-an-absurd-conspiracy-and-a-tank-as-a-reward-1561097/
+• El presidente Russo, asesinado en 1965 (enero de 1963 – noviembre de 1965): la placa del monumento en el juego y GTA Wiki — https://gta.wiki/w/Joe_S._Russo
+• IAA = la agencia de inteligencia del universo de GTA (su versión de la CIA): la misma cinta y el memorando de la misión, explicados en el vídeo largo.
+
+LO QUE ESTE SHORT NO AFIRMA
+• No dice que el canal haya jugado o grabado la misión.
+• No dice de dónde sale el material.
+• No revela el código del teclado ni la solución de los números de la cinta: las dos cosas están en el vídeo largo.

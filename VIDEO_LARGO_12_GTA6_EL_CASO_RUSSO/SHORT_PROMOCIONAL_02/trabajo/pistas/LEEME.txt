@@ -1,0 +1,21 @@
+PISTAS SEPARADAS DEL SHORT (versión editable del sonido)
+
+• voz.mp3: la narración, ya procesada y colocada en su tiempo.
+• musica.mp3: la música original.
+• efectos.mp3: los efectos.
+• juego.mp3: el sonido de la plaza del juego, sin voces y bajado bajo la narración.
+
+Las cuatro empiezan en 0:00 y duran lo mismo que el vídeo, así que se pueden alinear sin mover nada.
+voz, música y efectos ya tienen la ganancia de masterización aplicada (stems.json).
+
+Para rehacer la mezcla del MP4: sumar las cuatro pistas y llevar el resultado a −14 LUFS con un limitador a −1 dBFS.
+El MP4 lleva esa mezcla.
+
+Los WAV originales (24 bits) no se suben al repositorio por tamaño. Estos MP3 son de 256 kbit/s. El proyecto completo se vuelve a generar con:
+  python3 engine/build.py rp1   (o rp2)
+Si en esa máquina no están guardadas las tomas de voz, la narración se vuelve a sintetizar y puede sonar distinta. Para conservar esta voz exacta, usa voz.mp3 o NARRACION.mp3.
+Los módulos del proyecto son:
+  • engine/videos/rp.py
+  • engine/videos/rp1.py
+  • engine/videos/rp2.py
+  • engine/videos/rpv_windows.json

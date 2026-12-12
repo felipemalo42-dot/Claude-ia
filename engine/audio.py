@@ -463,6 +463,16 @@ def sfx(name, **k):
         out = np.zeros(int(2.4 * SR))
         for i, nn in enumerate((76, 79, 83, 88)): place(out, bell(nn, 2.0) * 0.22, i * 0.07)
         return reverb(out, 0.45)
+    if name == "beep":  # tecla de un teclado electrónico (dos tonos)
+        t = t_axis(0.11); x = (np.sin(2 * np.pi * 941 * t) + np.sin(2 * np.pi * 1477 * t)) * 0.16 * adsr(len(t), 0.002, 0.02, 0.8, 0.02)
+        return pan(x, k.get("p", 0))
+    if name == "tape":  # grabadora de cinta: clic de la tecla, golpe del mecanismo, motor y siseo de la cinta
+        d = d or 2.2; t = t_axis(d); n1 = int(0.025 * SR)
+        x = np.zeros(len(t)); x[:n1] = hp(noise(n1), 1500) * np.exp(-np.arange(n1) / SR * 160) * 0.8
+        x += np.sin(2 * np.pi * 90 * t) * np.exp(-t * 30) * 0.45
+        fade = np.clip((t - 0.06) * 6, 0, 1) * np.clip((d - t) * 4, 0, 1)
+        x += hp(noise(len(t)), 3000) * 0.05 * fade + np.sin(2 * np.pi * (55 + 4 * np.sin(2 * np.pi * 0.8 * t)) * t) * 0.025 * fade
+        return pan(x, 0)
     raise KeyError(name)
 
 def to_stereo(x): return x if x.ndim == 2 else np.stack([x, x], 1)

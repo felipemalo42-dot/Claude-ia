@@ -429,11 +429,52 @@ def srt_chunks(text, maxc=42, maxl=2):
     if cur: lines.append(cur)
     return [lines[i:i + maxl] for i in range(0, len(lines), maxl)]
 
+def srt_chunks_phrases(text, maxc=42, maxl=2):
+    """Como srt_chunks, pero corta por frases: los bloques terminan en una pausa del texto (, : ; … . ? !), sin palabras
+    sueltas al final, y con bloques de longitud parecida. Cada bloque: hasta maxl líneas de hasta maxc caracteres."""
+    words = text.split(); P = ",:;….?!»"
+    FUNC = {"a", "al", "de", "del", "el", "la", "los", "las", "lo", "le", "un", "una", "y", "e", "o", "en", "con", "por", "para", "que", "su", "sus", "se", "no"}
+    L = lambda ws: len(" ".join(ws))
+    def lines(ws):   # mejor reparto en ≤ maxl líneas (aquí 1 o 2): la más larga lo más corta posible; mejor tras una pausa
+        if L(ws) <= maxc: return [" ".join(ws)]
+        best = None
+        for k in range(1, len(ws)):
+            a, b = L(ws[:k]), L(ws[k:])
+            if a > maxc or b > maxc: continue
+            sc = max(a, b) - (10 if ws[k - 1][-1] in P else 0) + (10 if ws[k - 1].lower() in FUNC else 0)
+            if best is None or sc < best[0]: best = (sc, k)
+        return None if best is None or maxl < 2 else [" ".join(ws[:best[1]]), " ".join(ws[best[1]:])]
+    phr, cur = [], []
+    for w in words:
+        cur.append(w)
+        if w[-1] in P: phr.append(cur); cur = []
+    if cur: phr.append(cur)
+    units = []   # una frase que no cabe en un bloque se parte en trozos iguales por palabras
+    for p_ in phr:
+        if lines(p_) is not None: units.append(p_); continue
+        n = 2
+        while True:
+            per = -(-len(p_) // n); parts = [p_[i:i + per] for i in range(0, len(p_), per)]
+            if all(lines(x) is not None for x in parts): units += parts; break
+            n += 1
+    # reparto óptimo de las frases en bloques: pocos bloques, sin bloques de una o dos palabras, longitudes parecidas
+    n = len(units); INF = float("inf"); best = [(0.0, -1)] + [(INF, -1)] * n
+    for j in range(1, n + 1):
+        for i in range(j):
+            ws = sum(units[i:j], [])
+            if lines(ws) is None: continue
+            c = L(ws); cost = best[i][0] + 100 + (60 if c < 14 else 0) + (c / 10) ** 2
+            if cost < best[j][0]: best[j] = (cost, i)
+    out, j = [], n
+    while j > 0:
+        i = best[j][1]; out.append(lines(sum(units[i:j], []))); j = i
+    return out[::-1]
+
 def write_srt(tl, path, V):
     caps = []
     for b in tl["beats"]:
         for s in b["sents"]:
-            groups = srt_chunks(s["text"]); ws = s.get("words"); i0 = 0
+            groups = (srt_chunks_phrases if V.get("srt_phrases") else srt_chunks)(s["text"]); ws = s.get("words"); i0 = 0
             total_chars = sum(len(" ".join(g)) for g in groups); t0 = s["start"]
             for g in groups:
                 nw = sum(len(line.split()) for line in g)

@@ -1,0 +1,116 @@
+GUION — SHORT PROMOCIONAL 02 · «El presidente de GTA 6 que copia a Kennedy»
+Vídeo largo al que lleva: «¿Quién mató al presidente de GTA 6? El caso Russo» (VIDEO_LARGO_12_GTA6_EL_CASO_RUSSO/VIDEO_FINAL.mp4)
+Formato: YouTube Short · 9:16 · 1080×1920 · 30 fps · H.264 + AAC · duración 0:55 (54,7 s)
+
+CONCEPTO
+Una comparación de pruebas que se va cerrando. El presidente Russo nunca existió, pero tiene su placa en Vice City; sus datos calcan los de Kennedy con dos años de diferencia; y el muro de la placa tiene el mismo hueco que el monumento real de Miami dedicado a Kennedy, donde falta el escudo de Cuba.
+Argumento para ir al vídeo largo: REVELACIÓN COMPLEMENTARIA. El Short enseña una pista completa y anuncia que el búnker y un documento secreto de la misión también tienen su versión real, y que eso está en el vídeo completo.
+
+DE DÓNDE SALE DEL VÍDEO LARGO
+• 00:37–02:19 (capítulos 1 «El testigo» y 2 «Miami, 1964»: la placa, el muro, la Antorcha de la Amistad y la comparación con Kennedy).
+El Short lo reordena como un cara a cara con pruebas, empieza por el dato más fuerte y usa otro montaje, otros gráficos y otra narración. No es un recorte del largo.
+
+QUÉ NO CUENTA (no destripa el vídeo largo)
+• Cuál es el búnker real ni cuál es el documento secreto real: solo dice que existen y que están en el vídeo completo.
+• Quién mató al presidente, los códigos, la cinta, el tanque, el proyecto Rumba, la espiral ni el final.
+
+ESTRUCTURA
+• Gancho (0–3 s): el cartel electoral de Russo y una afirmación que el Short demuestra enseguida: «Este presidente de GTA 6 nunca existió… pero tiene su placa en Vice City».
+• Desarrollo: los datos de la placa traducidos; los de Kennedy con el mismo formato; el cara a cara «mismos meses, dos años después».
+• Giro: en el muro de la placa falta un escudo; en Miami hay un muro casi idéntico, dedicado a Kennedy, y también le falta uno: el de Cuba. Pantalla partida con los dos huecos.
+• Puente: el expediente con dos pistas resueltas y dos pendientes (el búnker y el documento secreto), la miniatura del vídeo completo y una flecha hacia el «Vídeo relacionado».
+
+VOZ
+Narradora del canal (voz sintética, femenina, español latinoamericano), a velocidad natural, sin acelerar; pausas un 15 % más cortas que en el Short 1.
+Energía: alta y argumentativa, de quien presenta pruebas: frases que golpean en los datos («asesinado», «dos años después», «el de Cuba»).
+Es distinta a la del Short 1, que es más pausada y de relato.
+Medición de la voz (reconocedores de voz Parakeet y Whisper contra el texto, sin contar mayúsculas ni puntuación; los números se comparan dichos con letra): WER 0,00 % (0 errores en 133 palabras; detalle en trabajo/control_de_voz.csv).
+
+MÚSICA Y SONIDO
+• Música original de tensión (motor del canal), más rápida que la del Short 1, con subidas en Kennedy, el cara a cara, Miami y la pantalla partida.
+• Bajo el plano del muro, el sonido de la plaza del juego, sin voces y muy bajo bajo la narración.
+• Efectos: obturador de cámara en cada foto, sello en «asesinado», chincheta en los círculos, golpe en «dos años», papel en el expediente.
+
+AVISO DE SPOILER
+No hace falta: el Short solo usa lo que el jugador ve en el primer minuto de la misión (el muro y la placa) y datos históricos públicos.
+
+==============================================================================
+GUION BLOQUE A BLOQUE (tiempos medidos en el montaje final)
+==============================================================================
+
+[00:00.00 – 00:05.44]  P1
+  NARRADORA: «Este presidente de GTA 6 nunca existió… pero tiene su placa en Vice City.»
+  SE VE: El cartel «VOTE FOR RUSSO» del tablero del juego; la placa del monumento: «JOE S RUSSO, 35th PRESIDENT…».
+  EN PANTALLA: etiqueta «GTA 6 · CARTEL ELECTORAL»
+  EN PANTALLA: etiqueta «VICE CITY · LA PLACA»
+  EN PANTALLA (traducción): LA PLACA · TRADUCCIÓN 35.º PRESIDENTE DE EE. UU. / ENERO 1963 – NOV. 1965
+  EFECTOS: impact, shutter
+  OBJETIVO: Gancho: un presidente inventado con placa real en el juego.
+
+[00:05.44 – 00:12.40]  P2
+  NARRADORA: «Número 35, de enero del 63 a noviembre del 65… asesinado.»
+     (se pronuncia: «Número treinta y cinco, de enero del sesenta y tres a noviembre del sesenta y cinco… asesinado.»)
+  SE VE: Acercamiento a la placa con la traducción línea a línea; el recorte «RUSSO KILLED» con el sello «ASESINADO».
+  EN PANTALLA: sello «ASESINADO»
+  EN PANTALLA: etiqueta «TABLERO DEL CASO · EN EL JUEGO»
+  EFECTOS: stamp, tick
+  OBJETIVO: Los datos del juego.
+
+[00:12.40 – 00:19.74]  P4
+  NARRADORA: «¿Te suena? Kennedy: número 35, de enero del 61 a noviembre del 63… asesinado.»
+     (se pronuncia: «¿Te suena? Kénedi: número treinta y cinco, de enero del sesenta y uno a noviembre del sesenta y tres… asesinado.»)
+  SE VE: Retrato oficial de Kennedy (1963) con sus datos y el mismo sello.
+  EN PANTALLA: sello «ASESINADO»
+  EN PANTALLA: etiqueta «FOTO REAL · 1963»
+  EN PANTALLA (traducción): EN LA REALIDAD 35.º PRESIDENTE DE EE. UU. / ENERO 1961 – NOV. 1963
+  EFECTOS: shutter, stamp
+  OBJETIVO: La coincidencia.
+
+[00:19.74 – 00:23.09]  P5
+  NARRADORA: «Los mismos meses… dos años después.»
+  SE VE: Las dos fichas cara a cara y el veredicto.
+  EN PANTALLA (cara a cara, GTA 6 | realidad): PRESIDENTE: Nº 35 | Nº 35 · MANDATO: ENE 63 – NOV 65 | ENE 61 – NOV 63 · FINAL: ASESINADO | ASESINADO
+  EN PANTALLA: «MISMOS MESES · +2 AÑOS»
+  EFECTOS: impact, whoosh
+  OBJETIVO: La comparación en una imagen.
+
+[00:23.09 – 00:29.55]  P6
+  NARRADORA: «En el muro de la placa nos fijamos en algo: cada círculo lleva un escudo… menos uno.»
+  SE VE: José dormido junto al muro de escudos; acercamiento al círculo vacío.
+  EN PANTALLA: círculo «SIN ESCUDO»
+  EFECTOS: pin
+  OBJETIVO: La anomalía.
+
+[00:29.55 – 00:34.87]  P7
+  NARRADORA: «En Miami hay un muro casi idéntico, dedicado a Kennedy: la Antorcha de la Amistad.»
+     (se pronuncia: «En Miami hay un muro casi idéntico, dedicado a Kénedi: la Antorcha de la Amistad.»)
+  SE VE: La Antorcha de la Amistad (Bayfront Park, Miami); la cámara baja hasta la dedicatoria a Kennedy.
+  EN PANTALLA: etiqueta «FOTO REAL · MIAMI»
+  EN PANTALLA: círculo «JOHN F. KENNEDY»
+  EN PANTALLA: círculo «AQUÍ IBA CUBA»
+  EFECTOS: pin, shutter
+  OBJETIVO: El original real.
+
+[00:34.87 – 00:39.48]  P8
+  NARRADORA: «Y también tiene un hueco: el del escudo de Cuba.»
+  SE VE: La cámara recorre el muro hasta el hueco entre los escudos; círculo «AQUÍ IBA CUBA».
+  EFECTOS: pin
+  OBJETIVO: El giro.
+
+[00:39.48 – 00:44.85]  P9
+  NARRADORA: «Rockstar no lo ha confirmado… pero el parecido llega hasta el hueco.»
+  SE VE: Pantalla partida: el hueco del juego arriba y el de Miami abajo; sello «¿COINCIDENCIA?».
+  EN PANTALLA: sello «¿COINCIDENCIA?»
+  EN PANTALLA: mitad «GTA 6 · VICE CITY»
+  EN PANTALLA: mitad «MIAMI · FOTO REAL»
+  EFECTOS: impact, whoosh
+  OBJETIVO: Prueba visual.
+
+[00:44.85 – 00:54.69]  C1
+  NARRADORA: «Y es solo la primera pista. El búnker y un documento secreto también tienen su versión real: están en el video completo.»
+  SE VE: El expediente: dos pistas resueltas (✓) y dos pendientes; miniatura del vídeo completo y flecha.
+  EN PANTALLA (expediente): LA PLACA: KENNEDY ✓ · EL MURO: MIAMI ✓ · EL BÚNKER: ¿? (pendiente) · EL DOCUMENTO SECRETO: ¿? (pendiente)
+  EFECTOS: ding, paper
+  OBJETIVO: Revelación complementaria → vídeo largo.
+
+Duración total: 00:54.69 (54.7 s).
