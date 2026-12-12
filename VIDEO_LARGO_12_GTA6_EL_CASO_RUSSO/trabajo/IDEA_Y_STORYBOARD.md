@@ -105,7 +105,7 @@ de situación** y **un espejo real que cambia lo que se ve**. Además tiene la m
 | El documento del proyecto Rumba | 4K, 5:15–5:22, legible: «PROJECT RUMBA», «OPERATION LONGHORN» | Tapado en parte por una sombra: traducimos solo lo legible |
 | La secuencia de la silla | **Solo 4 segundos** (5:22–5:27): espiral, gafas amarillas, oficina blanca | **Hueco.** Lo resolvemos con un **esquema gráfico rotulado** y lo contamos con lo que dicen las guías, que coinciden entre sí |
 | El final (el expediente junto a José) | **Sin imagen** | Usamos el apartamento vacío y un gráfico rotulado, sin fingir que es una captura |
-| El caos del tanque | 4K, 5:53–6:25, más otra persecución de nueve minutos a seis estrellas (`-UuHA1h-Cf8`, 4K a 60 fps, que se diezma a 30) | — |
+| El caos del tanque | 4K, 5:53–6:25 de la guía | La persecución de otra partida (`-UuHA1h-Cf8`) **se descartó**: es otro tanque (un modelo moderno), no el del búnker |
 | Espejos reales | Commons: Torch of Friendship (CC BY-SA 4.0 y dominio público), Kennedy (DP), Brigada 2506 en el Orange Bowl (DP), memorando Northwoods (DP), documento MKUltra (DP), Peanut Island (CC BY 2.0) | Atribución en la descripción, nunca en pantalla |
 | Audio del juego | En toda la pieza de IGN hay narración encima | Usamos Demucs: el sonido del juego se queda sin voces. Los diálogos se ven con subtítulos traducidos y, donde la narración calla, conservamos la voz original |
 
@@ -125,7 +125,7 @@ documento maestro permite expresamente.
 | La IAA lo trasladó al hotel Lampedusa, que tiene una banda de rumba junto a la piscina | Observación visible | Memorando del cajón (búnker 1) y grabación del presidente: «Why did we get moved to Lampedusa?» |
 | El proyecto Rumba: fracasó la presión sobre Cuba, el presidente rechazó la operación Longhorn y destituyó al Estado Mayor | Observación visible | Documento del búnker 2 (4K, 5:17–5:21) |
 | «Do you have enough candidates?» | Observación visible | Subtítulo de la grabación del búnker 2 |
-| La secuencia de la silla: bucle, reloj pasado/futuro, 090607, contraseña «President Russo 0612», tres opciones, disparo al presidente, recompensas | Hecho confirmado por varias guías independientes que coinciden | Sin imagen: va con un esquema rotulado |
+| La secuencia de la silla: una oficina blanca que se repite, acertijos, una pistola, un pasillo y el presidente al fondo | Guías que coinciden | Sin imagen: va con un esquema rotulado. Los códigos, la contraseña y las recompensas **no se afirman** (no pudimos comprobarlos en imagen) |
 | Al final se deja el expediente junto a José, dormido | Hecho confirmado por varias guías | Sin imagen: lugar real y gráfico rotulado |
 | José trabajó para la inteligencia cubana y se culpa | **No verificado** (la wiki no cita prueba del juego) | **No se afirma** en el vídeo |
 | La placa «In memoriam of JSR» y José en un bar | **Reporte único** | **No se usa** |
@@ -296,7 +296,6 @@ evidencia, información nueva, emoción, ritmo y energía, música y sonido, tra
 - **Cambia:** de «borracho» a «hay un presidente muerto con placa propia».
 - **Evidencia:** 1:11–1:31 (4K).
 - **Información nueva:**
-  - solo aparece de día;
   - la placa: 35.º presidente, de enero de 1963 a noviembre de 1965;
   - el muro tiene un hueco.
 - **Emoción:** curiosidad, con un punto de humor por el «Hey! Hey you!».
@@ -333,7 +332,7 @@ evidencia, información nueva, emoción, ritmo y energía, música y sonido, tra
   - la pared de planos y el tablero;
   - congelados y zooms sobre cada prueba: «RUSSO DEAD! President shot dead at hotel», «¡ASESINAN AL PRESIDENTE…!
     …junto a una piscina», el cartel «WANTED BY THE FIB: Manuel Ernesto García» (con «unacceptable rumba playing»), el
-    artículo «AI SOLVES… CASE CLOSED!», el póster «JSR» y el mapa con una X y un círculo;
+    artículo «AI SOLVES… CASE CLOSED!», el póster «VOTE FOR RUSSO» y el mapa con una X y un círculo;
   - el móvil: el discurso del «Día del Sándwich Gratis».
 - **Quiere saber:** si hay pruebas de verdad.
 - **Cambia:** aparece una versión oficial con nombre (García), y José pasa a ser un borracho organizado.
@@ -457,8 +456,8 @@ evidencia, información nueva, emoción, ritmo y energía, música y sonido, tra
   20 s sin narradora. Después, WASTED.
 - **Quiere saber:** cuánto aguanta.
 - **Cambia:** aquí terminan casi todas las guías. Nosotros no.
-- **Evidencia:** 5:37–6:25 y la persecución `-UuHA1h-Cf8`.
-- **Información nueva:** el tanque no se puede vender ni registrar y disparar sube a seis estrellas.
+- **Evidencia:** 5:37–6:25 de la guía.
+- **Información nueva:** el tanque, y una persecución a seis estrellas.
 - **Emoción:** descarga y diversión.
 - **Ritmo:** rápido. Energía alta.
 - **Sonido:** el juego a tope (cañonazos, sirenas) y una música enérgica.
@@ -497,15 +496,13 @@ evidencia, información nueva, emoción, ritmo y energía, música y sonido, tra
 - **Se ve:**
   - la tarjeta «AVISO DE SPOILER: el final de la misión»;
   - la espiral en la tele, las gafas amarillas y la oficina blanca (los 4 s reales);
-  - **el esquema rotulado «ESQUEMA · RECREACIÓN GRÁFICA»:** la oficina que se repite, el reloj pasado/futuro, la ventana
-    rota, 9-6-7 → 090607, la contraseña «President Russo 0612», tres opciones («Abre los ojos», «Encuentra la fuente»,
-    «Rompe el ciclo»), la pistola, el pasillo y la silueta del presidente;
+  - **el esquema rotulado «ESQUEMA · RECREACIÓN GRÁFICA»:** la oficina blanca que se repite, los acertijos, la pistola,
+    el pasillo y la silueta del presidente (sin códigos ni contraseñas: no los pudimos comprobar en imagen);
   - corte a negro con un disparo seco.
 - **Quiere saber:** qué le hacían a los candidatos.
 - **Cambia:** el jugador es el arma.
 - **Evidencia:** 5:22–5:27 y las guías que coinciden entre sí.
-- **Información nueva:** cómo funciona el bucle, el disparo y las recompensas (el foco máximo, el tatuaje «Brainwashed» y
-  la pistola «Brainwasher»).
+- **Información nueva:** cómo funciona el bucle y el disparo (las recompensas no se mencionan: no las vimos en imagen).
 - **Emoción:** inquietud.
 - **Ritmo:** medio, hipnótico. Energía alta.
 - **Sonido:** un zumbido de baja frecuencia y el tictac del reloj. La música desaparece justo antes del disparo.
@@ -602,3 +599,22 @@ render, en `trabajo/STORYBOARD.md` y en `trabajo/guion_con_tiempos.txt`.
 - No nombramos canales, creadores ni medios.
 - No decimos de dónde sale el gameplay.
 - No hay créditos en pantalla: van en la descripción y en el comentario fijado.
+
+
+## 13. Cambios durante la producción (lo que cambió respecto a este plan)
+
+- **Partidas:** solo la guía en 4K de IGN (`GN3y7scpMYw`). La persecución de `-UuHA1h-Cf8` se descartó porque muestra
+  otro tanque; usarla habría confundido.
+- **Afirmaciones retiradas por no poder comprobarlas en imagen:** el póster «JSR» (solo se lee «SR»), los códigos y la
+  contraseña de la silla, las recompensas del final, «José solo aparece de día», que el tanque no se puede vender ni
+  registrar, que la foto aérea coincide con el bosque, las direcciones de brújula y «hace sesenta años».
+- **Atribuciones corregidas:** la llamada del martini es de Lucía (y la grabadora la reproduce); las voces de la cinta
+  se rotulan «GRABACIÓN» (el presidente y alguien que le recuerda los números); las de la carpeta, «UNA VOZ / OTRA VOZ».
+- **La Antorcha de Miami:** la foto de dominio público de Miramar93 ya muestra el hueco entre Costa Rica y República
+  Dominicana; no hizo falta otra. Peanut Island no tiene foto libre que muestre el búnker: va como ficha de datos y el
+  túnel del juego con el rótulo «PARALELO».
+- **Regla de voz del encargo:** «nosotros» solo para lo que de verdad hicimos (revisar fotogramas, traducir, leer la
+  carpeta); nunca «lo jugamos» ni «lo grabamos». Esto sustituye la instrucción anterior de decir «nosotros hicimos /
+  comprobamos» en todo.
+- **Montaje real:** el guion definitivo y sus planos están en `engine/videos/ru.py` (cada beat lleva su ficha `sb`), y
+  el guion con tiempos en `trabajo/guion_con_tiempos.txt`.
