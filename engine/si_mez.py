@@ -17,17 +17,24 @@ Qué se hace en cada tramo (sin cortes del original dentro):
 El resultado tiene la misma duración que el original (sin acelerar ni ralentizar) y 30 imágenes distintas por segundo.
 
 Uso: python3 si_mez.py a b cx   (segundos del original y centro horizontal del recorte, 0-1)
+Otra fuente: SI_VID=<id> (y SI_SRC=<ruta> si no está en /dev/shm/si*/src). Si el original ya va a 30 fps reales (o a 60),
+no hay huecos que rellenar: solo se recorta y, a 60, se toma una de cada dos imágenes. A 29,97 cada imagen se coloca en su
+1/30 s (setpts), igual que en mezzanine.py: ni duplicados ni imágenes perdidas.
 """
 import os, sys, subprocess, json
 import numpy as np
 import mezzanine as MZ
 
-VID = "gCmnaPvU070"
-SRC = os.environ.get("SI_SRC", f"/dev/shm/si/src/{VID}.webm")
-FPS_IN = 25.0
+VID = os.environ.get("SI_VID", "gCmnaPvU070")
+SRC = os.environ.get("SI_SRC") or next((p for p in (f"/dev/shm/si/src/{VID}.webm", f"/dev/shm/si2/src/{VID}.webm") if os.path.exists(p)),
+                                       f"/dev/shm/si/src/{VID}.webm")
+FPS_IN = MZ.SRC[VID][0]
 # Encuadres con paneo (cx >= 2 es un código, no una posición): el recorte va de c0 a c1 entre t0 y t1 (segundos desde el inicio
-# del tramo), con aceleración y frenado suaves. 2.0: en el taller, del cabrestante (0,45) a su descripción (0,158).
-PANS = {2.0: dict(c0=0.45, c1=0.158, t0=1.5, t1=2.25)}   # tramo 62,3-65,45: paneo entre 63,8 y 64,55 del original
+# del tramo), con aceleración y frenado suaves.
+PANS_ALL = {"gCmnaPvU070": {2.0: dict(c0=0.45, c1=0.158, t0=1.5, t1=2.25)},    # cajeros: en el taller, del cabrestante a su descripción
+            "3--JEQYRQDI": {2.0: dict(c0=0.56, c1=0.80, t0=1.2, t1=2.0),      # bolera: de la caja fuerte abierta a los bolos y al «Stealth Bonus»
+                            3.0: dict(c0=0.66, c1=0.50, t0=0.8, t1=1.4)}}     # bolera: del matón que se acerca a la pelea
+PANS = PANS_ALL.get(VID, {})
 
 def _gray(a, b, w=320, h=180):
     raw = subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-ss", f"{a:.3f}", "-i", SRC, "-t", f"{b - a:.3f}", "-an",
@@ -52,25 +59,49 @@ def gaps(a, b):
     while i >= 0: out.append(i); i = prev[i]
     return sorted(out), len(f), r
 
+def dups(a, b):
+    """30 fps: imágenes que repiten la anterior mientras la imagen se mueve antes y después. Devuelve los huecos (índice,
+    en la secuencia sin repetidas, tras el que falta una imagen), el nº de imágenes y los índices originales quitados."""
+    f = _gray(a, b); d = np.abs(np.diff(f, axis=0)).mean(axis=(1, 2))
+    drop = [i + 1 for i in range(1, len(d) - 1) if d[i] < 0.25 and d[i - 1] > 1.0 and d[i + 1] > 1.0]
+    return [j - 1 - m for m, j in enumerate(drop)], len(f), drop
+
 def build(a, b, cx):
     out = MZ.vname(VID, a, b, cx)
     if os.path.exists(out): return out
-    g, nfr, r = gaps(a, b)
+    drop = []
+    if abs(FPS_IN - 25.0) < 0.01: g, nfr, r = gaps(a, b)
+    elif abs(FPS_IN - 30.0) < 0.01 and os.environ.get("SI_DUPFILL") == "1":
+        # 30 fps con imágenes repetidas sueltas (p. ej. el mapa del juego, que se dibuja más lento que la partida): la
+        # repetida se quita y minterpolate pone en su sitio una imagen a medio camino entre sus vecinas; el resto, sin tocar
+        g, nfr, drop = dups(a, b)
+    else: g, nfr = [], 0          # 30 o 60 fps reales: no falta ninguna imagen
     terms = "+".join(f"gte(N\\,{k + 1})" for k in g) or "0"
     if cx in PANS:
         P = PANS[cx]; st = f"clip((t-{P['t0']})/{P['t1'] - P['t0']}\\,0\\,1)"
         cxe = f"({P['c0']}+({P['c1'] - P['c0']})*({st})*({st})*(3-2*({st})))"
     else: cxe = f"{cx:.4f}"
     crop = f"crop=ih*9/16:ih:max(0\\,min(iw-ih*9/16\\,iw*{cxe}-ih*9/32)):0"
-    vf = ",".join([crop, "scale=1080:1920:flags=lanczos,format=yuv420p", f"setpts=(N+{terms})/(30*TB)",
-                   "minterpolate=fps=30:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1:scd=none"])
+    if abs(FPS_IN - 25.0) < 0.01:
+        vf = ",".join([crop, "scale=1080:1920:flags=lanczos,format=yuv420p", f"setpts=(N+{terms})/(30*TB)",
+                       "minterpolate=fps=30:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1:scd=none"])
+    elif FPS_IN > 50:
+        vf = ",".join([crop, "scale=1080:1920:flags=lanczos,format=yuv420p", "fps=30"])
+    elif drop:
+        sel = "select='not(" + "+".join(f"eq(n\\,{k})" for k in drop) + ")'"
+        vf = ",".join([sel, crop, "scale=1080:1920:flags=lanczos,format=yuv420p", f"setpts=(N+{terms})/(30*TB)",
+                       "minterpolate=fps=30:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1:scd=none"])
+    elif abs(FPS_IN - 30.0) > 0.01:   # 29,97: cada imagen a su 1/30 s (el tramo dura un 0,1 % menos, como dice MZ.rate), sin duplicados
+        vf = ",".join([crop, "scale=1080:1920:flags=lanczos,format=yuv420p", "setpts=N/(30*TB)"])
+    else:
+        vf = ",".join([crop, "scale=1080:1920:flags=lanczos,format=yuv420p"])
     tmp = out + ".part.mp4"
     cmd = ["nice", "-n", "5", "ffmpeg", "-nostdin", "-v", "error", "-y", "-ss", f"{a:.3f}", "-i", SRC, "-t", f"{b - a:.3f}", "-an",
            "-vf", vf, "-fps_mode", "cfr", "-r", "30", "-c:v", "libx264", "-preset", "medium", "-crf", "14", "-pix_fmt", "yuv420p",
            "-g", "30", "-bf", "2", "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709", "-movflags", "+faststart", tmp]
     subprocess.run(cmd, check=True)
     os.replace(tmp, out)
-    json.dump(dict(a=a, b=b, cx=cx, frames_in=int(nfr), gaps=[int(x) for x in g]), open(out + ".json", "w"))
+    json.dump(dict(a=a, b=b, cx=cx, frames_in=int(nfr), gaps=[int(x) for x in g], dropped=[int(x) for x in drop]), open(out + ".json", "w"))
     print(f"{os.path.basename(out)} · {nfr} imágenes originales, {len(g)} huecos rellenados", flush=True)
     return out
 

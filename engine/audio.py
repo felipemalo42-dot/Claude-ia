@@ -497,6 +497,18 @@ def sfx(name, **k):
         out = np.zeros(int(2.4 * SR))
         for i, nn in enumerate((76, 79, 83, 88)): place(out, bell(nn, 2.0) * 0.22, i * 0.07)
         return reverb(out, 0.45)
+    if name == "splash":  # agua que se abre (casco que golpea una ola / algo que cae al agua)
+        d = d or 1.2; t = t_axis(d)
+        x = sweep_lp(noise(len(t)), 4500, 500, 32) * np.exp(-t * 3.2) * 0.8 + lp(noise(len(t)), 250) * np.exp(-t * 6) * 1.2
+        x[: int(0.01 * SR)] *= np.linspace(0, 1, int(0.01 * SR))
+        return reverb(np.stack([x, np.roll(x, 60)], 1) * 0.45, 0.25)
+    if name == "reel":  # carrete de pesca que suelta y recoge sedal: chasquidos rápidos con zumbido
+        d = d or 1.4; t = t_axis(d); out = np.zeros(len(t)); rate_ = k.get("rate", 28)
+        for i in range(int(d * rate_)):
+            tt = t_axis(0.02); c_ = bp(noise(len(tt)), 2500, 7000) * np.exp(-tt * 300) * 0.6
+            place(out, c_, i / rate_ + rng.random() * 0.004)
+        out += np.sin(2 * np.pi * 180 * t) * 0.03 * np.sin(np.pi * np.clip(t / d, 0, 1))
+        return pan(out * np.sin(np.pi * np.clip(t / d, 0, 1)) ** 0.3, k.get("p", 0))
     if name == "beep":  # tecla de un teclado electrónico (dos tonos)
         t = t_axis(0.11); x = (np.sin(2 * np.pi * 941 * t) + np.sin(2 * np.pi * 1477 * t)) * 0.16 * adsr(len(t), 0.002, 0.02, 0.8, 0.02)
         return pan(x, k.get("p", 0))

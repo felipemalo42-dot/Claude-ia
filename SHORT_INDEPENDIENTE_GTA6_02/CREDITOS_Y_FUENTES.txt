@@ -1,0 +1,58 @@
+CRÉDITOS Y FUENTES — SHORT INDEPENDIENTE 02 · «En GTA 6 alguien apuntó la clave al lado de la caja fuerte»
+
+En pantalla no aparece ningún crédito: ni nombres de creadores, medios o canales, ni logotipos de origen, ni marcas de
+agua añadidas, ni rótulos de atribución. Los créditos van solo en la descripción del Short y en el comentario fijado
+(los dos textos están en TITULO_Y_DESCRIPCION.txt).
+Las etiquetas «EN LA VIDA REAL · HAWÁI, 2018» e «ILUSTRACIÓN» no son créditos: avisan de que ese tramo es un dibujo
+propio sobre el mundo real, no una captura del juego. Las tarjetas «LA NOTA DE LA LIBRETA · TEXTO DEL JUEGO» y
+«EL JUEGO: …» traducen textos que se ven en la partida.
+
+GAMEPLAY (todas las imágenes del juego)
+• IGN — «GTA 6 - How to Get the Kingpin Bowling Safe Code» (21/11/2026) — https://www.youtube.com/watch?v=3--JEQYRQDI
+  Partida posterior al lanzamiento del juego (19/11/2026), grabada en 4K a 30 imágenes por segundo. Usado para doce
+  recortes verticales 9:16 de la partida: la caja fuerte y su teclado, el letrero de la bolera, un matón de la banda que
+  se acerca y la pelea, la oficina y la libreta
+  con las claves tachadas, la sala con luz azul, el astillero al atardecer y la valla, el tráiler y su escritorio, el
+  mapa con las fichas de las tres claves, la escalera y el tejado de la bolera, el guardia, y la caja abierta con el
+  dinero y el aviso de sigilo.
+  Sin la voz del locutor, sin su música, sin sus rótulos (círculos y flechas) y sin su logotipo. Solo se recorta y se
+  escala: no se inventan imágenes.
+• Los textos del juego que se traducen en pantalla salen de esa misma partida:
+  - libreta: «Stop writing this stuff down right by the safe! … Or go see Kade at the docks, he got the list»;
+  - la lista del tráiler: astillero 6823 · motel 6969 · bolera 0300; el mapa: «Safe code: 0300»;
+  - el letrero: «BOWL · KINGPIN · CLOSING DOWN»; el aviso al abrir la caja: «Stealth Bonus».
+
+MÚSICA, EFECTOS Y VOZ
+• Música original, compuesta por el motor del canal (estilos «noir», «tension» y «mystery»). Sin música de terceros.
+• Sonido: el vídeo original no trae sonido del juego aprovechable (solo la voz del locutor sobre una música de fondo),
+  así que este Short no lleva ambiente del juego. Los efectos (pitidos del teclado, papel, golpe al caer tras la valla,
+  clics del mapa, golpe al guardia, cerrojo, billetes, obturador) los genera el motor del canal y se colocan en el
+  instante exacto de la imagen; no se presentan como sonido del juego.
+• Ilustración «en la vida real» (la sala de control con el pósit): dibujo propio del canal. La contraseña real no se
+  reproduce: el pósit lleva asteriscos.
+• Narración: voz sintética del canal (Chatterbox Multilingual, voz femenina en español latinoamericano). En YouTube
+  hay que declararla como contenido alterado o sintético.
+
+FUENTES DE LO QUE SE DICE
+• La caja fuerte de la bolera Kingpin (Port Gellhorn), la pista de la libreta, el astillero de Brooks Boatworks y la
+  clave 0300 (con el cero delante):
+  - IGN — https://www.youtube.com/watch?v=3--JEQYRQDI
+  - PC Gamer — https://www.pcgamer.com/games/grand-theft-auto/gta-6-bowling-alley-safe-code-location/
+  - games.gg — https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-kingpin-bowling-safe-code-and-location/
+  - KeenGamer — https://www.keengamer.com/articles/guides/gta-6-kingpin-bowling-alley-safe-code-and-all-loot-locations/
+  - PlayNews (en español) — https://www.playnews.gg/es/guias/codigo-de-la-caja-fuerte-de-kingpin-bowling-en-gta-6-donde-encontrarlo-y-que-contiene
+• En la vida real, la contraseña en un pósit de la Agencia de Gestión de Emergencias de Hawái (foto de AP de julio de
+  2017, viral en enero de 2018 tras la falsa alerta de misil; la agencia confirmó que la contraseña era real):
+  - Hawaii News Now — https://www.hawaiinewsnow.com/story/37279882/yes-that-is-a-password-stuck-to-a-screen-at-hawaiis-emergency-management-hq
+  - Sophos (18/01/2018) — https://news.sophos.com/en-us/2018/01/18/yes-hawaii-emergency-management-stuck-a-password-on-a-sticky-note/
+  - Quartz — https://qz.com/1181763/hawaiis-emergency-management-agency-accidentally-revealed-an-internal-password
+  - SC Media — https://www.scworld.com/news/post-it-with-password-spotted-in-online-photo-of-hawaii-emergency-management-agency-hq
+
+LO QUE ESTE SHORT NO AFIRMA
+• No dice de dónde sale el material ni nombra a quien grabó la partida. El «nosotros» de «fuimos a los muelles… nos
+  colamos» es el «nosotros» editorial del canal (como se pidió), una sola vez; la autoría real va en estos créditos.
+• No dice cuánto dinero hay en la caja: la cifra no se ve en la imagen.
+• No nombra la droga del negocio de la banda (el mapa del juego habla de una operación de pastillas): solo dice «una
+  bolera abandonada que usa una banda».
+• No dice qué contraseña había en el pósit de Hawái ni para qué servía exactamente: solo que era real.
+• No cuenta nada de la historia principal: la bolera es una actividad del mundo abierto.
