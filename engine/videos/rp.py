@@ -416,7 +416,7 @@ def frame_png(T, cx, out):
     subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-ss", f"{loc:.3f}", "-i", path, "-frames:v", "1", out], check=True)
     return out
 
-def portada(c, bg, lines, hl=(1,), sizes=None, view=None, z=1.0, fy=0.5, kicker="GTA 6", tag=None, tag_col=ROJO):
+def portada(c, bg, lines, hl=(1,), sizes=None, view=None, z=1.0, fy=0.5, kicker="GTA 6", tag=None, tag_col=ROJO, lead=1.08):
     """Portada 9:16: imagen a sangre (fotograma vertical con ampliación z, o foto fija con view=(cx, cy, ancho)), degradado
     abajo, píldora «GTA 6» arriba, titular en 2-3 líneas y, si hace falta, una etiqueta inclinada (tag)."""
     img = G.load_img(bg, maxw=4000)
@@ -426,10 +426,10 @@ def portada(c, bg, lines, hl=(1,), sizes=None, view=None, z=1.0, fy=0.5, kicker=
     g = skia.Paint(); g.setShader(skia.GradientShader.MakeLinear([(0, H), (0, H - 950)], [skia.Color(14, 16, 18, 250), skia.Color(14, 16, 18, 0)]))
     c.drawRect(skia.Rect.MakeXYWH(0, H - 950, W, 950), g)
     rect(c, 60, 140, 300, 92, AMA, 1, r=14); draw_text(c, kicker, 210, 212, "anton", 72, ASF, 1, align="center", tracking=5)
-    sizes = sizes or [150] * len(lines); y = H - 150 - sum(s * 1.08 for s in sizes[1:])
+    sizes = sizes or [150] * len(lines); y = H - 150 - sum(s * lead for s in sizes[1:])
     for j, (ln, sz) in enumerate(zip(lines, sizes)):
         draw_text(c, ln, 70, y, "anton", sz, AMA if j in hl else SAL, 1, tracking=2, stroke=sz * 0.05, stroke_color="#000000")
-        if j + 1 < len(sizes): y += sizes[j + 1] * 1.08
+        if j + 1 < len(sizes): y += sizes[j + 1] * lead
     if tag:
         fs = font("anton", 64); tw = text_w(tag, fs, 3) + 70
         c.save(); c.translate(W - 70 - tw / 2, 330); c.rotate(-6)
