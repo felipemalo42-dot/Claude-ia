@@ -418,6 +418,40 @@ def sfx(name, **k):
         return pan(x, 0)
     if name == "heartbeat":
         out = np.zeros(int(1.0 * SR)); place(out, kick(0.3, 0.6) * 0.7, 0); place(out, kick(0.3, 0.5) * 0.5, 0.22); return pan(lp(out, 300), 0)
+    if name == "boom":  # explosión: golpe grave, ráfaga de ruido y chisporroteo que se apaga
+        d = d or 2.4; t = t_axis(d); f = 32 + 70 * np.exp(-t * 9)
+        x = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 2.6) * 1.1
+        x += sweep_lp(noise(len(t)), 5000, 250, 48) * np.exp(-t * 4.5) * 0.9
+        cr = (rng.random(len(t)) > 0.9985) * rng.standard_normal(len(t)) * 3.0
+        x += hp(cr, 2500) * np.exp(-np.maximum(t - 0.1, 0) * 2.2) * (t > 0.08) * 0.5
+        x[: int(0.012 * SR)] *= np.linspace(0, 1, int(0.012 * SR))
+        return reverb(np.stack([np.tanh(x * 1.6), np.tanh(np.roll(x, 90) * 1.6)], 1) * 0.75, 0.3, 2.4, 2.6)
+    if name == "tear":  # metal que se arranca: chirrido áspero, chispas y un golpe sordo
+        d = d or 1.3; t = t_axis(d); env = np.minimum(1, t / 0.04) * np.exp(-t * 2.2)
+        fm = 900 + 500 * np.sin(2 * np.pi * 13 * t) + 300 * rng.standard_normal(len(t)).cumsum() / np.sqrt(SR * 3)
+        sc = np.sin(2 * np.pi * np.cumsum(np.clip(fm, 300, 3000)) / SR) * 0.25
+        x = (bp(noise(len(t)), 700, 5200) * 0.7 + sc) * env * (0.7 + 0.3 * np.sign(np.sin(2 * np.pi * 37 * t)))
+        sp = hp((rng.random(len(t)) > 0.996) * rng.standard_normal(len(t)) * 2.5, 3000) * np.exp(-t * 1.5)
+        x = x + sp * 0.6; x[: int(0.5 * SR)] += kick(0.5, 0.8)[: int(0.5 * SR)] * 0.6
+        return reverb(pan(np.tanh(x * 1.3) * 0.7, 0.1), 0.22)
+    if name == "rev":  # motor que acelera
+        d = d or 1.4; t = t_axis(d); f = 38 + 70 * (1 - np.exp(-t * 2.2))
+        ph = np.cumsum(f) / SR; x = sum((1 / h) * np.sin(2 * np.pi * h * ph) for h in (1, 2, 3, 4, 6))
+        x = lp(np.tanh(x * 2.2), 1400) + bp(noise(len(t)), 200, 1200) * 0.15
+        env = np.minimum(1, t / 0.12) * (1 - np.clip((t - d + 0.35) / 0.35, 0, 1))
+        return pan(x * env * 0.5, 0)
+    if name == "cash":  # fajos de billetes: aleteo de papel en ráfaga
+        out = np.zeros(int(0.7 * SR))
+        for i in range(9):
+            tt = t_axis(0.05); c = bp(noise(len(tt)), 1800, 8000) * np.exp(-tt * 90) * (0.5 + 0.5 * rng.random())
+            place(out, c, i * 0.055 + rng.random() * 0.01)
+        return pan(out * 0.6, 0)
+    if name == "spray":  # el paquete de tinta: chasquido, soplido que se apaga y un golpe grave
+        d = d or 1.6; t = t_axis(d)
+        x = sweep_lp(noise(len(t)), 7000, 400, 48) * np.exp(-t * 2.8) * 0.8
+        x[: int(0.06 * SR)] += hp(noise(int(0.06 * SR)), 2000) * np.exp(-t_axis(0.06) * 60) * 1.2
+        x[: int(0.6 * SR)] += kick(0.6, 0.7)[: int(0.6 * SR)] * 0.7
+        return reverb(np.stack([x, np.roll(x, 140)], 1) * 0.45, 0.3)
     if name == "seal":  # lacre que se rompe
         t = t_axis(0.3); x = bp(noise(len(t)), 500, 4000) * np.exp(-t * 25) * (1 + np.sign(noise(len(t))) * 0.3)
         return reverb(pan(x * 0.7, 0), 0.2)

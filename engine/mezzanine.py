@@ -104,6 +104,9 @@ for _k, (_u, _fps, _crop) in {
     if _fps > 50: DEC[_k] = "fps=30000/1001"
 # El caso Russo (dic. 2026): guía de IGN en 4K a 29,97 (AV1); el tanque de GameV ya estaba arriba
 SRC["GN3y7scpMYw"] = (29.97, False)
+# Short independiente «si» (dic. 2026): guía de IGN sobre los cajeros en 4K a 25 fps (AV1). Sus recortes verticales los hace
+# si_mez.py (reconstruye las imágenes que faltan para ir a 30 fps sin cambiar la duración), así que van a velocidad 1.
+SRC["gCmnaPvU070"] = (25.0, False)
 def rate(vid):
     """Segundos del original por segundo del tramo: 1,001 si el original va a 29,97/59,94 fps; 1 si va a 30/60 fps exactos."""
     return 1.0 if abs(SRC[vid][0] - round(SRC[vid][0])) < 1e-3 else 1.001
@@ -168,7 +171,7 @@ def windows_for(vid): return [(float(w[0]), float(w[1])) for w in WINDOWS.get(vi
 
 # ---------------------------------------------------------------- recortes verticales 9:16 para el Short (desde la copia 4K)
 VWIN = {}
-for _f in ("gs_windows.json", "ps_windows.json", "js_windows.json", "zp_windows.json", "kjv_windows.json", "sh3v_windows.json", "sh4v_windows.json", "lpv_windows.json", "cuv_windows.json", "s50v_windows.json", "rpv_windows.json"):
+for _f in ("gs_windows.json", "ps_windows.json", "js_windows.json", "zp_windows.json", "kjv_windows.json", "sh3v_windows.json", "sh4v_windows.json", "lpv_windows.json", "cuv_windows.json", "s50v_windows.json", "rpv_windows.json", "siv_windows.json"):
     if os.path.exists(os.path.join(_VD, _f)):
         for _k, _v in json.load(open(os.path.join(_VD, _f), encoding="utf-8")).items(): VWIN.setdefault(_k, []).extend(_v)
 def vname(vid, a, b, cx): return f"{OUT}/{vid}_{a:07.2f}_{b:07.2f}_v{cx:.2f}.mp4"

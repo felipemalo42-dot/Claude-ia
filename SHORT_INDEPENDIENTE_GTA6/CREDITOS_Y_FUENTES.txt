@@ -1,0 +1,56 @@
+CRÉDITOS Y FUENTES — SHORT INDEPENDIENTE · «En GTA 6 puedes robar un banco sin entrar al banco»
+
+En pantalla no aparece ningún crédito: ni nombres de creadores, medios o canales, ni logotipos de origen, ni marcas de
+agua añadidas, ni rótulos de atribución. Los créditos van solo en la descripción del Short y en el comentario fijado
+(los dos textos están en TITULO_Y_DESCRIPCION.txt).
+Las etiquetas «EN LA VIDA REAL · EE. UU.» e «ILUSTRACIÓN» no son créditos: avisan de que ese tramo es un dibujo propio
+sobre el mundo real, no una captura del juego.
+
+GAMEPLAY (todas las imágenes del juego)
+• IGN — «GTA 6: ATM Robbery Guide» (30/11/2026) — https://www.youtube.com/watch?v=gCmnaPvU070
+  Partida posterior al lanzamiento del juego (19/11/2026). Usado para quince recortes verticales 9:16 de la partida:
+  el cajero arrancado que explota de noche, la camioneta con el cabrestante, el taller con el cabrestante y su
+  descripción, una camioneta junto a un cajero, la marcha atrás hasta el cajero de una gasolinera, el explosivo en el
+  cajero de la pared, el tirón que lo arranca, la recogida de billetes (de día y de noche), la explosión rosa de tinta
+  y la camioneta que vuelca, la sala con el objetivo del inhibidor de tinta, el perista, el paseo hasta un cajero y la
+  selfi final.
+  Sin la voz del locutor, sin su música, sin sus rótulos y sin su logotipo. El original es de 25 imágenes por segundo
+  (una grabación de 30 con una de cada seis imágenes eliminada): se rehízo a 30 imágenes por segundo rellenando solo
+  esos huecos, para que el movimiento sea continuo.
+• Los textos del juego que se traducen en pantalla salen de esa misma partida:
+  - taller: «WINCH · A winch with a steel hook and cable used for ATM jobs» ($1,595);
+  - aviso: «Dye packs are often hidden in stacks of marked bills and will ruin your take when they detonate»;
+  - objetivo: «Pick up the dye pack jammer».
+  - Las cifras «+$2,700» y «+$1,260» (3.960 $ en total) son las del marcador del juego en el robo que se ve.
+
+MÚSICA, EFECTOS Y VOZ
+• Música original, compuesta por el motor del canal (estilos «tension» y «mystery»). Sin música de terceros.
+• Sonido: el vídeo original no trae sonido del juego aprovechable (solo la voz del locutor sobre una música de fondo
+  plana), así que este Short no lleva ambiente del juego. Los efectos (explosiones, tirón de metal, motor, billetes,
+  estallido de tinta, golpes) los genera el motor del canal y se colocan en el instante exacto de la imagen; no se
+  presentan como sonido del juego.
+• Ilustración «en la vida real» (camioneta, cadena, cajero, billetes manchados): dibujo propio del canal.
+• Narración: voz sintética del canal (Chatterbox Multilingual, voz femenina en español latinoamericano). En YouTube
+  hay que declararla como contenido alterado o sintético.
+
+FUENTES DE LO QUE SE DICE
+• Cómo funciona el robo (camioneta con cabrestante, cajeros de la calle, explosivo, billetes marcados, paquetes de
+  tinta, inhibidor de tinta, perista):
+  - IGN — «GTA 6: ATM Robbery Guide» (30/11/2026) — https://www.youtube.com/watch?v=gCmnaPvU070
+  - PC Gamer — https://pcgamer.com/games/grand-theft-auto/gta-6-atm-winched-vehicle
+  - Dexerto — https://www.dexerto.com/wikis/gta-6/how-to-steal-atms/
+  - AlcastHQ — https://alcasthq.com/gta-6-atm-robbery/
+  - games.gg — https://games.gg/grand-theft-auto-vi/guides/gta-6-how-to-open-a-stolen-atm-and-rob-atms-with-a-winch/
+• En la vida real, robos de cajeros con camioneta y cadena («hook and chain») en EE. UU.:
+  - Krebs on Security — «Spike in “Chain Gang” Destructive Attacks on ATMs» (09/07/2021) —
+    https://krebsonsecurity.com/2021/07/spike-in-chain-gang-destructive-attacks-on-atms/
+  - ATM Marketplace — «Strategies for preventing hook and chain attacks» —
+    https://www.atmmarketplace.com/articles/strategies-for-preventing-hook-and-chain-attacks/
+• En la vida real, cajeros con tinta antirrobo («ink staining»):
+  - NCR Atleos — https://prod.ncratleos.com/insights/atm-security-ink-staining
+
+LO QUE ESTE SHORT NO AFIRMA
+• No dice que el canal haya jugado o grabado la partida, ni de dónde sale el material.
+• No dice con qué frecuencia pasan esos robos en la vida real ni si la tinta funciona siempre: solo que existen.
+• No cuenta nada de la historia del juego: el capítulo 3 se nombra solo como el momento en que se consigue el
+  inhibidor. Sin spoilers de la trama.

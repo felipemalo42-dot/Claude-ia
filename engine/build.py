@@ -316,6 +316,12 @@ def build_audio(V, outdir, narr=None, aligner=None):
             if V.get("drone_clean"):
                 # zumbido grave que la síntesis añade a veces tras una frase (ver voice_fix.py): se silencia sin cambiar la duración
                 import voice_fix; x = voice_fix.drone_clean(x, TSR)
+                if V.get("tail_cut") is not None:
+                    # el silencio que deja drone_clean al final de la toma se recorta (queda tail_cut s tras la última muestra con voz)
+                    nz = np.where(np.abs(x) > 1e-4)[0]
+                    if len(nz):
+                        x = x[:min(len(x), nz[-1] + int(V["tail_cut"] * TSR))].copy(); lim = len(x) / TSR
+                        times = [[a, min(b, lim)] for a, b in times]
             elif tt_ and times and len(x) / TSR - times[-1][1] > tthr:
                 # la síntesis a veces añade balbuceo tras la última palabra: se corta poco después, con un fundido corto
                 cut = int((times[-1][1] + min(0.25, tthr)) * TSR); x = x[:cut].copy(); fo = int(0.04 * TSR); x[-fo:] *= np.linspace(1, 0, fo)
@@ -390,6 +396,9 @@ def build_audio(V, outdir, narr=None, aligner=None):
                 off = 0
             y = audio.to_stereo(audio.sfx(name)) * g
             audio.place(fx, y, max(0, ref + off))
+    if V.get("sfx_fn"):   # efectos sincronizados con la imagen (instantes del original → línea de tiempo del vídeo)
+        for t_, name, g in V["sfx_fn"](total, beats):
+            audio.place(fx, audio.to_stereo(audio.sfx(name)) * g, max(0.0, t_))
     mix = vox * V.get("voice_gain", 1.0) + mus + fx * V.get("sfx_gain", 0.8)
     mix = mix * np.minimum(1, np.minimum(np.arange(n) / (0.02 * audio.SR), 1))[:, None]
     pre = mix.copy()
