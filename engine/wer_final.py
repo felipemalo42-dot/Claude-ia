@@ -38,6 +38,15 @@ def main(vid):
     if x.ndim > 1: x = x.mean(axis=1)
     A = Aligner(); Wh = Q.Whisper()
     sents = [s for b in tl["beats"] for s in b["sents"]]
+    # Frases dichas sin pausa entre ellas («Por cierto: Only Up! arrasó…»): el texto se parte en los dos puntos, pero la voz
+    # no se detiene; medirlas por separado obligaba a cortar el audio 0,12 s antes del comienzo de la siguiente, es decir,
+    # dentro de la última palabra de la primera. Se miden juntas, como una sola frase.
+    units = []
+    for s in sents:
+        if units and s["start"] - units[-1]["end"] < 0.10:
+            u = units[-1]; units[-1] = dict(u, text=u["text"] + " " + s["text"], end=s["end"], words=u.get("words", []) + s.get("words", []))
+        else: units.append(dict(s))
+    sents_all, sents = sents, units
     only = os.environ.get("WER_ONLY")   # comprobación parcial: solo las frases que coinciden con esta expresión (p. ej. tras cambiar unas pocas)
     if only:
         n = e = 0
@@ -129,6 +138,10 @@ def main(vid):
          f"| Tomas solapadas | {len(overl)} |", f"| Tomas que terminan de golpe con voz | {len(abrupt)} |",
          f"| Voz frente a música y efectos | {mask_txt} |", "",
          f"Objetivo del encargo: WER ≤ 0,2 % (coincidencia ≥ 99,8 %). Resultado: **{'CUMPLE' if tot['comb'] / N <= 0.002 else 'NO CUMPLE'}**.", ""]
+    juntas = [u["text"] for u in units if sum(1 for s in sents_all if u["start"] - 1e-6 <= s["start"] < u["end"]) > 1]
+    if juntas:
+        L += ["Frases que la voz dice sin pausa entre ellas y que, por eso, se miden juntas (medirlas por separado obligaría a cortar "
+              "el audio dentro de la última palabra de la primera):", ""] + [f"- «{t}»" for t in juntas] + [""]
     dif = [r for r in rows if r["err"]]
     L += ["## Diferencias que quedan (frase a frase)", ""]
     if not dif: L.append("Ninguna: las dos transcripciones coinciden con el guion en todas las frases o al menos una de ellas lo hace.")

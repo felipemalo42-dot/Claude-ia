@@ -19,7 +19,8 @@ Microhistoria (imagen → contexto → desarrollo → cambio → recompensa → 
   2018 tras la falsa alerta de misil; la agencia confirmó que era real) y la pregunta: quedan dos claves en la lista.
 
 Material: recortes verticales 4K de la guía en vídeo de IGN sobre la caja fuerte de la bolera Kingpin (3--JEQYRQDI;
-partida posterior al lanzamiento) a 30 fps reales (si_mez.py solo recorta y escala). Ventanas en si2v_windows.json;
+partida posterior al lanzamiento) a 30 fps reales (si_mez.py recorta y escala; en el mapa,
+SI_DUPFILL=1 sustituye las imágenes repetidas sueltas por una intermedia entre sus vecinas). Ventanas en si2v_windows.json;
 encuadre 2.0 = paneo de la caja abierta a los bolos y al «Stealth Bonus». Se evitan los rótulos añadidos por la guía
 (círculos y flechas rosas en 44, 72-73,5, 109,7-112 y 172-173,5 s).
 Sonido: el original no trae sonido del juego aprovechable (solo la voz del narrador y música de fondo), así que no se usa:

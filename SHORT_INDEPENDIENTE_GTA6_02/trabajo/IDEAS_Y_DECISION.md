@@ -73,7 +73,8 @@ pesca del capítulo 1, un secreto del mapa).
 - **Bolera:** el mapa del juego dice que la banda tiene allí una operación de pastillas; la narración dice solo «una
   bolera abandonada que usa una banda». No se dice cuánto dinero hay en la caja porque la cifra no se ve.
 - **Pesca:** Cal es amigo de Jason (así lo presenta la guía; la ficha oficial de Rockstar lo describe como amigo de
-  Jason). Su mensaje dice «2lbs!»: por eso decimos «Cal presumía de dos» y no «le ganamos por nueve onzas exactas».
+  Jason). Su mensaje dice «2lbs!»: por eso decimos «el de Cal pesaba dos» (la cifra de su propio mensaje) y no le atribuimos un
+  peso más exacto ni decimos «le ganamos por nueve onzas exactas».
 - **Contenedor:** la caja tiene tres ojos dibujados y lo de dentro desencadena un viaje visual. La narración no habla de
   drogas ni de setas: dice «lo prueban los dos… y todo se vuelve muy raro». No se dice «para siempre» de la resistencia
   porque el aviso del juego solo dice «Max stamina increased». No se nombran medusas porque no se ven en las imágenes

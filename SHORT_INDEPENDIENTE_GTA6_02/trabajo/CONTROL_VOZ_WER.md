@@ -2,6 +2,8 @@
 
 Audio comprobado: `trabajo/narracion_original.wav` (narración final, la misma que lleva el vídeo). Método en `engine/wer_final.py` y `engine/voice_qa.py`.
 
+Medición repetida el 16/12/2026 con la versión corregida de `engine/wer_final.py`, en la que las frases dichas sin pausa entre ellas se miden juntas (antes se cortaba el audio 0,12 s antes de la frase siguiente, dentro de la última palabra de la anterior). La narración original de este Short se perdió en un reinicio del entorno de trabajo; se regeneró aparte con las mismas tomas de voz, guardadas en caché. El `timeline.json` y los subtítulos que salen son idénticos byte a byte a los entregados, y la mezcla regenerada coincide con el audio de SHORT_FINAL.mp4 (correlación 0,9986, desfase 0). La medición anterior también daba 0,000 %.
+
 | Medida | Resultado |
 |---|---|
 | Palabras del guion | 160 |
@@ -13,9 +15,13 @@ Audio comprobado: `trabajo/narracion_original.wav` (narración final, la misma q
 | Términos clave no reconocidos por ningún reconocedor | 0 |
 | Tomas solapadas | 0 |
 | Tomas que terminan de golpe con voz | 0 |
-| Voz frente a música y efectos | voz por encima de música + efectos mientras hay voz: mediana 20.2 dB · percentil 5 9.2 dB · mínimo 3.1 dB (97 ventanas de 0,5 s) |
+| Voz frente a música y efectos | voz por encima de música + efectos mientras hay voz: mediana 20.2 dB · percentil 5 9.2 dB · mínimo 3.0 dB (97 ventanas de 0,5 s) |
 
 Objetivo del encargo: WER ≤ 0,2 % (coincidencia ≥ 99,8 %). Resultado: **CUMPLE**.
+
+Frases que la voz dice sin pausa entre ellas y que, por eso, se miden juntas (medirlas por separado obligaría a cortar el audio dentro de la última palabra de la primera):
+
+- «La lista trae dos claves más. ¿Cuál abrirías tú? Dale like y suscríbete a Sal y Asfalto.»
 
 ## Diferencias que quedan (frase a frase)
 
@@ -40,5 +46,5 @@ Todos los nombres propios, cifras y términos de GTA del guion los reconoce al m
 |---|---|---|---|---|---|---|
 | 0.05 | 20.19 | 49 | 2 | 0 | 0 |  |
 | 20.07 | 35.63 | 44 | 2 | 2 | 0 |  |
-| 35.78 | 55.34 | 56 | 2 | 0 | 0 |  |
-| 54.79 | 59.23 | 11 | 2 | 3 | 0 |  |
+| 35.78 | 52.35 | 50 | 2 | 0 | 0 |  |
+| 52.31 | 59.23 | 17 | 0 | 1 | 0 |  |

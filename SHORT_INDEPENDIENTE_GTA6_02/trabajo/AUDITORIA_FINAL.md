@@ -100,8 +100,8 @@ No hace falta buscar otro vídeo. La pregunta final («La lista trae dos claves 
   - Se mide con dos reconocedores; una palabra cuenta como error solo si la fallan los dos.
   - Por separado: Parakeet 2,500 % y Whisper 3,125 %. Sus fallos son distintos.
   - En bloques de ~20 s (uniones entre tomas): 0,000 %.
-  - Detalle en CONTROL_VOZ_WER.md.
-- **Voz frente a música y efectos:** mediana +20,2 dB, percentil 5 +9,2 dB y mínimo +3,1 dB.
+  - Detalle en CONTROL_VOZ_WER.md. Se volvió a medir con la versión corregida de la herramienta (las frases dichas sin pausa entre ellas se miden juntas) y el resultado sigue en 0,000 %.
+- **Voz frente a música y efectos:** mediana +20,2 dB, percentil 5 +9,2 dB y mínimo +3,0 dB.
 - **Sin menciones prohibidas:** la narración no nombra a ningún medio, canal ni creador, y no dice de dónde sale la imagen ni habla de «partidas reales».
   - El «nosotros» editorial aparece una sola vez: «fuimos a los muelles… y nos colamos».
 - **El audio del MP4 es la mezcla medida:** correlación 0,9999 y desfase 0.

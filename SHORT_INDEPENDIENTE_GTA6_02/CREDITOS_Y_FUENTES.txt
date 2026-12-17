@@ -16,7 +16,9 @@ GAMEPLAY (todas las imágenes del juego)
   mapa con las fichas de las tres claves, la escalera y el tejado de la bolera, el guardia, y la caja abierta con el
   dinero y el aviso de sigilo.
   Sin la voz del locutor, sin su música, sin sus rótulos (círculos y flechas) y sin su logotipo. Solo se recorta y se
-  escala: no se inventan imágenes.
+  escala, con una excepción: en el tramo del mapa, el juego se dibuja más lento y 1 de cada 4 imágenes del original
+  repetía la anterior; esas 45 imágenes repetidas se sustituyen por una intermedia calculada a partir de sus vecinas
+  (compensación de movimiento), para que el paneo no dé tirones. No se añade nada que no esté en la partida.
 • Los textos del juego que se traducen en pantalla salen de esa misma partida:
   - libreta: «Stop writing this stuff down right by the safe! … Or go see Kade at the docks, he got the list»;
   - la lista del tráiler: astillero 6823 · motel 6969 · bolera 0300; el mapa: «Safe code: 0300»;
