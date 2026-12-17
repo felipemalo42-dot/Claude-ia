@@ -1,0 +1,57 @@
+CRÉDITOS Y FUENTES — SHORT INDEPENDIENTE 03 · «En GTA 6 hay una rivalidad que no se gana a tiros»
+
+En pantalla no aparece ningún crédito: ni nombres de creadores, medios o canales, ni logotipos de origen, ni marcas de
+agua añadidas, ni rótulos de atribución. Los créditos van solo en la descripción del Short y en el comentario fijado
+(los dos textos están en TITULO_Y_DESCRIPCION.txt).
+Las etiquetas «EN LA VIDA REAL» e «ILUSTRACIÓN» no son créditos: avisan de que ese tramo es un dibujo propio sobre el
+mundo real, no una captura del juego. Las tarjetas «CAL: …» y «EL JUEGO: …» traducen textos que se ven en la partida.
+
+GAMEPLAY (todas las imágenes del juego)
+• IGN — «GTA 6: How to Fish | Fishing Guide, Controls, and Cal’s Fishing Challenges» (30/11/2026) —
+  https://www.youtube.com/watch?v=E11Ic5s14-0
+  Partida posterior al lanzamiento del juego (19/11/2026), grabada en 4K a 30 imágenes por segundo. Usado para ocho
+  recortes verticales 9:16 de la partida: el móvil con los mensajes de Cal y su foto con el pez, el mapa con el reto,
+  la salida en barca (otro tramo de ese mismo viaje acompaña la pregunta final), el sitio de pesca y la concentración,
+  el lanzamiento, la captura, la foto y la respuesta de Cal, y la barca al atardecer.
+  Sin la voz del locutor, sin su música, sin sus rótulos y sin su logotipo. Solo se recorta y se escala, con una
+  excepción: en el tramo del móvil del principio (0–9 s), unas catorce imágenes que el original repite sueltas se
+  sustituyen por una intermedia calculada a partir de sus vecinas (compensación de movimiento), para que el movimiento
+  no dé tirones. No se añade nada que no esté en la partida. Un parche del color de la pantalla del móvil tapa,
+  durante unos dos segundos, una respuesta que el juego ofrece y que no se elige (lleva una palabrota).
+• Los textos del juego que se traducen en pantalla salen de esa misma partida:
+  - Cal: «Check it out! 2lbs!» y «Parrotfish out the wazoo right here. Beat that!»;
+  - el mapa: «CATCH A BIGGER FISH · Cal challenged you to catch a stoplight parrotfish larger than 2 lbs.»;
+  - el juego: «Focus», «STOPLIGHT PARROTFISH · NEW RECORD · 2LB 9OZ»;
+  - nuestra foto: «Now this is a parrotfish»; la respuesta de Cal: «OK! JUST YOU WAIT!» (en la tarjeta se omite la
+    sigla malsonante con que empieza el mensaje).
+
+MÚSICA, EFECTOS Y VOZ
+• Música original, compuesta por el motor del canal (estilos «tropical», «nature» y «mystery»). Sin música de terceros.
+• Sonido: el vídeo original no trae sonido del juego aprovechable (solo la voz del locutor sobre una música de fondo),
+  así que este Short no lleva ambiente del juego. Los efectos (móvil, clic del mapa, chapoteos, carrete, campanita de
+  la concentración, obturador) los genera el motor del canal y se colocan en el instante exacto de la imagen; no se
+  presentan como sonido del juego.
+• Ilustración «en la vida real» (el pez loro que muerde el coral y lo convierte en arena): dibujo propio del canal.
+• Narración: voz sintética del canal (Chatterbox Multilingual, voz femenina en español latinoamericano). En YouTube
+  hay que declararla como contenido alterado o sintético.
+
+FUENTES DE LO QUE SE DICE
+• El reto de pesca de Cal («Catch a Bigger Fish»: un pez loro semáforo de más de 2 libras en el sitio marcado):
+  - IGN — https://www.youtube.com/watch?v=E11Ic5s14-0
+  - games.gg — https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-catch-a-bigger-fish-cals-fishing-challenge/
+  - PowerPyx — https://powerpyx.com/gta-6-catch-a-bigger-fish-walkthrough
+  - Dexerto (el pez loro semáforo en GTA 6) — https://www.dexerto.com/wikis/gta-6/animals/fish/stoplight-parrotfish/
+• En la vida real, los peces loro raspan el coral y lo expulsan convertido en arena; un pez grande puede producir
+  cientos de kilos al año (las cifras van de unos 450 kg a más de una tonelada según la especie y la fuente; se dice la
+  más prudente):
+  - Natural History Museum (Londres) — https://www.nhm.ac.uk/discover/parrotfish-and-sand.html
+  - Atlas Obscura (cita a la Smithsonian: unas 1.000 libras al año un pez grande) —
+    https://www.atlasobscura.com/articles/bumphead-parrotfish-poop-coral-reefs
+  - Science News Explores — https://www.snexplores.org/article/parrotfish-algae-coral-reef-ecosystems
+  - UTMSI, «From Snack to Sand» — https://utmsi.utexas.edu/science-and-the-sea/print-article/from-snack-to-sand/
+
+LO QUE ESTE SHORT NO AFIRMA
+• No dice que el canal haya jugado o grabado la partida, ni de dónde sale el material.
+• Cuando dice que el pez de Cal «pesaba dos» (libras), se basa en la cifra de su propio mensaje («2lbs!») y en la del reto
+  del mapa («larger than 2 lbs»); el juego no muestra un peso más exacto del pez de Cal y el Short no da ninguno.
+• No cuenta nada de la historia principal: el reto de Cal es una actividad secundaria del capítulo 1.

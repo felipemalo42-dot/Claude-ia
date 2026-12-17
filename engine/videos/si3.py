@@ -9,13 +9,14 @@ Microhistoria (imagen → contexto → desarrollo → cambio → recompensa → 
   «Parrotfish out the wazoo right here. Beat that!»);
 - desarrollo: el mapa marca el sitio y el reto del juego («CATCH A BIGGER FISH · Cal challenged you to catch a stoplight
   parrotfish larger than 2 lbs»); salimos en barca, al concentrarnos los peces brillan bajo el agua, lanzamos y esperamos;
-- cambio: pica un pez loro de 2 lb 9 oz («NEW RECORD · 2LB 9OZ»): Cal presumía de dos;
+- cambio: pica un pez loro de 2 lb 9 oz («NEW RECORD · 2LB 9OZ»): el de Cal pesaba dos;
 - recompensa: foto para Cal y su respuesta: «WTF?! OK! JUST YOU WAIT!»;
 - cierre: el dato real (los peces loro muerden el coral y lo convierten en arena: cientos de kilos al año por pez grande)
   y la pregunta.
 
 Material: recortes verticales 4K de la guía en vídeo de IGN sobre la pesca en GTA 6 (E11Ic5s14-0; partida posterior al
-lanzamiento) a 30 fps reales (si_mez.py solo recorta y escala). Ventanas en si3v_windows.json. Se evitan los rótulos
+lanzamiento) a 30 fps reales (si_mez.py recorta y escala; en el móvil, SI_DUPFILL=1 sustituye las imágenes repetidas sueltas por
+una intermedia entre sus vecinas). Ventanas en si3v_windows.json. Se evitan los rótulos
 añadidos por la guía (el nombre de la autora al principio, el título «How to Fish in GTA 6» y el rótulo «Cal's Challenge»
 de la esquina, que queda fuera del encuadre vertical) y el remate de imágenes de ciudad que no son de la pesca.
 Sonido: el original no trae sonido del juego aprovechable (solo la voz de la narradora y música de fondo), así que no se
@@ -314,7 +315,7 @@ beat("Lanzamos… y a esperar.", id="d3", tono="calma", hold=0.1,
              plano="Vertical (cx 0,44)", camara="La de la partida", sonido="Silbido del lanzamiento y carrete",
              transicion="Corte en seco a la captura", objetivo="Un respiro antes del giro"))
 # ---------------------------------------------------------------- cambio: la captura
-beat("¡Y pica! Un pez loro de dos libras y nueve onzas. Cal presumía de dos.", id="ch", tono="sorpresa", hold=0.1,
+beat("¡Y pica! Un pez loro de dos libras y nueve onzas. Y el de Cal pesaba dos.", id="ch", tono="sorpresa", hold=0.1,
      shots=[Vs(205.8, 0.42)],
      sb=dict(accion="El pez sale del agua colgado del sedal; luego lo levanta: un pez loro verde, azul y amarillo. El juego: «NEW RECORD · 2LB 9OZ»; tarjeta con el marcador Cal 2 lb · nosotros 2 lb 9 oz",
              plano="Vertical (cx 0,42) sobre el pez", camara="La de la partida", sonido="Chapuzón, carrete; la música sube",

@@ -91,8 +91,8 @@ CARDS = [
     dict(on="ch:Recuerda", off="ch:end", kind="chip", y=300, kick="EL JUEGO VIRAL DE 2023", text="«ONLY UP!»", col=AMA),
     dict(on="r1:más", off="r1:y un", kind="chip", y=300, kick="EL JUEGO: «MAX STAMINA INCREASED»", text="+ RESISTENCIA MÁXIMA", col=MAR),
     dict(on="r1:tatuaje", off="r1:end", kind="chip", y=300, kick="EL JUEGO: «NEW TATTOO DESIGN»", text="TATUAJE NUEVO", col=AMA),
-    dict(on="r2:Lucía", off="r2:end", kind="chip", y=1455, kick="LUCÍA: «LAME PRANK J»", text="BROMA PÉSIMA, J", col=ROJO),
-    dict(on="cta:llegado", off="cta:Dale", kind="chip", y=300, kick="TÚ DECIDES", text="¿LLEGARÍAS ARRIBA?", col=AMA),
+    dict(on="r2:Broma", off="r2:end", kind="chip", y=1410, kick="LUCÍA: «LAME PRANK J»", text="BROMA PÉSIMA, J", col=ROJO),
+    dict(on="cta:Tú", off="cta:Dale", kind="chip", y=300, kick="TÚ DECIDES", text="¿LLEGARÍAS ARRIBA?", col=AMA),
 ]
 _CT = {}
 def _card_times(ctx):
@@ -148,7 +148,7 @@ def overlay(c, gt, ctx):
     _icon_box(c, 1.0, TH["acc"])
     draw_text(c, V.get("header", ""), W - 90, 188, "anton", 50, TH["acc"], 1.0, align="right", tracking=2)
     if "@128.65@" in sh["src"]:   # el móvil de Lucía: se tapa su segundo mensaje (lleva una palabrota) y lo que asoma en el borde
-        rect(c, 60, 1370, W, 360, ASF, 1.0, r=30)
+        rect(c, -40, 1392, W + 80, 340, ASF, 1.0, r=30)   # deja leer «…container, don't.»; tapa el tercer mensaje (desde ~1416 px)
     for k, (t0, t1) in _card_times(ctx).items(): draw_card(c, gt, CARDS[k], t0, t1)
     draw_subscribe(c, gt, ctx)
     if not sh.get("nocap"):
@@ -240,7 +240,7 @@ def beat(vo="", **k): B.append(dict(vo=vo, scene=(R.scene if not B else None), *
 
 # ---------------------------------------------------------------- imagen: el pasillo de contenedores
 beat("En GTA 6 hay un contenedor… del que no se puede salir.", id="h1", tono="intriga", hold=0.05,
-     shots=[Vs(45.4, 0.5)],
+     shots=[Vs(45.70, 0.5)],
      sb=dict(accion="Jason corre de espaldas por un pasillo larguísimo de contenedores con luz al fondo; después, su cara, aturdida, en ojo de pez",
              plano="Vertical 9:16 (cx 0,50)", camara="La de la partida", sonido="Zumbido grave y pasos (efectos propios); música de misterio",
              transicion="Corte seco al aserradero", objetivo="Frenar el scroll: un pasillo que no se acaba y una frase rara"))
@@ -252,19 +252,18 @@ beat("Está en un aserradero, junto al lago {Tallaloko|Talaloco}.", id="c1", ton
 # ---------------------------------------------------------------- desarrollo: la caja, el viaje, los contenedores
 beat("Dentro, una caja con tres ojos.", id="d1", tono="intriga", hold=0.0,
      shots=[Vs(26.3, 0.47),
-            Vs(30.66, 0.47, anchor="caja")],
+            Vs(30.66, 0.47, anchor="caja")],   # la caja; el mismo plano sigue en el bloque siguiente
      sb=dict(accion="Jason entra en un contenedor con una mesa llena de trastos; primer plano: unas manos abren una caja de colores con tres ojos dibujados",
              plano="Vertical (cx 0,47)", camara="La de la partida", sonido="Chasquido al abrir la caja", transicion="Sigue el plano de la caja",
              objetivo="El objeto misterioso"))
 beat("Lo prueban los dos… y todo se vuelve muy raro.", id="d2", tono="intriga", hold=0.05,
-     shots=[Vs(0, 0.47, cont=True),
-            Vs(34.5, 0.5, anchor="y todo")],
-     sb=dict(accion="Jason se lleva algo a la boca; luego Lucía coge de la caja y también; Jason, aturdido, con la imagen desdoblada",
-             plano="Vertical (cx 0,47 · 0,50)", camara="La de la partida", sonido="Distorsión y subida (efectos propios)",
-             transicion="Corte en «y todo»", objetivo="El cambio de tono, sin hablar de drogas"))
+     shots=[Vs(0, 0.47, cont=True)],   # plano continuo: Lucía también prueba; en «y todo» el original pasa al parpadeo Jason/Lucía y a Jason aturdido
+     sb=dict(accion="Sigue el plano de la caja: Jason se lleva algo a la boca y Lucía también; en «y todo», el original parpadea entre las caras de los dos y queda Jason, aturdido",
+             plano="Vertical (cx 0,47)", camara="La de la partida", sonido="Distorsión al empezar el parpadeo (efecto propio)",
+             transicion="Sin corte: el propio original cambia de plano en «y todo»", objetivo="El cambio de tono, sin hablar de drogas"))
 beat("Cada vez que Jason sale del contenedor… entra en otro.", id="d3", tono="animada", hold=0.05,
-     shots=[Vs(41.6, 0.5, sync=(44.3, "entra"))],
-     sb=dict(accion="Jason va hacia la puerta del contenedor, la abre… y detrás hay otro contenedor", plano="Vertical (cx 0,50)",
+     shots=[Vs(41.40, 0.5)],   # la puerta (44,3 s del original) se abre en «en otro» y detrás hay otro contenedor
+     sb=dict(accion="Jason, de espaldas, cruza el contenedor hasta la puerta del fondo; en «en otro» la abre, un destello azul… y está en otro contenedor", plano="Vertical (cx 0,50)",
              camara="La de la partida (ojo de pez)", sonido="Puertas metálicas; la música pasa a electrónica", transicion="Corte al laberinto",
              objetivo="El bucle: la promesa del gancho, cumplida"))
 beat("Luego, un laberinto de luces…", id="d4", tono="intriga", hold=0.0,
@@ -281,44 +280,47 @@ beat("…y una torre de contenedores para escalar. Recuerda muchísimo a {Only U
              transicion="Cortes en «Recuerda» y «el juego»", objetivo="El giro: un minijuego escondido que homenajea a otro juego"))
 beat("Arriba, a nadar… y al final, otro Jason lo espera con los brazos abiertos.", id="d5", tono="intriga", hold=0.1,
      shots=[Vs(97.3, 0.5),
-            Vs(113.8, 0.5, anchor="y al final", sync=(116.2, "brazos"))],
-     sb=dict(accion="Jason nada en un agua turquesa; después, desde arriba, se ve a otro Jason al fondo de un contenedor, que abre los brazos",
+            Vs(113.77, 0.5, anchor="y al final")],   # abre los brazos en «otro Jason»; cae y todo se funde a blanco justo antes de «Al despertar»
+     sb=dict(accion="Jason nada en un agua turquesa; después, desde arriba, otro Jason al fondo de un contenedor abre los brazos en «otro Jason»; nuestro Jason se lanza y todo se funde a blanco",
              plano="Vertical (cx 0,50)", camara="La de la partida (cenital)", sonido="Agua; campanita cuando abre los brazos",
-             transicion="Corte en «y al final»", objetivo="El final del viaje"))
+             transicion="Corte en «y al final»; fundido a blanco del propio original al final", objetivo="El final del viaje"))
 # ---------------------------------------------------------------- recompensa
 beat("Al despertar: más resistencia… y un tatuaje nuevo.", id="r1", tono="animada", hold=0.05,
-     shots=[Vs(124.6, 0.5, sync=(125.8, "más"))],
-     sb=dict(accion="Jason, ya despierto, de pie en el contenedor; el juego avisa: «Max stamina increased» y «You've unlocked a new tattoo design»; tarjetas traducidas",
-             plano="Vertical (cx 0,50)", camara="La de la partida", sonido="Dos avisos (efectos propios)", transicion="Corte al móvil",
+     shots=[Vs(118.85, 0.5)],   # despierta desde el blanco; los avisos del juego quedan fuera del encuadre vertical: los traducen las tarjetas
+     sb=dict(accion="Del blanco, Jason despierta de pie en el contenedor; los avisos del juego («Max stamina increased» y «You've unlocked a new tattoo design») quedan fuera del encuadre vertical: los traducen dos tarjetas en «más» y «tatuaje»",
+             plano="Vertical (cx 0,50)", camara="La de la partida", sonido="Dos avisos con las tarjetas (efectos propios)", transicion="Corte a Jason mirando el móvil",
              objetivo="La recompensa"))
 beat("Lucía solo le escribe: «Broma pésima, {J|Jei}».", id="r2", tono="animada", hold=0.1,
-     shots=[Vs(128.65, 0.735, cap_y=1290)],
-     sb=dict(accion="El móvil: mensaje de Lucía «Lame prank J. Next time you want to lock yourself in a container, don't…»; tarjeta «BROMA PÉSIMA, J»",
-             plano="Vertical (cx 0,735) sobre el móvil", camara="La de la partida", sonido="Notificación", transicion="Corte al gráfico",
+     shots=[Vs(126.55, 0.5),
+            Vs(128.65, 0.735, anchor="Broma", cap_y=1690)],
+     sb=dict(accion="Jason mira el móvil; en «Broma», el móvil: mensaje de Lucía «Lame prank J. Next time you want to lock yourself in a container, don't.» (el tercer mensaje, con una palabrota, queda tapado); tarjeta «BROMA PÉSIMA, J»",
+             plano="Vertical (cx 0,50 · 0,735 sobre el móvil)", camara="La de la partida", sonido="Notificación", transicion="Corte en «Broma» y corte al gráfico",
              objetivo="El remate de humor"))
 # ---------------------------------------------------------------- cierre: la vida real y la pregunta
-beat("Por cierto: {Only Up!|Ounli Ap} arrasó en 2023… y ese mismo año su creador lo quitó de {Steam|Estim}, por el estrés.", id="w1", tono="intriga", hold=0.15,
+beat("Por cierto, aquel juego arrasó en 2023… y ese mismo año su creador lo quitó de {Steam|Estim}, por el estrés.", id="w1", tono="intriga", hold=0.15,
      shots=[Gx(None, "onlyup4", cues=["arrasó", "quitó", "estrés"], cap_y=1760)],
      sb=dict(accion="Ilustración propia (rotulada «ILUSTRACIÓN»): una torre de objetos al azar que se apila y un muñequito que la escala; «VIRAL EN 2023» y el sello «RETIRADO DE STEAM»",
              plano="Gráfico a pantalla completa con la paleta del canal", camara="—", sonido="Golpe de sello en «quitó»; synthwave",
              transicion="Corte a la salida", objetivo="La sorpresa final: la historia real detrás del guiño"))
 beat("¿Tú habrías llegado arriba? Dale {like|laik} y suscríbete a Sal y Asfalto.", id="cta", tono="animada", hold=0.35,
-     shots=[Vs(131.5, 0.5)],
-     sb=dict(accion="Jason abre la puerta del contenedor y sale a la noche del aserradero; tarjeta «¿LLEGARÍAS ARRIBA?» y botón «SAL Y ASFALTO · SUSCRÍBETE»",
-             plano="Vertical (cx 0,50)", camara="La de la partida", sonido="La música cierra", transicion="Fin",
+     shots=[Vs(92.12, 0.5),
+            Vs(131.5, 0.5, anchor="Dale")],
+     sb=dict(accion="Jason trepa por un contenedor rojo («¿Tú habrías llegado arriba?»); en «Dale», abre la puerta del contenedor y sale a la noche del aserradero; tarjeta «¿LLEGARÍAS ARRIBA?» y botón «SAL Y ASFALTO · SUSCRÍBETE»",
+             plano="Vertical (cx 0,50)", camara="La de la partida", sonido="La música cierra", transicion="Corte en «Dale»; fin",
              objetivo="Invitar a comentar y a suscribirse (sin enlazar ningún vídeo)"))
 
 # ================================================================ efectos sincronizados con la imagen
 SYNC = [(17.6, "rev", 0.25),               # el todoterreno
         (30.75, "pop", 0.35),              # la caja
-        (34.55, "glitch", 0.35),           # todo se vuelve raro
+        (33.68, "glitch", 0.35),           # todo se vuelve raro (empieza el parpadeo Jason/Lucía)
         (44.3, "impact", 0.3),             # la puerta: otro contenedor
         (56.65, "neon", 0.3),              # el laberinto de luces
         (70.0, "whoosh", 0.3), (76.3, "whoosh", 0.25), (79.15, "whoosh", 0.25),
         (97.35, "splash", 0.35),           # al agua
-        (116.2, "chime", 0.3),             # los brazos abiertos
-        (125.8, "ding", 0.3), (126.3, "pop", 0.25),   # los avisos del juego
+        (114.75, "chime", 0.3),            # los brazos abiertos
         (128.7, "phone", 0.4)]            # el mensaje de Lucía
+
+CUE_SFX = [("r1:más", "ding", 0.3), ("r1:tatuaje", "pop", 0.25)]   # con las tarjetas de los avisos del juego
 
 def sfx_fn(total, beats):
     class C: pass
@@ -328,6 +330,8 @@ def sfx_fn(total, beats):
         t = src_to_t(S_, T["shots"])
         if t is not None: out.append((t, name, g))
         else: print(f"   [aviso] efecto {name} ({S_} s del original): ningún plano lo muestra")
+    for cue, name, g in CUE_SFX:
+        out.append((_cue_t(ctx.tl, cue) - 0.05, name, g))
     for sh in T["shots"]:
         if sh["src"] == "g:onlyup4" and sh.get("st"):
             out.append((sh["t0"] + sh["st"][1], "stamp", 0.45))       # el sello

@@ -1,0 +1,62 @@
+GUION DEFINITIVO — «En GTA 6 hay un contenedor del que no se puede salir»
+Short independiente de Sal y Asfalto · español latinoamericano · voz femenina del canal
+Duración: 56.5 s · 133 palabras · sin spoilers de la historia
+
+Es el texto exacto que dice la voz (comprobado por reconocimiento de voz: 0 errores en 133 palabras).
+Los tiempos son los del vídeo final (inicio de la frase → final de la frase).
+
+
+— IMAGEN · GANCHO —
+[0:00.2 → 0:04.1]  En GTA 6 hay un contenedor… del que no se puede salir.
+
+— CONTEXTO —
+[0:04.6 → 0:08.0]  Está en un aserradero, junto al lago Tallaloko.
+
+— DESARROLLO —
+[0:08.4 → 0:10.4]  Dentro, una caja con tres ojos.
+[0:10.9 → 0:14.4]  Lo prueban los dos… y todo se vuelve muy raro.
+[0:14.8 → 0:18.4]  Cada vez que Jason sale del contenedor… entra en otro.
+[0:18.8 → 0:21.0]  Luego, un laberinto de luces…
+
+— CAMBIO —
+[0:21.3 → 0:23.1]  …y una torre de contenedores para escalar.
+[0:23.6 → 0:27.8]  Recuerda muchísimo a Only Up!, el juego viral de 2023.
+[0:28.3 → 0:33.8]  Arriba, a nadar… y al final, otro Jason lo espera con los brazos abiertos.
+
+— RECOMPENSA —
+[0:34.3 → 0:38.7]  Al despertar: más resistencia… y un tatuaje nuevo.
+[0:39.5 → 0:40.8]  Lucía solo le escribe:
+[0:41.0 → 0:42.9]  «Broma pésima, J».
+
+— CIERRE · LA VIDA REAL —
+[0:43.3 → 0:49.8]  Por cierto, aquel juego arrasó en 2023… y ese mismo año su creador lo quitó de Steam, por el estrés.
+
+— CIERRE —
+[0:50.4 → 0:51.7]  ¿Tú habrías llegado arriba?
+[0:52.1 → 0:55.4]  Dale like y suscríbete a Sal y Asfalto.
+
+
+TEXTOS PROPIOS EN PANTALLA (sin créditos; las citas del juego van traducidas)
+• Cabecera fija: «GTA 6 · EL CONTENEDOR» con un icono de caja.
+• En «aserradero»: «RUSHWOOD LOGGING · LAGO TALLALOKO».
+• En «Recuerda»: «EL JUEGO VIRAL DE 2023 · «ONLY UP!»».
+• En «más»: «EL JUEGO: «MAX STAMINA INCREASED» · + RESISTENCIA MÁXIMA».
+• En «tatuaje»: «EL JUEGO: «NEW TATTOO DESIGN» · TATUAJE NUEVO».
+• En «Broma», con el móvil: «LUCÍA: «LAME PRANK J» · BROMA PÉSIMA, J».
+• Ilustración de la vida real: «EN LA VIDA REAL · «ONLY UP!» (2023)», «ILUSTRACIÓN», una torre de objetos con una
+  etiqueta «VIRAL EN 2023», el sello «RETIRADO DE STEAM» y «SEPTIEMBRE DE 2023 · POR EL ESTRÉS, SEGÚN SU CREADOR».
+• En «¿Tú habrías…?»: «TÚ DECIDES · ¿LLEGARÍAS ARRIBA?». En «suscríbete»: botón «SAL Y ASFALTO | SUSCRÍBETE».
+• Subtítulos de la narración palabra a palabra, centrados en la zona segura.
+• En el móvil del juego, el último mensaje de Lucía (lleva una palabrota) y lo que asoma en el borde quedan tapados
+  con una franja del color del canal mientras se ve el móvil; sobre esa franja van la tarjeta y los subtítulos, para que
+  el resto del mensaje se lea entero.
+
+NOTAS DE LOCUCIÓN
+• «Only Up!» se pronuncia «Ounli Ap»; «Tallaloko», «Talaloco»; «Steam», «Estim»; «J», «Jei»; «like», «laik».
+• El nombre «Only Up!» se dice una sola vez; en el cierre se dice «aquel juego». La primera versión lo repetía y los
+  dos reconocedores de voz lo confundían («On», «Onleap»): ver trabajo/CONTROL_VOZ_WER.md.
+• Tono por frase: intriga en el gancho, calma en el lugar, intriga en la caja y en lo raro, ánimo en los contenedores,
+  intriga en el laberinto, sorpresa en la torre, intriga en el final del viaje, ánimo en la recompensa y en el mensaje de
+  Lucía, intriga en la vida real, ánimo en el cierre.
+• Se cuenta en tercera persona (lo prueban Jason y Lucía): no hace falta el «nosotros». No se nombra a ningún medio ni
+  creador de vídeo, ni de dónde sale el material. Sí se nombra «Only Up!», que es el juego real del que se habla.

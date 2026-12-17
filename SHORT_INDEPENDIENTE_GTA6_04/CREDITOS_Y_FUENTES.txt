@@ -1,0 +1,62 @@
+CRÉDITOS Y FUENTES — SHORT INDEPENDIENTE 04 · «En GTA 6 hay un contenedor del que no se puede salir»
+
+En pantalla no aparece ningún crédito: ni nombres de creadores, medios o canales, ni logotipos de origen, ni marcas de
+agua añadidas, ni rótulos de atribución. Los créditos van solo en la descripción del Short y en el comentario fijado
+(los dos textos están en TITULO_Y_DESCRIPCION.txt).
+La franja oscura de arriba (con la cabecera «GTA 6 · EL CONTENEDOR») tapa los rótulos que la guía original añade en la
+esquina superior. Las etiquetas «EN LA VIDA REAL · «ONLY UP!» (2023)» e «ILUSTRACIÓN» no son créditos: avisan de que
+ese tramo es un dibujo propio sobre el mundo real, no una captura del juego. Las tarjetas «EL JUEGO: …» y «LUCÍA: …»
+traducen textos que se ven en la partida.
+
+GAMEPLAY (todas las imágenes del juego)
+• IGN — «GTA 6: Get a Permanent Stamina Boost With This Secret | Only Up! Easter Egg» (01/12/2026) —
+  https://www.youtube.com/watch?v=S94qsR5yYB0
+  Partida posterior al lanzamiento del juego (19/11/2026), grabada en 4K a 29,97 imágenes por segundo y pasada a 30
+  sin duplicar ni saltar imágenes. Usado para doce recortes verticales 9:16 de la partida: el aserradero; el
+  contenedor; la caja con ojos, Jason y Lucía al probarla y el mareo; el pasillo y la puerta que da a otro contenedor
+  (su final abre el Short); el laberinto de luces; la torre de contenedores; la escalada de un contenedor rojo (acompaña
+  la pregunta final); el agua; el pozo con el otro Jason y el fundido a blanco; el despertar y Jason mirando el móvil;
+  el móvil con el mensaje de Lucía, y la salida.
+  Sin la voz del locutor, sin su música, sin sus rótulos y sin su logotipo. Solo se recorta y se escala: no se inventan
+  imágenes. En el plano del móvil, una franja del color del canal tapa el último mensaje de Lucía (lleva una
+  palabrota) y lo que asoma en el borde; sobre ella van la tarjeta y los subtítulos.
+• El nombre del aserradero que lleva la tarjeta del lugar («Rushwood Logging») sale de las guías citadas abajo; el del
+  lago (Tallaloko) aparece en el mapa y en el destino de la propia partida («Lake Tallaloko»).
+• Los textos del juego que se traducen en pantalla salen de esa misma partida: los
+  avisos «Max stamina increased» y «You've unlocked a new tattoo design» (en la partida salen en los bordes de la
+  pantalla, fuera del encuadre vertical: por eso las tarjetas los citan), y el mensaje de Lucía «Lame prank J».
+
+MÚSICA, EFECTOS Y VOZ
+• Música original, compuesta por el motor del canal (estilos «mystery», «electro» y «synthwave»). Sin música de
+  terceros.
+• Sonido: el vídeo original no trae sonido del juego aprovechable (solo la voz del locutor sobre una música de fondo),
+  así que este Short no lleva ambiente del juego. Los efectos (motor, «pop», distorsión, golpe, zumbido de neón,
+  barridos, chapoteo, campanitas, móvil, sello) los genera el motor del canal y se colocan en el instante exacto de la
+  imagen (los dos avisos de la recompensa suenan con sus tarjetas); no se presentan como sonido del juego.
+• Ilustración «en la vida real» (la torre de objetos de «Only Up!» con su escalador): dibujo propio del canal; no usa
+  imágenes del juego «Only Up!».
+• Narración: voz sintética del canal (Chatterbox Multilingual, voz femenina en español latinoamericano). En YouTube
+  hay que declararla como contenido alterado o sintético.
+
+FUENTES DE LO QUE SE DICE
+• El secreto del contenedor (aserradero Rushwood Logging, junto al lago Tallaloko; la caja; el bucle de contenedores;
+  la torre; más resistencia máxima y un tatuaje nuevo):
+  - IGN — https://www.youtube.com/watch?v=S94qsR5yYB0
+  - Dexerto — https://www.dexerto.com/wikis/gta-6/easter-eggs/mushroom-easter-egg/
+  - PowerPyx — https://powerpyx.com/gta-6-mushroom-easter-egg
+  - GTABoom — https://www.gtaboom.com/gta-6-mushroom-trip-location-and-rewards-how-to-get-a-permanent-stamina-boost-467c
+• En la vida real, «Only Up!» (2023): se hizo viral entre los streamers y su creador lo retiró de Steam en septiembre de
+  2023 diciendo que el juego le había causado mucho estrés:
+  - GameSpot — https://www.gamespot.com/articles/viral-steam-game-only-up-has-been-removed-dev-says-it-was-too-stressful/1100-6517577/
+  - PC Gamer — https://www.pcgamer.com/this-summers-hottest-streamer-game-appears-to-be-gone-for-good
+  - Shacknews — https://shacknews.com/article/136984/only-up-steam-delisting
+  - Game Developer — https://gamedeveloper.com/business/only-up-dev-removes-game-from-steam-for-peace-of-mind-
+  - Engadget — https://www.engadget.com/viral-indie-game-only-up-delisted-from-steam-171652546.html
+
+LO QUE ESTE SHORT NO AFIRMA
+• No dice que el canal haya jugado o grabado la partida, ni de dónde sale el material.
+• No dice qué hay dentro de la caja ni lo presenta como una droga: dice «lo prueban los dos… y todo se vuelve muy
+  raro».
+• No dice que Rockstar haya confirmado un homenaje a «Only Up!»: dice que «recuerda muchísimo» a ese juego.
+• No dice «para siempre»: el aviso del juego solo dice «Max stamina increased».
+• No cuenta nada de la historia principal: es un secreto del mapa.
